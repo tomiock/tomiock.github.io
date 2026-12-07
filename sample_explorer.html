@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prelude-8B — Full Sample Explorer (All 24,661 Samples)</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1c222b; --border: #2a313c;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --red: #f85149; --orange: #e06c3a; --amber: #d29922; --green: #3fb950;
+    --purple: #a371f7; --pink: #db61a2; --cyan: #39c5cf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.5; font-size: 14px;
+  }
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20;
+  }
+  header .title { font-weight: 700; font-size: 1.1rem; color: #fff; }
+  header .sub { font-size: 0.78rem; color: var(--muted); }
+  header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  header nav a {
+    padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--border); background: var(--surface2);
+  }
+  header nav a:hover { color: #fff; border-color: var(--accent); }
+  header nav a.active { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
+
+  main { max-width: 1560px; margin: 0 auto; padding: 20px 28px 60px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input[type="text"], button {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-family: inherit;
+  }
+  select { max-width: 240px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
+
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .stats-bar strong { color: #fff; }
+
+  .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .sample-grid { grid-template-columns: 1fr; } }
+  .sample-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .sample-card.noisy-low { border-left: 4px solid var(--red); }
+  .sample-card.noisy-subtle { border-left: 4px solid var(--orange); }
+  .sample-card.noisy-trunc { border-left: 4px solid var(--amber); }
+  .sample-card.diff4 { border-left: 4px solid var(--purple); }
+  .sample-card.diff5 { border-left: 4px solid var(--pink); }
+  .sample-card.clean { border-left: 4px solid var(--green); }
+  .sample-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .sample-src { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+  .sample-meta { font-size: 0.74rem; color: var(--muted); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 3px; }
+  .pill {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text); margin: 1px 2px 1px 0;
+  }
+  .pill.red { background: rgba(248,81,73,0.16); border-color: rgba(248,81,73,0.45); color: #ff8b85; }
+  .pill.orange { background: rgba(224,108,58,0.16); border-color: rgba(224,108,58,0.45); color: #f69d73; }
+  .pill.amber { background: rgba(210,153,34,0.16); border-color: rgba(210,153,34,0.45); color: #e3b341; }
+  .pill.green { background: rgba(63,185,80,0.16); border-color: rgba(63,185,80,0.45); color: #56d364; }
+  .pill.blue { background: rgba(88,166,255,0.16); border-color: rgba(88,166,255,0.45); color: #79c0ff; }
+  .pill.purple { background: rgba(163,113,247,0.16); border-color: rgba(163,113,247,0.45); color: #c297ff; }
+  .pill.cyan { background: rgba(57,197,207,0.16); border-color: rgba(57,197,207,0.45); color: #56d4dd; }
+
+  .io-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+  .io-box {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem;
+    white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto;
+    resize: vertical; color: #d1d9e0;
+  }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+  #loading {
+    text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.95rem;
+  }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="title">Prelude-8B — Full Sample Explorer</div>
+    <div class="sub" id="hdr-sub">Loading all 24,661 Qwen3.5-35B-A3B tagged samples…</div>
+  </div>
+  <nav>
+    <a href="llm_audit_report.html">LLM Data Audit</a>
+    <a href="sample_explorer.html" class="active">Full Sample Explorer</a>
+    <a href="data_dashboard.html">10-Seed Dashboard</a>
+    <a href="prelude8b_stage_design.html">Stage Design</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <div class="controls">
+      <select id="f-group"><option value="">All 11 Groups</option></select>
+      <select id="f-subset"><option value="">All Subsets</option></select>
+      <select id="f-diff">
+        <option value="">All Difficulties</option>
+        <option value="5">Diff 5 (Olympiad)</option>
+        <option value="4">Diff 4 (College/MMMU)</option>
+        <option value="3">Diff 3 (Multi-step)</option>
+        <option value="2">Diff 2 (Basic VQA)</option>
+        <option value="1">Diff 1 (Trivial)</option>
+      </select>
+      <select id="f-qual">
+        <option value="">All Qualities</option>
+        <option value="1">Qual 1</option>
+        <option value="2">Qual 2</option>
+        <option value="3">Qual 3</option>
+        <option value="4">Qual 4</option>
+        <option value="5">Qual 5</option>
+      </select>
+      <select id="f-noise">
+        <option value="">All Noise States</option>
+        <option value="low_quality">Noise: Low Quality (1–2)</option>
+        <option value="subtle_hallucination">Noise: Subtle Hallucination (3–4)</option>
+        <option value="truncated">Noise: Truncated Cut-off</option>
+        <option value="true_noisy">Any True Noise (excl. trunc)</option>
+        <option value="any_noisy">Any Noisy</option>
+        <option value="clean">Clean Only</option>
+      </select>
+      <select id="f-syn">
+        <option value="">Real + Synthetic</option>
+        <option value="true">Synthetic Only</option>
+        <option value="false">Real Only</option>
+      </select>
+      <select id="f-task"><option value="">All Tasks</option></select>
+      <select id="f-disc"><option value="">All Disciplines</option></select>
+      <select id="f-fmt"><option value="">All Formats</option></select>
+      <select id="f-lang"><option value="">All Languages</option></select>
+      <select id="f-sort">
+        <option value="default">Sort: Default</option>
+        <option value="diff_desc">Sort: Difficulty ↓</option>
+        <option value="qual_asc">Sort: Quality ↑ (Worst first)</option>
+        <option value="qual_desc">Sort: Quality ↓ (Best first)</option>
+        <option value="ltok_desc">Sort: Loss Tokens ↓</option>
+        <option value="shuffle">Sort: Random Sample</option>
+      </select>
+      <input type="text" id="f-search" placeholder="Search prompt, answer, subtopic, subset…" style="min-width:250px; flex:1;">
+      <button id="f-reset">Reset</button>
+    </div>
+    <div class="stats-bar" id="stats-bar">Waiting for data…</div>
+  </div>
+
+  <div id="loading">Downloading &amp; decompressing <code>samples_all.json.gz</code> (~7.4 MB)…</div>
+  <div id="grid" class="sample-grid"></div>
+  <div class="pager" id="pager" style="display:none;">
+    <button id="btn-first">« First</button>
+    <button id="btn-prev">← Prev</button>
+    <span id="page-info"></span>
+    <button id="btn-next">Next →</button>
+    <button id="btn-last">Last »</button>
+  </div>
+</main>
+
+<script>
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+let DICT = null;
+let ALL = [];
+let FILTERED = [];
+let PAGE = 0;
+const PAGE_SIZE = 20;
+
+// Row layout:
+// [0:g, 1:s, 2:imgs, 3:turns, 4:ltok, 5:task, 6:disc, 7:topic, 8:sub, 9:diff,
+//  10:qual, 11:fmt, 12:verb, 13:reas, 14:lang, 15:flags, 16:bms, 17:p, 18:a, 19:conv]
+// flags: 1=syn, 2=ocr, 4=wk, 8=spat, 16=noisy, 32=think
+function getNoiseType(r){
+  const noisy = (r[15] & 16) !== 0;
+  if (!noisy) return "clean";
+  const verb = DICT.verbs[r[12]];
+  if (verb === "truncated_or_incomplete") return "truncated";
+  if (r[10] <= 2) return "low_quality";
+  return "subtle_hallucination";
+}
+
+function fillSel(id, arr){
+  const el = document.getElementById(id);
+  const first = el.options[0].outerHTML;
+  el.innerHTML = first + arr.map((v, i) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+
+function updateSubsetDropdown(){
+  const fg = document.getElementById("f-group").value;
+  const cur = document.getElementById("f-subset").value;
+  const gIdx = fg ? DICT.groups.indexOf(fg) : -1;
+  const seen = new Set();
+  for (let i = 0; i < ALL.length; i++) {
+    if (gIdx === -1 || ALL[i][0] === gIdx) seen.add(ALL[i][1]);
+  }
+  const names = [...seen].map(idx => DICT.subsets[idx]).sort();
+  fillSel("f-subset", names);
+  if (names.includes(cur)) document.getElementById("f-subset").value = cur;
+}
+
+function renderCard(r){
+  const g = DICT.groups[r[0]], s = DICT.subsets[r[1]];
+  const imgs = r[2], turns = r[3], ltok = r[4];
+  const task = DICT.tasks[r[5]], disc = DICT.discs[r[6]], topic = DICT.topics[r[7]], sub = r[8];
+  const diff = r[9], qual = r[10], fmt = DICT.fmts[r[11]], verb = DICT.verbs[r[12]];
+  const reas = DICT.reass[r[13]], lang = DICT.langs[r[14]];
+  const fl = r[15];
+  const syn = (fl & 1) !== 0, ocr = (fl & 2) !== 0, wk = (fl & 4) !== 0, spat = (fl & 8) !== 0, noisy = (fl & 16) !== 0, think = (fl & 32) !== 0;
+  const bms = (r[16] || []).map(idx => DICT.bms[idx]);
+  const p = r[17], a = r[18], conv = r[19];
+  const ntype = getNoiseType(r);
+
+  let cls = "clean";
+  if (ntype === "low_quality") cls = "noisy-low";
+  else if (ntype === "subtle_hallucination") cls = "noisy-subtle";
+  else if (ntype === "truncated") cls = "noisy-trunc";
+  else if (diff === 5) cls = "diff5";
+  else if (diff === 4) cls = "diff4";
+
+  const nBadge = noisy
+    ? (ntype === "truncated" ? `<span class="pill amber">NOISY: Truncated</span>`
+      : ntype === "low_quality" ? `<span class="pill red">NOISY: Low Qual</span>`
+      : `<span class="pill orange">NOISY: Hallucination/Drift</span>`)
+    : `<span class="pill green">Clean</span>`;
+
+  const flags = [ocr?"OCR":null, wk?"WorldK":null, spat?"Spatial":null, think?"&lt;think&gt;":null]
+    .filter(Boolean).map(x => `<span class="pill">${x}</span>`).join("");
+
+  const ioBlock = (conv && turns > 1)
+    ? `<div><div class="io-lbl">Interleaved Multi-Turn Conversation (${turns} turns)</div><div class="io-box" style="max-height:360px">${esc(conv)}</div></div>`
+    : `<div><div class="io-lbl">Prompt</div><div class="io-box">${esc(p)}</div></div>
+       <div><div class="io-lbl">Answer</div><div class="io-box">${esc(a)}</div></div>`;
+
+  return `<div class="sample-card ${cls}">
+    <div class="sample-hdr">
+      <div class="sample-src">${esc(g)} / ${esc(s)}</div>
+      <div class="sample-meta">imgs:${imgs} · turns:${turns} · loss:${ltok} tok · lang:${esc(lang)}</div>
+    </div>
+    <div class="tag-row">
+      ${nBadge}
+      <span class="pill ${diff>=4?'purple':diff===3?'cyan':'blue'}">Diff ${diff}/5</span>
+      <span class="pill ${qual>=4?'green':qual<=2?'red':'amber'}">Qual ${qual}/5</span>
+      ${syn ? '<span class="pill orange">Synthetic</span>' : ''}
+      <span class="pill blue">${esc(task)}</span>
+      <span class="pill">${esc(disc)} › ${esc(topic)}</span>
+      <span class="pill">${esc(fmt)}</span>
+      <span class="pill">${esc(verb)}</span>
+      ${flags}
+    </div>
+    ${ioBlock}
+    <div class="sample-meta">Subtopic: <b>${esc(sub)}</b> · Reasoning: <b>${esc(reas)}</b> · Benchmarks: <b>${bms.map(esc).join(", ")}</b></div>
+  </div>`;
+}
+
+function applyFilters(resetPage=true){
+  if (!ALL.length) return;
+  const fg = document.getElementById("f-group").value;
+  const fs = document.getElementById("f-subset").value;
+  const fd = document.getElementById("f-diff").value;
+  const fq = document.getElementById("f-qual").value;
+  const fn = document.getElementById("f-noise").value;
+  const fsyn = document.getElementById("f-syn").value;
+  const ft = document.getElementById("f-task").value;
+  const fdi = document.getElementById("f-disc").value;
+  const ffmt = document.getElementById("f-fmt").value;
+  const flang = document.getElementById("f-lang").value;
+  const fsort = document.getElementById("f-sort").value;
+  const q = document.getElementById("f-search").value.trim().toLowerCase();
+
+  const gIdx = fg ? DICT.groups.indexOf(fg) : -1;
+  const sIdx = fs ? DICT.subsets.indexOf(fs) : -1;
+  const tIdx = ft ? DICT.tasks.indexOf(ft) : -1;
+  const dIdx = fdi ? DICT.discs.indexOf(fdi) : -1;
+  const fmIdx = ffmt ? DICT.fmts.indexOf(ffmt) : -1;
+  const lIdx = flang ? DICT.langs.indexOf(flang) : -1;
+
+  const out = [];
+  let sumD = 0, sumQ = 0, nTrueN = 0, nTrunc = 0, nSyn = 0;
+
+  for (let i = 0; i < ALL.length; i++) {
+    const r = ALL[i];
+    if (gIdx !== -1 && r[0] !== gIdx) continue;
+    if (sIdx !== -1 && r[1] !== sIdx) continue;
+    if (fd && String(r[9]) !== fd) continue;
+    if (fq && String(r[10]) !== fq) continue;
+    if (tIdx !== -1 && r[5] !== tIdx) continue;
+    if (dIdx !== -1 && r[6] !== dIdx) continue;
+    if (fmIdx !== -1 && r[11] !== fmIdx) continue;
+    if (lIdx !== -1 && r[14] !== lIdx) continue;
+    const isSyn = (r[15] & 1) !== 0;
+    if (fsyn === "true" && !isSyn) continue;
+    if (fsyn === "false" && isSyn) continue;
+    const nt = getNoiseType(r);
+    if (fn === "any_noisy" && nt === "clean") continue;
+    if (fn === "true_noisy" && (nt === "clean" || nt === "truncated")) continue;
+    if (fn === "clean" && nt !== "clean") continue;
+    if (fn && !["any_noisy","true_noisy","clean"].includes(fn) && nt !== fn) continue;
+    if (q) {
+      const hay = (r[17] + "\n" + r[18] + "\n" + r[8] + "\n" + DICT.subsets[r[1]]).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    out.push(r);
+    sumD += r[9]; sumQ += r[10];
+    if (isSyn) nSyn++;
+    if (nt === "truncated") nTrunc++;
+    else if (nt !== "clean") nTrueN++;
+  }
+
+  if (fsort === "diff_desc") out.sort((a,b) => b[9] - a[9] || b[10] - a[10]);
+  else if (fsort === "qual_asc") out.sort((a,b) => a[10] - b[10] || b[9] - a[9]);
+  else if (fsort === "qual_desc") out.sort((a,b) => b[10] - a[10] || b[9] - a[9]);
+  else if (fsort === "ltok_desc") out.sort((a,b) => b[4] - a[4]);
+  else if (fsort === "shuffle") {
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+  }
+
+  FILTERED = out;
+  if (resetPage) PAGE = 0;
+
+  const n = out.length;
+  const pct = (100 * n / ALL.length).toFixed(1);
+  document.getElementById("stats-bar").innerHTML = n ? `
+    <span>Matching: <strong>${n.toLocaleString()}</strong> / ${ALL.length.toLocaleString()} (${pct}%)</span>
+    <span>Avg Diff: <strong>${(sumD/n).toFixed(2)}</strong></span>
+    <span>Avg Qual: <strong>${(sumQ/n).toFixed(2)}</strong></span>
+    <span>True Noise: <strong>${(100*nTrueN/n).toFixed(1)}%</strong></span>
+    <span>Truncated: <strong>${(100*nTrunc/n).toFixed(1)}%</strong></span>
+    <span>Synthetic: <strong>${(100*nSyn/n).toFixed(1)}%</strong></span>
+  ` : `<span><strong>0</strong> matching samples.</span>`;
+
+  renderPage();
+}
+
+function renderPage(){
+  const maxPage = Math.max(0, Math.ceil(FILTERED.length / PAGE_SIZE) - 1);
+  if (PAGE > maxPage) PAGE = maxPage;
+  const slice = FILTERED.slice(PAGE * PAGE_SIZE, (PAGE + 1) * PAGE_SIZE);
+  document.getElementById("grid").innerHTML = slice.length
+    ? slice.map(renderCard).join("")
+    : `<div class="muted" style="padding:20px;">No samples match the current filters.</div>`;
+  document.getElementById("pager").style.display = FILTERED.length ? "flex" : "none";
+  document.getElementById("page-info").textContent = `Page ${PAGE + 1} / ${maxPage + 1} (${FILTERED.length.toLocaleString()} results)`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function init(){
+  try {
+    const resp = await fetch("samples_all.json.gz");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching samples_all.json.gz`);
+    const ds = new DecompressionStream("gzip");
+    const stream = resp.body.pipeThrough(ds);
+    const text = await new Response(stream).text();
+    const data = JSON.parse(text);
+    DICT = data.dict;
+    ALL = data.rows;
+
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("hdr-sub").textContent = `All ${ALL.length.toLocaleString()} Qwen3.5-35B-A3B tagged samples · 100% client-side search`;
+
+    fillSel("f-group", DICT.groups);
+    fillSel("f-subset", DICT.subsets);
+    fillSel("f-task", DICT.tasks);
+    fillSel("f-disc", DICT.discs);
+    fillSel("f-fmt", DICT.fmts);
+    fillSel("f-lang", DICT.langs);
+
+    // Apply URL query parameters if present
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("group")) { document.getElementById("f-group").value = params.get("group"); updateSubsetDropdown(); }
+    if (params.get("subset")) document.getElementById("f-subset").value = params.get("subset");
+    if (params.get("diff")) document.getElementById("f-diff").value = params.get("diff");
+    if (params.get("qual")) document.getElementById("f-qual").value = params.get("qual");
+    if (params.get("noise")) document.getElementById("f-noise").value = params.get("noise");
+    if (params.get("task")) document.getElementById("f-task").value = params.get("task");
+    if (params.get("disc")) document.getElementById("f-disc").value = params.get("disc");
+    if (params.get("q")) document.getElementById("f-search").value = params.get("q");
+
+    applyFilters(true);
+  } catch (err) {
+    document.getElementById("loading").innerHTML = `<span style="color:var(--red)">Failed to load samples_all.json.gz: ${esc(err.message)}</span><br><span class="muted">Note: open via GitHub Pages or a local HTTP server (e.g. <code>python3 -m http.server</code>).</span>`;
+  }
+}
+
+document.getElementById("f-group").onchange = () => { updateSubsetDropdown(); applyFilters(true); };
+["f-subset","f-diff","f-qual","f-noise","f-syn","f-task","f-disc","f-fmt","f-lang","f-sort"].forEach(id => {
+  document.getElementById(id).onchange = () => applyFilters(true);
+});
+let searchTimer = null;
+document.getElementById("f-search").oninput = () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => applyFilters(true), 180);
+};
+document.getElementById("f-reset").onclick = () => {
+  ["f-group","f-subset","f-diff","f-qual","f-noise","f-syn","f-task","f-disc","f-fmt","f-lang","f-search"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("f-sort").value = "default";
+  updateSubsetDropdown();
+  applyFilters(true);
+};
+document.getElementById("btn-first").onclick = () => { PAGE = 0; renderPage(); };
+document.getElementById("btn-prev").onclick = () => { if (PAGE > 0) { PAGE--; renderPage(); } };
+document.getElementById("btn-next").onclick = () => { PAGE++; renderPage(); };
+document.getElementById("btn-last").onclick = () => { PAGE = Math.max(0, Math.ceil(FILTERED.length / PAGE_SIZE) - 1); renderPage(); };
+
+init();
+</script>
+</body>
+</html>

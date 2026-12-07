@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prelude-8B + C-RADIOv4-H — Multi-Stage Training Design</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1c222b; --border: #2a313c;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --green: #3fb950; --amber: #d29922; --red: #f85149; --purple: #a371f7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  nav.sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 20px 14px;
+  }
+  nav.sidebar .brand { font-weight: 700; font-size: 0.96rem; color: #fff; margin-bottom: 4px; }
+  nav.sidebar .brand-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+  nav.sidebar .pages { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+  nav.sidebar a {
+    display: block; padding: 5px 9px; border-radius: 6px; color: var(--muted);
+    text-decoration: none; font-size: 0.8rem; margin-bottom: 2px; line-height: 1.35;
+  }
+  nav.sidebar a:hover { background: var(--surface2); color: var(--text); }
+  nav.sidebar a.toc-l3 { padding-left: 20px; font-size: 0.76rem; }
+  nav.sidebar .nav-grp { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6e7681; margin: 10px 9px 5px; font-weight: 600; }
+  main { padding: 32px 44px 90px; max-width: 1080px; min-width: 0; }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { display: none; }
+    main { padding: 22px 18px 60px; }
+  }
+  h1 { font-size: 1.85rem; margin: 0 0 14px; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h2 { font-size: 1.35rem; margin: 34px 0 12px; color: #f0f6fc; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 1.06rem; margin: 22px 0 8px; color: #dbe5f0; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 5px; font-size: 0.84em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d2e3fc;
+  }
+  pre {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; margin: 14px 0;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: 0.82rem; color: #e6edf3; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.84rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    display: block; overflow-x: auto;
+  }
+  th, td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface2); color: #c9d1d9; font-weight: 600; font-size: 0.78rem; }
+  tr:hover td { background: rgba(88, 166, 255, 0.04); }
+  ul, ol { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 5px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  blockquote {
+    margin: 14px 0; padding: 12px 16px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted);
+  }
+  blockquote.alert-note { background: #141c2b; border-color: #26436e; border-left-color: var(--accent); }
+  blockquote.alert-tip { background: #13211a; border-color: #22543a; border-left-color: var(--green); }
+  blockquote.alert-important { background: #1d1629; border-color: #4b3175; border-left-color: var(--purple); }
+  blockquote.alert-warning { background: #231c12; border-color: #6b4e1b; border-left-color: var(--amber); }
+  blockquote.alert-caution { background: #261417; border-color: #6e262e; border-left-color: var(--red); }
+  .alert-title { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand">Prelude-8B Stage Design</div>
+    <div class="brand-sub">C-RADIOv4-H · Training Recipe</div>
+    <div class="pages">
+      <div class="nav-grp">Reports</div>
+      <a href="llm_audit_report.html">LLM Data Audit Report</a>
+      <a href="data_dashboard.html">10-Seed Data Dashboard</a>
+      <a href="prelude8b_stage_design.html" style="color:#fff;background:var(--surface2);font-weight:600;">Stage Design Plan</a>
+    </div>
+    <div class="nav-grp">Contents</div>
+    <a href="#1-key-design-decisions-amp-recommendations" class="toc-l2">1. Key Design Decisions &amp; Recommendations</a>
+<a href="#1-1-total-tokens-vs-loss-tokens-which-should-drive-the-mixture" class="toc-l3">1.1 Total Tokens vs. Loss Tokens — Which Should Drive the Mixture?</a>
+<a href="#1-2-skip-s2-vs-brief-s2-with-c-radiov4-h-prelude-8b" class="toc-l3">1.2 Skip S2 vs. Brief S2 (with C-RADIOv4-H + Prelude-8B)</a>
+<a href="#1-3-when-to-introduce-thinking-fusion" class="toc-l3">1.3 When to Introduce thinking_fusion?</a>
+<a href="#1-4-annealing-replay-scope-39-stratified-replay" class="toc-l3">1.4 Annealing Replay Scope (~39% Stratified Replay)</a>
+<a href="#1-5-vit-trainable-vs-frozen-during-annealing" class="toc-l3">1.5 ViT Trainable vs. Frozen During Annealing?</a>
+<a href="#1-6-lr-schedule-amp-checkpoint-merging" class="toc-l3">1.6 LR Schedule &amp; Checkpoint Merging</a>
+<a href="#1-7-why-mme-likely-lagged-before-and-how-to-fix-it" class="toc-l3">1.7 Why MME Likely Lagged Before — And How to Fix It</a>
+<a href="#2-master-data-inventory-measured-on-jupiter-185-subsets" class="toc-l2">2. Master Data Inventory (Measured on JUPITER — 185 Subsets)</a>
+<a href="#3-sample-sequence-length-distribution-6mp-samples-amp-total-tokens" class="toc-l2">3. Sample Sequence Length Distribution (6MP — Samples &amp; Total Tokens)</a>
+<a href="#3-1-overall-distribution-across-all-185-subsets-236-51m-samples-338-29b-measured-tokens" class="toc-l3">3.1 Overall Distribution Across All 185 Subsets (236.51M Samples, 338.29B Measured Tokens)</a>
+<a href="#3-2-per-group-breakdown-by-cutoff-6mp-samples-total-tokens" class="toc-l3">3.2 Per-Group Breakdown by Cutoff (6MP — Samples / Total Tokens)</a>
+<a href="#4-option-a-recommended-default-3-stage-wsd-252-7b-total" class="toc-l2">4. Option A (Recommended Default): 3-Stage WSD (~252.7B Total)</a>
+<a href="#stage-1-projector-only-warmup-1-0b-total-tokens" class="toc-l3">Stage 1 — Projector-Only Warmup (1.0B Total Tokens)</a>
+<a href="#stage-2-main-all-trainable-stable-phase-193-98b-total-59-59b-loss-tokens" class="toc-l3">Stage 2 — Main All-Trainable Stable Phase (193.98B Total / 59.59B Loss Tokens)</a>
+<a href="#stage-3-long-context-reasoning-amp-video-annealing-decay-57-73b-total-15-60b-loss-tokens" class="toc-l3">Stage 3 — Long-Context, Reasoning &amp; Video Annealing / Decay (57.73B Total / 15.60B Loss Tokens)</a>
+<a href="#5-alternative-stage-designs-for-discussion" class="toc-l2">5. Alternative Stage Designs (For Discussion)</a>
+<a href="#option-b-4-stage-with-short-s2-vit-adaptation-253b-total" class="toc-l3">Option B — 4-Stage with Short S2 ViT Adaptation (~253B Total)</a>
+<a href="#option-c-2-branch-specialized-decay-checkpoint-merge-265b-total" class="toc-l3">Option C — 2-Branch Specialized Decay + Checkpoint Merge (~265B Total)</a>
+<a href="#6-comparison-matrix" class="toc-l2">6. Comparison Matrix</a>
+<a href="#7-next-steps" class="toc-l2">7. Next Steps</a>
+  </nav>
+  <main>
+    <h1>Prelude-8B + C-RADIOv4-H — Multi-Stage Training Design (~253B Tokens)</h1>
+<blockquote class="alert alert-note"><div class="alert-title">Note</div><p><strong>Target:</strong> Match <strong>Qwen3.5-9B</strong> across Text-only + EU multilingual (17 benchmarks), Image VQA &amp; Reasoning (12), Localization &amp; Counting (4), and Video / Long-Context (5) <em>(audio benchmarks omitted)</em>.
+<strong>Architecture:</strong> Standard ViT (<strong>C-RADIOv4-H</strong>, <code>patch=16, merge=2 → factor=32</code>) + Projector + <strong>Prelude-8B</strong> (from scratch), with <code>thinking_fusion</code>.
+<strong>Budget:</strong> <code>200B–300B</code> total tokens (<code>~253B</code> baseline below), progressing <code>16k / 6MP</code> → <code>128k / 6MP</code>.
+<strong>Data measurements:</strong> All <code>185</code> subsets measured directly on JUPITER with the Prelude-8B tokenizer (<code>prelude8b_sig_s2_2875</code>) and C-RADIOv4-H <code>factor=32</code>.</p>
+</blockquote>
+<hr />
+<h2 id="1-key-design-decisions-amp-recommendations">1. Key Design Decisions &amp; Recommendations</h2>
+<h3 id="1-1-total-tokens-vs-loss-tokens-which-should-drive-the-mixture">1.1 Total Tokens vs. Loss Tokens — Which Should Drive the Mixture?</h3>
+<ul>
+<li><strong>Industry standard (Soofi, Qwen2.5-VL/3-VL, LLaVA-OV-1.5):</strong> Define stage budgets and epoch tables in <strong>Total Sequence Tokens</strong> (<code>visual + user + assistant</code>), because <strong>FLOPs and wall-clock time</strong> scale with total tokens.</li>
+<li><strong>Why you must <em>also</em> track Loss Tokens:</strong> Multimodal subsets have huge variance in loss-token ratio:
+<ul>
+<li><code>locany_v006</code> (kept at <strong><code>4MP</code> cap</strong> for readability) has <strong><code>126.22B</code> raw total tokens</strong> for <strong><code>3.09B</code> loss tokens (<code>2.45%</code> loss ratio)</strong>!</li>
+<li><code>nemotron_long_doc</code> is <strong><code>10.0%</code> loss tokens</strong> (<code>30.37B</code> total / <code>3.05B</code> loss at <code>6MP</code>).</li>
+<li><code>nemotron_img_sft</code> is <strong><code>59.9%</code> loss tokens</strong> (<code>8.15B</code> total / <code>4.88B</code> loss), and <code>sft_pool_v12</code> Text (<code>C0</code>) is <strong><code>74.4%</code> loss tokens</strong>.</li>
+</ul>
+</li>
+<li><strong>Recommendation:</strong> Budget <code>Raw</code>, <code>Ep.</code>, <code>Eff.</code>, and <code>Share</code> in <strong>Total Tokens</strong> (compute-accurate), and inspect <strong>Loss Share</strong> alongside it so high-visual-overhead pools (<code>locany</code>, <code>long_doc</code>, <code>video</code>) don't starve LLM gradients. Both are reported below.</li>
+</ul>
+<h3 id="1-2-skip-s2-vs-brief-s2-with-c-radiov4-h-prelude-8b">1.2 Skip S2 vs. Brief S2 (with C-RADIOv4-H + Prelude-8B)</h3>
+<ul>
+<li>Running a 62B-token S2 (<code>projector + ViT</code> only) on an 8B decoder burns large FLOPs updating only ~600M ViT params.</li>
+<li><strong>C-RADIOv4-H</strong> is already distilled from CLIP + DINOv2 + SigLIP + SAM, giving strong native dense/spatial/OCR representations out-of-the-box.</li>
+<li><strong>Recommendation:</strong> <strong>Skip S2</strong> (Option A: short <strong>S1 projector-only ~1.0B</strong> → directly into <strong>All-Trainable Stage 2</strong> with differential LR: ViT at <code>0.1×–0.2×</code> LLM LR). Keep an <strong>8B mini-S2</strong> (Option B) only if a 1k-step smoke test shows instability when jumping straight to <code>6MP</code>.</li>
+</ul>
+<h3 id="1-3-when-to-introduce-thinking-fusion">1.3 When to Introduce <code>thinking_fusion</code>?</h3>
+<ul>
+<li><strong>Recommendation:</strong> Enable <code>thinking_fusion</code> <strong>from the start of Stage 2 (Main All-Trainable)</strong>, not only in annealing.</li>
+<li><strong>Why:</strong> <code>sft_pool_v12</code> Group <code>A</code> (<code>*_RS_think</code> / <code>*_RS_nothink</code>), Group <code>B</code> (<code>cot_diff8</code>), and <code>nemotron_img_sft</code> already carry dual think/nothink turns. Keeping <code>thinking_fusion</code> on throughout Stage 2 avoids a format shock in annealing while letting Stage 3 focus on heavy CoT / long-context upsampling.</li>
+</ul>
+<h3 id="1-4-annealing-replay-scope-39-stratified-replay">1.4 Annealing Replay Scope (~39% Stratified Replay)</h3>
+<ul>
+<li><strong>Recommendation:</strong> Stratify replay across <strong>all core capabilities</strong>, not Vision SFT alone:
+<ul>
+<li><strong>~18% Vision SFT</strong> (<code>sft_pool_v12</code> <code>A + B + D</code>)</li>
+<li><strong>~9% Localization</strong> (<code>locany_v006</code>) — protects <code>refcoco</code>, <code>screenspot</code>, <code>CountBench</code>, <code>PixMo-Count</code></li>
+<li><strong>~12% Text-only</strong> (<code>sft_pool_v12</code> <code>C0</code> + <strong>original Prelude-8B EU multilingual &amp; reasoning text</strong>) — protects all <strong>17 text-only &amp; EU benchmarks</strong> (<code>gpqa_diamond_zeroshot</code>, <code>global-mmlu-eu</code>, <code>mmlu-prox-eu</code>, <code>hellaswag-eu</code>, <code>arc-challenge-mt-eu</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="1-5-vit-trainable-vs-frozen-during-annealing">1.5 ViT Trainable vs. Frozen During Annealing?</h3>
+<ul>
+<li><strong>Recommendation:</strong> Keep <strong>C-RADIOv4-H trainable at <code>0.1×</code> LLM LR</strong> during Stage 3 (<code>128k / 6MP</code>) so it adapts to multi-page long documents and temporal video frames without drifting on static image features.</li>
+</ul>
+<h3 id="1-6-lr-schedule-amp-checkpoint-merging">1.6 LR Schedule &amp; Checkpoint Merging</h3>
+<ul>
+<li><strong>Recommendation:</strong> <strong>WSD (Warmup–Stable–Decay)</strong> across Stages 2–3, plus <strong>SWA / checkpoint merging</strong> over the last 3–5 decay checkpoints (or 2-branch specialized decay merge in <strong>Option C</strong>).</li>
+</ul>
+<h3 id="1-7-why-mme-likely-lagged-before-and-how-to-fix-it">1.7 Why MME Likely Lagged Before — And How to Fix It</h3>
+<p>MME requires <strong>strict Yes/No pair accuracy</strong> across 10 Perception tasks (existence, count, position, color, celebrity, scene, landmark, artwork, posters, OCR) and 4 Cognition tasks. The new mix addresses all three likely causes:</p>
+<ol>
+<li><strong>Entity &amp; world-knowledge coverage:</strong> Adding <code>mid_training_cap</code> (<code>53.56B</code> across <code>obelics</code>, <code>coyo</code>, <code>zero250m</code>, <code>sa1b</code>, <code>imagenet</code>, <code>datacomp1b</code>, <code>mint</code>, <code>laioncn</code>) + <code>sft_pool_v12</code> <code>D</code> (<code>wiki</code>) + original Prelude-8B text replay.</li>
+<li><strong>Spatial &amp; counting perception:</strong> <code>locany_v006</code> + <code>PixMo-Count</code> / pointing directly target MME <code>count</code>, <code>position</code>, and <code>color</code>.</li>
+<li><strong>Yes/No calibration:</strong> Preserving concise <code>nothink</code> VQA (<code>A</code> + <code>B</code>) in Stage 3 prevents verbose captioning bias.</li>
+</ol>
+<hr />
+<h2 id="2-master-data-inventory-measured-on-jupiter-185-subsets">2. Master Data Inventory (Measured on JUPITER — 185 Subsets)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Group</th>
+<th style="text-align:center">Subsets</th>
+<th style="text-align:center">Exact Samples</th>
+<th style="text-align:center">Raw Total (<code>1MP</code>)</th>
+<th style="text-align:center">Raw Total (<code>6MP</code>)</th>
+<th style="text-align:center">Raw Loss</th>
+<th style="text-align:center">Loss % (<code>6MP</code>)</th>
+<th style="text-align:left">Primary Benchmarks Served</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>midtrain_v2_mix</code></strong> <em>(note 1)</em></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center"><code>56.17M</code></td>
+<td style="text-align:center"><code>59.03B</code> <em>(+~6B)</em></td>
+<td style="text-align:center"><code>65.03B</code> <em>(+~8B)</em></td>
+<td style="text-align:center"><code>22.76B</code> <em>(+~2B)</em></td>
+<td style="text-align:center">35.0%</td>
+<td style="text-align:left">DocVQA, InfoVQA, TextVQA, OCRBench, General VQA</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mid_training_cap</code></strong> (LLaVA-OV-1.5)</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center"><code>72.55M</code></td>
+<td style="text-align:center"><code>40.87B</code></td>
+<td style="text-align:center"><code>53.56B</code></td>
+<td style="text-align:center"><code>16.51B</code></td>
+<td style="text-align:center">30.8%</td>
+<td style="text-align:left">MME, MMStar, RealWorldQA, MMBench, Science (<code>mint</code>), High-res (<code>sa1b</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>locany_v006</code></strong> (real + synth, <strong><code>4MP</code> cap</strong>)</td>
+<td style="text-align:center">71</td>
+<td style="text-align:center"><code>68.55M</code></td>
+<td style="text-align:center"><code>65.60B</code></td>
+<td style="text-align:center"><code>126.22B</code> <em>(@4MP)</em></td>
+<td style="text-align:center"><code>3.09B</code></td>
+<td style="text-align:center"><strong>2.45%</strong></td>
+<td style="text-align:left">RefCOCO, ScreenSpot, CountBench, PixMo-Count, MME (<code>position</code>/<code>count</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — A</strong> (RS)</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center"><code>3.54M</code></td>
+<td style="text-align:center"><code>2.24B</code></td>
+<td style="text-align:center"><code>2.32B</code></td>
+<td style="text-align:center"><code>0.62B</code></td>
+<td style="text-align:center">26.9%</td>
+<td style="text-align:left">AI2D, ChartQA, DocVQA, InfoVQA, TextVQA, MMMU, Math</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — B</strong> (Judge-cleaned)</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center"><code>15.08M</code></td>
+<td style="text-align:center"><code>18.10B</code></td>
+<td style="text-align:center"><code>25.00B</code></td>
+<td style="text-align:center"><code>7.71B</code></td>
+<td style="text-align:center">30.9%</td>
+<td style="text-align:left">General VQA, MME, MMBench, VQAv2, MMStar, OCRBench</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — D</strong> (Bing/Wiki/PixMo)</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center"><code>8.44M</code></td>
+<td style="text-align:center"><code>10.41B</code></td>
+<td style="text-align:center"><code>13.33B</code></td>
+<td style="text-align:center"><code>3.24B</code></td>
+<td style="text-align:center">24.3%</td>
+<td style="text-align:left">MME (entities/wiki), PixMo-Count, RealWorldQA, Docs</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — C</strong> (Text SFT)</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center"><code>7.70M</code></td>
+<td style="text-align:center"><code>5.86B</code></td>
+<td style="text-align:center"><code>5.86B</code></td>
+<td style="text-align:center"><code>4.36B</code></td>
+<td style="text-align:center">74.4%</td>
+<td style="text-align:left">Text-only (13), EU multilingual (4), GPQA</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_long_doc</code></strong> (V2 + V3)</td>
+<td style="text-align:center">20</td>
+<td style="text-align:center"><code>0.76M</code></td>
+<td style="text-align:center"><code>20.21B</code></td>
+<td style="text-align:center"><code>30.37B</code></td>
+<td style="text-align:center"><code>3.05B</code></td>
+<td style="text-align:center">10.0%</td>
+<td style="text-align:left">Long-Doc (≤128k), DocVQA, Multi-page PDFs / arXiv</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_img_sft</code></strong> (V2 + V3)</td>
+<td style="text-align:center">59</td>
+<td style="text-align:center"><code>3.64M</code></td>
+<td style="text-align:center"><code>7.40B</code></td>
+<td style="text-align:center"><code>8.15B</code></td>
+<td style="text-align:center"><code>4.88B</code></td>
+<td style="text-align:center"><strong>59.9%</strong></td>
+<td style="text-align:left">MMMU, MMMU-Pro, ChartQA, Tables, CoT Reasoning, Multilingual Wiki</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_video</code></strong> (<code>16f</code> / <code>64f</code>)</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center"><code>52.0k</code></td>
+<td style="text-align:center"><code>0.10B</code></td>
+<td style="text-align:center"><code>0.10B</code> <em>(0.18B @64f)</em></td>
+<td style="text-align:center"><code>0.001B</code></td>
+<td style="text-align:center">1.3%</td>
+<td style="text-align:left">VideoMME, MVBench, EgoSchema</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>video_qa</code></strong> (<code>16f</code> / <code>64f</code>) <em>(note 2)</em></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center"><code>25.1k</code></td>
+<td style="text-align:center"><code>0.03B</code></td>
+<td style="text-align:center"><code>0.03B</code> <em>(0.07B @64f)</em></td>
+<td style="text-align:center"><code>0.001B</code></td>
+<td style="text-align:center">3.1%</td>
+<td style="text-align:left">VideoMME, VideoMMMU, LongVideoBench</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Prelude-8B Original Text</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><em>Unlimited</em></td>
+<td style="text-align:center"><code>100B+</code></td>
+<td style="text-align:center"><code>100B+</code></td>
+<td style="text-align:center"><code>90B+</code></td>
+<td style="text-align:center">~90%</td>
+<td style="text-align:left">Prevents forgetting on all 17 text/EU/GPQA benchmarks</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Total Multimodal + Text SFT</strong></td>
+<td style="text-align:center"><strong>185</strong></td>
+<td style="text-align:center"><strong>236.51M</strong></td>
+<td style="text-align:center"><strong>~236B</strong></td>
+<td style="text-align:center"><strong>~346B</strong></td>
+<td style="text-align:center"><strong>~68B</strong></td>
+<td style="text-align:center"><strong>~19.7%</strong></td>
+<td style="text-align:left">—</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="alert alert-warning"><div class="alert-title">Warning</div><p><strong>Two critical empirical findings from the JUPITER scan:</strong></p>
+<ol>
+<li><strong><code>locany_v006</code> at <code>4MP</code> cap is <code>126.22B</code> raw tokens (<code>3.09B</code> loss = <code>2.45%</code>):</strong> Most high-res <code>locany</code> images (e.g., SA-1B <code>2241×1500 = 3.36MP</code>) are already under <code>4MP</code>, so keeping the <code>4MP</code> readability cap puts <code>1.0</code> full epoch at <code>126.22B</code> (<code>~0.43</code> ep = <code>54.3B</code> fits cleanly into Stage 2).</li>
+<li><strong>Current Video in <code>nemotron_video_mix.yaml</code> is only <code>77k</code> samples (<code>0.13B</code> @ 16f / <code>0.25B</code> @ 64f):</strong> <code>video_qa</code> currently points to test manifests/shards (<code>bvd_2shards</code> = 15.8k, <code>how2</code> = 4.3k, <code>coin</code> = 2.5k, <code>activitynet</code> = 1.3k, <code>molmo2_cap</code> = 1.2k). To match Qwen3.5-9B on <code>VideoMME</code> / <code>LongVideoBench</code> / <code>VideoMMMU</code>, unpack the full <code>sphere/video</code> + <code>molmo2</code> + <code>bvd</code> pools before Stage 3.</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><em>Note 1:</em> <code>midtrain_v2_mix</code> measured <code>mt_idl_wds</code> (<code>19.13M</code> → <code>40.17B</code> raw / <code>20.24B</code> loss) + <code>vora</code> (<code>29.00M</code> → <code>24.76B</code> raw / <code>2.52B</code> loss) = <code>64.93B</code>; the 3 smaller <code>pool_qa</code> caption views (<code>wordnetcap</code> 5.35M, <code>evalcap</code> 1.73M, <code>wikicap</code> 0.96M) add ~<code>+8B</code> raw (<code>~73B</code> total).</p>
+</blockquote>
+<hr />
+<h2 id="3-sample-sequence-length-distribution-6mp-samples-amp-total-tokens">3. Sample Sequence Length Distribution (<code>6MP</code> — Samples &amp; Total Tokens)</h2>
+<h3 id="3-1-overall-distribution-across-all-185-subsets-236-51m-samples-338-29b-measured-tokens">3.1 Overall Distribution Across All 185 Subsets (<code>236.51M</code> Samples, <code>338.29B</code> Measured Tokens)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"><code>seq_len</code> Bucket</th>
+<th style="text-align:center">Samples</th>
+<th style="text-align:center">Share (Samples)</th>
+<th style="text-align:center">Total Tokens (<code>6MP</code>)</th>
+<th style="text-align:center">Share (Tokens)</th>
+<th style="text-align:center">Cumul. Samples</th>
+<th style="text-align:center">Cumul. Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>≤ 2k</code></strong></td>
+<td style="text-align:center"><code>181.68M</code></td>
+<td style="text-align:center">76.8%</td>
+<td style="text-align:center"><code>126.45B</code></td>
+<td style="text-align:center">37.4%</td>
+<td style="text-align:center"><code>181.68M</code></td>
+<td style="text-align:center"><code>126.45B</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>2k – 4k</code></strong></td>
+<td style="text-align:center"><code>41.88M</code></td>
+<td style="text-align:center">17.7%</td>
+<td style="text-align:center"><code>106.71B</code></td>
+<td style="text-align:center">31.5%</td>
+<td style="text-align:center"><code>223.55M</code></td>
+<td style="text-align:center"><code>233.17B</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>4k – 8k</code></strong></td>
+<td style="text-align:center"><code>11.69M</code></td>
+<td style="text-align:center">4.9%</td>
+<td style="text-align:center"><code>68.01B</code></td>
+<td style="text-align:center">20.1%</td>
+<td style="text-align:center"><code>235.24M</code></td>
+<td style="text-align:center"><code>301.18B</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>8k – 16k</code></strong></td>
+<td style="text-align:center"><code>0.53M</code></td>
+<td style="text-align:center">0.2%</td>
+<td style="text-align:center"><code>6.41B</code></td>
+<td style="text-align:center">1.9%</td>
+<td style="text-align:center"><strong><code>235.77M</code></strong></td>
+<td style="text-align:center"><strong><code>307.59B</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>16k – 32k</code></strong></td>
+<td style="text-align:center"><code>0.42M</code></td>
+<td style="text-align:center">0.2%</td>
+<td style="text-align:center"><code>9.79B</code></td>
+<td style="text-align:center">2.9%</td>
+<td style="text-align:center"><code>236.19M</code></td>
+<td style="text-align:center"><code>317.38B</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>32k – 64k</code></strong></td>
+<td style="text-align:center"><code>0.24M</code></td>
+<td style="text-align:center">0.1%</td>
+<td style="text-align:center"><code>10.49B</code></td>
+<td style="text-align:center">3.1%</td>
+<td style="text-align:center"><code>236.42M</code></td>
+<td style="text-align:center"><code>327.87B</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>64k – 128k</code></strong></td>
+<td style="text-align:center"><code>0.05M</code></td>
+<td style="text-align:center">0.02%</td>
+<td style="text-align:center"><code>4.53B</code></td>
+<td style="text-align:center">1.3%</td>
+<td style="text-align:center"><strong><code>236.48M</code></strong></td>
+<td style="text-align:center"><strong><code>332.40B</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>&gt; 128k</code></strong></td>
+<td style="text-align:center"><code>0.03M</code></td>
+<td style="text-align:center">0.01%</td>
+<td style="text-align:center"><code>5.89B</code></td>
+<td style="text-align:center">1.7%</td>
+<td style="text-align:center"><code>236.51M</code></td>
+<td style="text-align:center"><code>338.29B</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-2-per-group-breakdown-by-cutoff-6mp-samples-total-tokens">3.2 Per-Group Breakdown by Cutoff (<code>6MP</code> — <code>Samples / Total Tokens</code>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Group</th>
+<th style="text-align:center"><code>≤ 2k</code></th>
+<th style="text-align:center"><code>≤ 4k</code></th>
+<th style="text-align:center"><code>≤ 8k</code></th>
+<th style="text-align:center"><strong><code>≤ 16k</code></strong></th>
+<th style="text-align:center"><strong><code>≤ 32k</code></strong></th>
+<th style="text-align:center"><strong><code>≤ 128k</code></strong></th>
+<th style="text-align:center"><code>&gt; 128k</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>midtrain_v2_mix</code></strong></td>
+<td style="text-align:center"><code>49.4M / 38.8B</code></td>
+<td style="text-align:center"><code>53.9M / 50.5B</code></td>
+<td style="text-align:center"><code>56.2M / 65.0B</code></td>
+<td style="text-align:center"><code>56.2M / 65.0B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mid_training_cap</code></strong></td>
+<td style="text-align:center"><code>67.2M / 34.7B</code></td>
+<td style="text-align:center"><code>71.5M / 47.2B</code></td>
+<td style="text-align:center"><code>72.5M / 53.6B</code></td>
+<td style="text-align:center"><code>72.5M / 53.6B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>locany_v006</code> (<code>4MP</code>)</strong></td>
+<td style="text-align:center"><code>35.5M / 29.0B</code></td>
+<td style="text-align:center"><code>64.2M / 107.5B</code></td>
+<td style="text-align:center"><code>68.6M / 126.2B</code></td>
+<td style="text-align:center"><code>68.6M / 126.2B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — A</strong></td>
+<td style="text-align:center"><code>3.48M / 2.19B</code></td>
+<td style="text-align:center"><code>3.54M / 2.32B</code></td>
+<td style="text-align:center"><code>3.54M / 2.32B</code></td>
+<td style="text-align:center"><code>3.54M / 2.32B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — B</strong></td>
+<td style="text-align:center"><code>10.9M / 7.80B</code></td>
+<td style="text-align:center"><code>14.1M / 17.5B</code></td>
+<td style="text-align:center"><code>14.8M / 21.7B</code></td>
+<td style="text-align:center"><code>15.1M / 25.0B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — D</strong></td>
+<td style="text-align:center"><code>6.73M / 8.16B</code></td>
+<td style="text-align:center"><code>8.18M / 11.8B</code></td>
+<td style="text-align:center"><code>8.44M / 13.3B</code></td>
+<td style="text-align:center"><code>8.44M / 13.3B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sft_pool_v12</code> — C</strong></td>
+<td style="text-align:center"><code>7.10M / 3.59B</code></td>
+<td style="text-align:center"><code>7.64M / 5.06B</code></td>
+<td style="text-align:center"><code>7.64M / 5.06B</code></td>
+<td style="text-align:center"><code>7.70M / 5.86B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_img_sft</code></strong></td>
+<td style="text-align:center"><code>2.75M / 2.89B</code></td>
+<td style="text-align:center"><code>3.22M / 4.21B</code></td>
+<td style="text-align:center"><code>3.45M / 5.44B</code></td>
+<td style="text-align:center"><code>3.59M / 7.06B</code></td>
+<td style="text-align:center"><code>3.64M / 8.01B</code></td>
+<td style="text-align:center"><code>3.64M / 8.15B</code></td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_long_doc</code></strong></td>
+<td style="text-align:center"><code>7.6k / 0.01B</code></td>
+<td style="text-align:center"><code>12k / 0.01B</code></td>
+<td style="text-align:center"><code>20k / 0.06B</code></td>
+<td style="text-align:center"><code>71k / 0.76B</code></td>
+<td style="text-align:center"><code>442k / 9.60B</code></td>
+<td style="text-align:center"><strong><code>729k / 24.48B</code></strong></td>
+<td style="text-align:center"><strong><code>30k / 5.89B</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nemotron_video</code> (<code>16f</code>)</strong></td>
+<td style="text-align:center"><code>48.5k / 0.09B</code></td>
+<td style="text-align:center"><code>52.0k / 0.10B</code></td>
+<td style="text-align:center"><code>52.0k / 0.10B</code></td>
+<td style="text-align:center"><code>52.0k / 0.10B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>video_qa</code> (<code>16f</code>)</strong></td>
+<td style="text-align:center"><code>21.2k / 0.02B</code></td>
+<td style="text-align:center"><code>25.1k / 0.03B</code></td>
+<td style="text-align:center"><code>25.1k / 0.03B</code></td>
+<td style="text-align:center"><code>25.1k / 0.03B</code></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote class="alert alert-tip"><div class="alert-title">Tip</div><p><strong>Takeaway:</strong> <strong><code>235.77M</code> samples (<code>307.59B</code> tokens = 90.9% of all tokens)</strong> fit cleanly inside <strong><code>≤ 16k</code></strong>. Literally the <strong>only</strong> pool requiring <code>&gt;16k</code> is <strong><code>nemotron_long_doc</code></strong> (<code>688k</code> samples / <code>29.6B</code> tokens above <code>16k</code>). At <code>6MP</code> per page, <code>30k</code> <code>long_doc</code> samples (<code>5.89B</code> tokens) exceed <code>128k</code>; capping multi-page PDFs to <code>1MP</code> per page shrinks <code>p99</code> from <code>232k</code> → <code>137.7k</code>, fitting ~99% inside <code>128k</code>.</p>
+</blockquote>
+<hr />
+<h2 id="4-option-a-recommended-default-3-stage-wsd-252-7b-total">4. Option A (Recommended Default): 3-Stage WSD (<code>~252.7B</code> Total)</h2>
+<p><strong>Pipeline:</strong>
+<code>Stage 1: Projector Warmup (1.0B, 8k)</code> → <code>Stage 2: Long All-Trainable Stable (194.0B, 16k, 6MP)</code> → <code>Stage 3: Long-Context + Reasoning + Video Decay (57.7B, 128k, 6MP) + SWA Merge</code></p>
+<h3 id="stage-1-projector-only-warmup-1-0b-total-tokens">Stage 1 — Projector-Only Warmup (<code>1.0B</code> Total Tokens)</h3>
+<ul>
+<li><strong>Trainable:</strong> Projector only (C-RADIOv4-H &amp; Prelude-8B frozen) · <strong>Seq / Res:</strong> <code>8k</code> / <code>4MP</code> · <strong>Schedule:</strong> Cosine</li>
+<li><strong>Data:</strong> <code>0.5B</code> <code>midtrain_v2_mix</code> + <code>0.5B</code> <code>mid_training_cap</code> (<code>&lt;0.01</code> ep each).</li>
+</ul>
+<h3 id="stage-2-main-all-trainable-stable-phase-193-98b-total-59-59b-loss-tokens">Stage 2 — Main All-Trainable Stable Phase (<code>193.98B</code> Total / <code>59.59B</code> Loss Tokens)</h3>
+<ul>
+<li><strong>Trainable:</strong> All (LLM <code>1×</code>, Projector <code>1×–2×</code>, C-RADIOv4-H <code>0.15×</code> LR) · <strong>Seq / Res:</strong> <code>16k</code> / <code>6MP</code> · <strong>Schedule:</strong> WSD Warmup + Stable · <strong>Mode:</strong> <code>thinking_fusion = true</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Subset</th>
+<th style="text-align:center">Raw (<code>B</code>, 6MP)</th>
+<th style="text-align:center">Ep.</th>
+<th style="text-align:center">Eff. (<code>B</code>)</th>
+<th style="text-align:center">Share (Total)</th>
+<th style="text-align:center">Loss Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>midtrain_v2_mix</code> (IDL + VoRA + WordNet/Wiki/Eval)</td>
+<td style="text-align:center">73.00</td>
+<td style="text-align:center">0.45</td>
+<td style="text-align:center">32.85</td>
+<td style="text-align:center">16.9%</td>
+<td style="text-align:center">18.7%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mid_training_cap</code> (LLaVA-OV-1.5 85M)</td>
+<td style="text-align:center">53.56</td>
+<td style="text-align:center">0.50</td>
+<td style="text-align:center">26.78</td>
+<td style="text-align:center">13.8%</td>
+<td style="text-align:center">13.8%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>locany_v006</code> (real + synth, <strong><code>4MP</code> cap</strong>)</td>
+<td style="text-align:center">126.22</td>
+<td style="text-align:center">0.43</td>
+<td style="text-align:center">54.27</td>
+<td style="text-align:center">27.9%</td>
+<td style="text-align:center">2.2%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sft_pool_v12</code> — <code>A</code> (RS, think/nothink)</td>
+<td style="text-align:center">2.32</td>
+<td style="text-align:center">2.00</td>
+<td style="text-align:center">4.64</td>
+<td style="text-align:center">2.4%</td>
+<td style="text-align:center">2.1%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sft_pool_v12</code> — <code>B</code> (Judge-cleaned, 178 families)</td>
+<td style="text-align:center">25.00</td>
+<td style="text-align:center">1.25</td>
+<td style="text-align:center">31.25</td>
+<td style="text-align:center">16.1%</td>
+<td style="text-align:center">16.2%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sft_pool_v12</code> — <code>D</code> (Bing/Wiki/PixMo)</td>
+<td style="text-align:center">13.33</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">13.33</td>
+<td style="text-align:center">6.9%</td>
+<td style="text-align:center">5.4%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>nemotron_img_sft</code> (V2+V3, <code>≤16k</code> slice)</td>
+<td style="text-align:center">8.15</td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">6.52</td>
+<td style="text-align:center">3.4%</td>
+<td style="text-align:center">6.6%</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>sft_pool_v12</code> — <code>C</code> (Text SFT, multilingual)</td>
+<td style="text-align:center">5.86</td>
+<td style="text-align:center">1.50</td>
+<td style="text-align:center">8.79</td>
+<td style="text-align:center">4.5%</td>
+<td style="text-align:center">11.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">Prelude-8B Original Text (midtrain + EU + GPQA)</td>
+<td style="text-align:center">100.00</td>
+<td style="text-align:center">0.16</td>
+<td style="text-align:center">16.00</td>
+<td style="text-align:center">8.2%</td>
+<td style="text-align:center">24.2%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 2 Total</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><strong>193.98</strong></td>
+<td style="text-align:center"><strong>100.0%</strong></td>
+<td style="text-align:center"><strong>100.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Group Rollup (Stage 2):</strong></p>
+<ul>
+<li><strong>Midtrain (<code>v2 + cap</code>):</strong> <code>30.7%</code> Total / <code>32.5%</code> Loss (<code>≤0.50</code> ep)</li>
+<li><strong>Localization (<code>locany</code>):</strong> <code>27.7%</code> Total / <code>2.0%</code> Loss (<code>0.40</code> ep @ <code>6MP</code>, or <code>0.82</code> ep if capped at <code>1MP</code>)</li>
+<li><strong>Vision SFT (<code>A+B+D+Nem≤16k</code>):</strong> <code>28.8%</code> Total / <code>30.3%</code> Loss</li>
+<li><strong>Text-only (<code>C0 + Orig EU/GPQA</code>):</strong> <code>12.7%</code> Total / <code>35.2%</code> Loss</li>
+</ul>
+<h3 id="stage-3-long-context-reasoning-amp-video-annealing-decay-57-73b-total-15-60b-loss-tokens">Stage 3 — Long-Context, Reasoning &amp; Video Annealing / Decay (<code>57.73B</code> Total / <code>15.60B</code> Loss Tokens)</h3>
+<ul>
+<li><strong>Trainable:</strong> All (C-RADIOv4-H at <code>0.1×</code> LR) · <strong>Seq / Res:</strong> <code>128k</code> / <code>6MP</code> <em>(recommend <code>1–2MP</code> per page on <code>long_doc</code>)</em> · <strong>Schedule:</strong> WSD Decay → SWA merge of last 3–5 checkpoints</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Subset</th>
+<th style="text-align:center">Raw (<code>B</code>, 6MP)</th>
+<th style="text-align:center">Ep.</th>
+<th style="text-align:center">Eff. (<code>B</code>)</th>
+<th style="text-align:center">Share (Total)</th>
+<th style="text-align:center">Loss Share</th>
+<th style="text-align:center">Cumul. Ep. (S2+S3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>nemotron_long_doc</code> (V2+V3, <code>≤128k</code>)</td>
+<td style="text-align:center">30.37</td>
+<td style="text-align:center">0.90</td>
+<td style="text-align:center">27.33</td>
+<td style="text-align:center">47.3%</td>
+<td style="text-align:center">17.5%</td>
+<td style="text-align:center">0.90</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>nemotron_img_sft</code> (V2+V3 CoT + Multilingual Wiki)</td>
+<td style="text-align:center">8.15</td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">6.52</td>
+<td style="text-align:center">11.3%</td>
+<td style="text-align:center">25.0%</td>
+<td style="text-align:center">1.60</td>
+</tr>
+<tr>
+<td style="text-align:left">Video (<code>nemotron_video</code> + <code>video_qa</code>, <code>64f</code>)*</td>
+<td style="text-align:center">0.25</td>
+<td style="text-align:center">4.00</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">1.7%</td>
+<td style="text-align:center">0.1%</td>
+<td style="text-align:center">4.00</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: <code>sft_pool_v12</code> — <code>A</code> (think/nothink)</td>
+<td style="text-align:center">2.32</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">2.32</td>
+<td style="text-align:center">4.0%</td>
+<td style="text-align:center">4.0%</td>
+<td style="text-align:center">3.00</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: <code>sft_pool_v12</code> — <code>B</code> (Judge-cleaned)</td>
+<td style="text-align:center">25.00</td>
+<td style="text-align:center">0.25</td>
+<td style="text-align:center">6.25</td>
+<td style="text-align:center">10.8%</td>
+<td style="text-align:center">12.4%</td>
+<td style="text-align:center">1.50</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: <code>sft_pool_v12</code> — <code>D</code> (Wiki/PixMo)</td>
+<td style="text-align:center">13.33</td>
+<td style="text-align:center">0.15</td>
+<td style="text-align:center">2.00</td>
+<td style="text-align:center">3.5%</td>
+<td style="text-align:center">3.1%</td>
+<td style="text-align:center">1.15</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: <code>locany_v006</code> (<strong><code>4MP</code> cap</strong>)</td>
+<td style="text-align:center">126.22</td>
+<td style="text-align:center">0.04</td>
+<td style="text-align:center">5.05</td>
+<td style="text-align:center">8.8%</td>
+<td style="text-align:center">0.8%</td>
+<td style="text-align:center">0.47</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: <code>sft_pool_v12</code> — <code>C</code> (Text SFT)</td>
+<td style="text-align:center">5.86</td>
+<td style="text-align:center">0.50</td>
+<td style="text-align:center">2.93</td>
+<td style="text-align:center">5.1%</td>
+<td style="text-align:center">14.0%</td>
+<td style="text-align:center">2.00</td>
+</tr>
+<tr>
+<td style="text-align:left">Replay: Prelude-8B Original Text (EU + GPQA)</td>
+<td style="text-align:center">100.00</td>
+<td style="text-align:center">0.04</td>
+<td style="text-align:center">4.00</td>
+<td style="text-align:center">6.9%</td>
+<td style="text-align:center">23.1%</td>
+<td style="text-align:center">0.20</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Stage 3 Total</strong></td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center"><strong>57.73</strong></td>
+<td style="text-align:center"><strong>100.0%</strong></td>
+<td style="text-align:center"><strong>100.0%</strong></td>
+<td style="text-align:center">—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>Video note:</em> Once full <code>sphere/video</code> + <code>molmo2</code> + <code>bvd</code> are unpacked (e.g., if Raw Video grows from <code>0.25B</code> → <code>8–12B</code>), trim <code>nemotron_long_doc</code> from <code>0.90</code> → <code>0.55</code> ep (<code>16.7B</code>) and allocate that <code>~10B</code> directly to Video (<code>~1.0</code> ep) without changing the <code>57.7B</code> Stage 3 budget.</p>
+</blockquote>
+<hr />
+<h2 id="5-alternative-stage-designs-for-discussion">5. Alternative Stage Designs (For Discussion)</h2>
+<h3 id="option-b-4-stage-with-short-s2-vit-adaptation-253b-total">Option B — 4-Stage with Short S2 ViT Adaptation (<code>~253B</code> Total)</h3>
+<p>Insert a <strong>brief S2 (<code>8B</code> tokens, <code>8k–16k</code>, <code>6MP</code>, C-RADIOv4-H + Projector only)</strong> on <code>50% midtrain_v2_mix (IDL OCR) + 30% mid_training_cap (SA-1B/MINT) + 20% locany_v006</code>, trimming Stage 2 from <code>194B</code> → <code>186B</code>. Best if a 1k-step smoke test of Option A shows noisy early ViT gradients.</p>
+<h3 id="option-c-2-branch-specialized-decay-checkpoint-merge-265b-total">Option C — 2-Branch Specialized Decay + Checkpoint Merge (<code>~265B</code> Total)</h3>
+<p>From the end of Stage 2 Stable (<code>194B</code>), launch <strong>two parallel <code>35B</code> Decay branches</strong> and merge via linear/SLERP soup:</p>
+<ul>
+<li><strong>Branch 3A — Long-Context &amp; Video (<code>35B</code>, <code>128k / 6MP</code>):</strong> <code>50%</code> <code>nemotron_long_doc</code>, <code>25%</code> Video <em>(once full pool unpacked)</em>, <code>10%</code> <code>locany</code> + <code>D</code>, <code>15%</code> Text/EU.</li>
+<li><strong>Branch 3B — Reasoning, VQA &amp; Text (<code>35B</code>, <code>16k–32k / 6MP</code>):</strong> <code>35%</code> <code>nemotron_img_sft</code> (CoT/Wiki), <code>30%</code> <code>sft_pool_v12</code> (<code>A+B+D</code>), <code>10%</code> <code>locany</code>, <code>25%</code> <code>C0</code> + Original Prelude EU/GPQA.</li>
+<li><strong>Benefit:</strong> Branch 3B runs fast at <code>16k–32k</code> without <code>128k</code> CP overhead, and you can sweep the merge ratio <code>(α, 1-α)</code> cheaply on <code>scaling_mix_v2q_val</code> + benchmarks.</li>
+</ul>
+<hr />
+<h2 id="6-comparison-matrix">6. Comparison Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Dimension</th>
+<th style="text-align:center">Option A (3-Stage WSD)</th>
+<th style="text-align:center">Option B (4-Stage + Mini-S2)</th>
+<th style="text-align:center">Option C (2-Branch Decay + Merge)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Total Tokens</strong></td>
+<td style="text-align:center"><code>252.7B</code></td>
+<td style="text-align:center"><code>252.7B</code></td>
+<td style="text-align:center"><code>265.0B</code> (<code>195B + 2×35B</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>FLOP Efficiency</strong></td>
+<td style="text-align:center">Highest</td>
+<td style="text-align:center">Very High (-3% for mini-S2)</td>
+<td style="text-align:center">High (3B runs fast at 16k–32k)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Early Stability (8B + C-RADIOv4-H)</strong></td>
+<td style="text-align:center">Good (<code>0.15×</code> ViT LR)</td>
+<td style="text-align:center">Safest</td>
+<td style="text-align:center">Good</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Long-Doc/Video vs. VQA/Text Trade-off</strong></td>
+<td style="text-align:center">Single balanced recipe</td>
+<td style="text-align:center">Single balanced recipe</td>
+<td style="text-align:center"><strong>Best</strong> (tunable merge ratio <code>α</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Operational Complexity</strong></td>
+<td style="text-align:center">Lowest</td>
+<td style="text-align:center">Low</td>
+<td style="text-align:center">Medium</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-next-steps">7. Next Steps</h2>
+<ol>
+<li><strong>Unpack / measure full Video QA pools</strong> on JUPITER (<code>/e/data1/datasets/playground/sphere/video/</code>, <code>/e/data1/mmlaion/ghosh4/opensid-video/</code>, full <code>bvd</code>) so Stage 3 has real video volume beyond the <code>77k</code> test manifests.</li>
+<li><strong>Decide <code>nemotron_long_doc</code> per-page cap</strong> (<code>6MP</code> vs. <code>1–2MP</code> so <code>&gt;128k</code> drops from <code>5.89B</code> to <code>&lt;0.5B</code>; <code>locany_v006</code> is locked at <code>4MP</code> cap = <code>126.22B</code> raw).</li>
+<li><strong>Pick Option A, B, or C</strong> and confirm the JUPITER path for the original Prelude-8B text/EU data.</li>
+</ol>
+
+  </main>
+</div>
+</body>
+</html>

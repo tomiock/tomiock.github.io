@@ -145,6 +145,7 @@
     <div class="brand-sub">Qwen3.5-35B-A3B · 24,661 samples</div>
     <div class="nav-grp">Reports</div>
     <a href="llm_audit_report.html" style="color:#fff;background:var(--surface2);font-weight:600;">LLM Data Audit Report</a>
+    <a href="sample_explorer.html">Full Sample Explorer (24.7k)</a>
     <a href="data_dashboard.html">10-Seed Data Dashboard</a>
     <a href="prelude8b_stage_design.html">Stage Design Plan</a>
     <div class="nav-grp">Overview</div>
@@ -958,7 +959,7 @@ function renderAllSubsets(){
   const ths = subCols.map(([k, lbl]) => `<th data-scol="${k}" style="position:sticky;top:0;background:var(--surface2);z-index:1;">${lbl}${subSortCol===k ? (subSortDir>0?" ▲":" ▼") : ""}</th>`).join("");
   const trs = rows.map(r => `<tr>
     <td class="mono muted">${esc(r.group)}</td>
-    <td class="mono" style="text-align:left"><a href="#explorer" class="sub-jump" data-jg="${esc(r.group)}" data-js="${esc(r.subset)}" style="color:var(--accent);text-decoration:none;">${esc(r.subset)}</a></td>
+    <td class="mono" style="text-align:left"><a href="sample_explorer.html?group=${encodeURIComponent(r.group)}&subset=${encodeURIComponent(r.subset)}" style="color:var(--accent);text-decoration:none;" title="Open all ${r.n} samples in Full Sample Explorer">${esc(r.subset)}</a></td>
     <td>${r.n}</td>
     <td>${r.est_M.toFixed(3)}</td>
     <td>${r.tok_B.toFixed(2)}</td>

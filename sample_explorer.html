@@ -89,6 +89,21 @@
     white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto;
     resize: vertical; color: #d1d9e0;
   }
+  .thumb-wrap {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 6px;
+    display: flex; justify-content: center; align-items: center; max-height: 240px; overflow: hidden;
+  }
+  .thumb-img {
+    max-width: 100%; max-height: 228px; object-fit: contain; border-radius: 4px;
+    cursor: zoom-in; transition: transform 0.15s;
+  }
+  .thumb-img:hover { transform: scale(1.02); }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    z-index: 999; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.7); }
   .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
   #loading {
     text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.95rem;
@@ -173,6 +188,7 @@
     <button id="btn-last">Last »</button>
   </div>
 </main>
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="" alt=""></div>
 
 <script>
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -185,8 +201,13 @@ const PAGE_SIZE = 20;
 
 // Row layout:
 // [0:g, 1:s, 2:imgs, 3:turns, 4:ltok, 5:task, 6:disc, 7:topic, 8:sub, 9:diff,
-//  10:qual, 11:fmt, 12:verb, 13:reas, 14:lang, 15:flags, 16:bms, 17:p, 18:a, 19:conv]
-// flags: 1=syn, 2=ocr, 4=wk, 8=spat, 16=noisy, 32=think
+//  10:qual, 11:fmt, 12:verb, 13:reas, 14:lang, 15:flags, 16:bms, 17:p, 18:a, 19:conv, 20:sid]
+// flags: 1=syn, 2=ocr, 4=wk, 8=spat, 16=noisy, 32=think, 64=has_thumb
+function openLightbox(src){
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open"); });
 function getNoiseType(r){
   const noisy = (r[15] & 16) !== 0;
   if (!noisy) return "clean";
@@ -222,10 +243,14 @@ function renderCard(r){
   const diff = r[9], qual = r[10], fmt = DICT.fmts[r[11]], verb = DICT.verbs[r[12]];
   const reas = DICT.reass[r[13]], lang = DICT.langs[r[14]];
   const fl = r[15];
-  const syn = (fl & 1) !== 0, ocr = (fl & 2) !== 0, wk = (fl & 4) !== 0, spat = (fl & 8) !== 0, noisy = (fl & 16) !== 0, think = (fl & 32) !== 0;
+  const syn = (fl & 1) !== 0, ocr = (fl & 2) !== 0, wk = (fl & 4) !== 0, spat = (fl & 8) !== 0, noisy = (fl & 16) !== 0, think = (fl & 32) !== 0, hasThumb = (fl & 64) !== 0;
   const bms = (r[16] || []).map(idx => DICT.bms[idx]);
-  const p = r[17], a = r[18], conv = r[19];
+  const p = r[17], a = r[18], conv = r[19], sid = r[20];
   const ntype = getNoiseType(r);
+
+  const thumbBlock = hasThumb
+    ? `<div class="thumb-wrap"><img class="thumb-img" src="thumbs/${sid}.webp" loading="lazy" alt="sample ${sid}" onclick="openLightbox(this.src)" onerror="this.parentElement.style.display='none'"></div>`
+    : ``;
 
   let cls = "clean";
   if (ntype === "low_quality") cls = "noisy-low";
@@ -264,6 +289,7 @@ function renderCard(r){
       <span class="pill">${esc(verb)}</span>
       ${flags}
     </div>
+    ${thumbBlock}
     ${ioBlock}
     <div class="sample-meta">Subtopic: <b>${esc(sub)}</b> · Reasoning: <b>${esc(reas)}</b> · Benchmarks: <b>${bms.map(esc).join(", ")}</b></div>
   </div>`;
@@ -313,7 +339,7 @@ function applyFilters(resetPage=true){
     if (fn === "clean" && nt !== "clean") continue;
     if (fn && !["any_noisy","true_noisy","clean"].includes(fn) && nt !== fn) continue;
     if (q) {
-      const hay = (r[17] + "\n" + r[18] + "\n" + r[8] + "\n" + DICT.subsets[r[1]]).toLowerCase();
+      const hay = (r[17] + "\n" + r[18] + "\n" + r[19] + "\n" + r[8] + "\n" + DICT.subsets[r[1]]).toLowerCase();
       if (!hay.includes(q)) continue;
     }
     out.push(r);

@@ -162,18 +162,19 @@
 <main>
   <div class="card">
     <details open>
-      <summary>18-Benchmark Contamination Summary (click any row to filter)</summary>
+      <summary id="summary-hdr">Complete 18-Benchmark Contamination Totals (full deduplicated audit — click any row to filter preview)</summary>
       <div class="summary-wrap" style="margin-top:10px;">
         <table class="summary" id="summary-table">
           <thead>
             <tr>
               <th>Eval Benchmark</th>
-              <th class="num">Stratified Samples</th>
-              <th class="num">Exact SHA-256</th>
-              <th class="num">Exact Visual (dp0)</th>
+              <th class="num">Eval Unique</th>
+              <th class="num">Leaked (dp0 / exact)</th>
               <th class="num">Near-Dup (dp2)</th>
+              <th class="num">Exact SHA-256</th>
               <th class="num">IDL Exact Page</th>
-              <th>Leaking Training Sources (in sample)</th>
+              <th class="num">Preview Pairs</th>
+              <th>Top Leak Sources (complete dataset counts)</th>
             </tr>
           </thead>
           <tbody id="summary-body"></tbody>
@@ -218,6 +219,7 @@
 <script>
 const PAGE_SIZE = 20;
 let ALL = [];
+let TOTALS = null;
 let ACTIVE = [];
 let FILTERED = [];
 let PAGE = 0;
@@ -237,13 +239,26 @@ function openLightbox(src) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
 
 async function loadData() {
-  const resp = await fetch('leak_samples.json.gz');
+  const [resp, totResp] = await Promise.all([
+    fetch('leak_samples.json.gz'),
+    fetch('leak_totals_summary.json')
+  ]);
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const ds = new DecompressionStream('gzip');
   const text = await new Response(resp.body.pipeThrough(ds)).text();
   const payload = JSON.parse(text);
   ALL = payload.records || [];
+  if (totResp.ok) TOTALS = await totResp.json();
   initUI();
+}
+
+function pctPill(n, tot) {
+  const pct = tot > 0 ? (100 * n / tot) : 0;
+  let cls = 'green';
+  if (pct >= 15) cls = 'red';
+  else if (pct >= 5) cls = 'orange';
+  else if (pct > 0) cls = 'amber';
+  return `<span class="pill ${cls}">${n.toLocaleString()} (${pct.toFixed(1)}%)</span>`;
 }
 
 function rebuildPoolView() {
@@ -252,30 +267,23 @@ function rebuildPoolView() {
   ACTIVE = origOnly ? ALL.filter(isOrigPool) : ALL;
 
   const bmCounts = {}, dsCounts = {};
-  const bmStats = {};
   for (const r of ACTIVE) {
     bmCounts[r.eval_benchmark] = (bmCounts[r.eval_benchmark] || 0) + 1;
     dsCounts[r.train_dataset] = (dsCounts[r.train_dataset] || 0) + 1;
-    if (!bmStats[r.eval_benchmark]) bmStats[r.eval_benchmark] = {n:0, sha:0, dp0:0, dp2:0, idl:0, srcs: {}};
-    const st = bmStats[r.eval_benchmark];
-    st.n++;
-    if (r.match_type === 'sha256') st.sha++;
-    else if (r.match_type === 'dp0') st.dp0++;
-    else if (r.match_type === 'dp2') st.dp2++;
-    else if (r.match_type === 'idl_doc_page_exact') st.idl++;
-    st.srcs[r.train_dataset] = (st.srcs[r.train_dataset] || 0) + 1;
   }
 
   const scopeLabel = origOnly ? 'Original Midtrain & SFT only (RS_OUT + sft_pool_v1 + mt_idl_wds)' : 'All pools incl. Nemotron';
   document.getElementById('hdr-sub').textContent =
-    `${ACTIVE.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} leak sources & ${Object.keys(bmCounts).length} benchmarks · ${scopeLabel}`;
+    `${ACTIVE.length.toLocaleString()} stratified preview pairs across ${Object.keys(dsCounts).length} leak sources · Complete totals across all 18 WP2 benchmarks · ${scopeLabel}`;
+  document.getElementById('summary-hdr').textContent =
+    `Complete 18-Benchmark Contamination Totals — ${scopeLabel} (click any leaked row to filter preview)`;
 
   const fBm = document.getElementById('f-bm');
   const prevBm = fBm.value;
   fBm.innerHTML = '<option value="">All Eval Benchmarks</option>';
   Object.entries(bmCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
     const o = document.createElement('option');
-    o.value = k; o.textContent = `${k} (${v})`;
+    o.value = k; o.textContent = `${k} (${v} preview)`;
     fBm.appendChild(o);
   });
   fBm.value = bmCounts[prevBm] ? prevBm : '';
@@ -285,31 +293,39 @@ function rebuildPoolView() {
   fDs.innerHTML = '<option value="">All Training Leak Sources</option>';
   Object.entries(dsCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
     const o = document.createElement('option');
-    o.value = k; o.textContent = `${k} (${v})`;
+    o.value = k; o.textContent = `${k} (${v} preview)`;
     fDs.appendChild(o);
   });
   fDs.value = dsCounts[prevDs] ? prevDs : '';
 
   const tbody = document.getElementById('summary-body');
   tbody.innerHTML = '';
-  Object.entries(bmStats).sort((a,b)=>b[1].n - a[1].n).forEach(([bm, st]) => {
-    const topSrcs = Object.entries(st.srcs).sort((a,b)=>b[1]-a[1]).slice(0, 5)
-      .map(([s,c]) => `${s} (${c})`).join(', ');
+  const summaryRows = TOTALS ? (origOnly ? TOTALS.orig_only : TOTALS.all_pools) : [];
+  for (const row of summaryRows) {
+    const eff = Math.max(row.dp0, row.idl_pages);
+    const prevN = bmCounts[row.bm] || 0;
+    const topSrcs = (row.top_sources || []).map(([s,c]) => `${s} (${c.toLocaleString()})`).join(', ');
+    const dp2Pct = row.eval_unique > 0 ? (100 * row.dp2 / row.eval_unique).toFixed(1) : '0.0';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><strong>${esc(bm)}</strong></td>
-      <td class="num">${st.n.toLocaleString()}</td>
-      <td class="num">${st.sha}</td>
-      <td class="num">${st.dp0}</td>
-      <td class="num">${st.dp2}</td>
-      <td class="num">${st.idl}</td>
-      <td style="color:var(--muted)">${esc(topSrcs)}</td>`;
-    tr.onclick = () => {
-      document.getElementById('f-bm').value = bm;
-      applyFilters();
-    };
+      <td><strong>${esc(row.bm)}</strong></td>
+      <td class="num">${row.eval_unique.toLocaleString()}</td>
+      <td class="num">${pctPill(eff, row.eval_unique)}</td>
+      <td class="num">${row.dp2.toLocaleString()} <span style="color:var(--muted)">(${dp2Pct}%)</span></td>
+      <td class="num">${row.sha256.toLocaleString()}</td>
+      <td class="num">${row.idl_pages ? `<span class="pill purple">${row.idl_pages}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+      <td class="num" style="color:var(--muted)">${prevN ? prevN.toLocaleString() : '0'}</td>
+      <td style="color:var(--muted)">${topSrcs ? esc(topSrcs) : '<span class="pill green">CLEAN</span>'}</td>`;
+    if (prevN > 0) {
+      tr.onclick = () => {
+        document.getElementById('f-bm').value = row.bm;
+        applyFilters();
+      };
+    } else {
+      tr.style.cursor = 'default';
+    }
     tbody.appendChild(tr);
-  });
+  }
 
   applyFilters();
 }

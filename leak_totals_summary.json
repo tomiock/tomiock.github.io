@@ -1,0 +1,918 @@
+{
+  "orig_only": [
+    {
+      "bm": "TextVQA_val",
+      "eval_unique": 3166,
+      "sha256": 4,
+      "dp0": 3166,
+      "dp2": 3166,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/TextOCRcaption",
+          3166
+        ],
+        [
+          "RS_OUT/TextOCR",
+          1752
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          9
+        ],
+        [
+          "v1/sharegpt4o__x",
+          8
+        ],
+        [
+          "RS_OUT/TextVQA",
+          4
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "RefCOCO_val",
+      "eval_unique": 5696,
+      "sha256": 5550,
+      "dp0": 5550,
+      "dp2": 5550,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/tallyqa_train",
+          5550
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          2382
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          1284
+        ],
+        [
+          "v1/dvqa_merged",
+          940
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          807
+        ],
+        [
+          "RS_OUT/CocoText",
+          392
+        ]
+      ]
+    },
+    {
+      "bm": "VQAv2_val",
+      "eval_unique": 40504,
+      "sha256": 32072,
+      "dp0": 32072,
+      "dp2": 32072,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/tallyqa_train",
+          32072
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          15689
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          7473
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          5716
+        ],
+        [
+          "v1/dvqa_merged",
+          2799
+        ],
+        [
+          "RS_OUT/MathV360K",
+          1235
+        ]
+      ]
+    },
+    {
+      "bm": "AI2D_test",
+      "eval_unique": 814,
+      "sha256": 9,
+      "dp0": 253,
+      "dp2": 335,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/AI2D",
+          252
+        ],
+        [
+          "v1/tqa__x",
+          43
+        ],
+        [
+          "RS_OUT/MathV360K",
+          6
+        ],
+        [
+          "v1/geometry3k_merged",
+          2
+        ],
+        [
+          "v1/eval_annot_qa",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "DocVQA_val",
+      "eval_unique": 1285,
+      "sha256": 2,
+      "dp0": 3,
+      "dp2": 17,
+      "idl_pages": 342,
+      "top_sources": [
+        [
+          "midtrain_v2/mt_idl_wds",
+          342
+        ],
+        [
+          "RS_OUT/DocVQA",
+          3
+        ]
+      ]
+    },
+    {
+      "bm": "MathVista_mini",
+      "eval_unique": 972,
+      "sha256": 46,
+      "dp0": 196,
+      "dp2": 250,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/geo170k_merged",
+          76
+        ],
+        [
+          "RS_OUT/Geo170K",
+          68
+        ],
+        [
+          "RS_OUT/MathV360K",
+          62
+        ],
+        [
+          "RS_OUT/AI2D",
+          48
+        ],
+        [
+          "RS_OUT/Geometry3K",
+          32
+        ],
+        [
+          "v1/geometry3k_merged",
+          32
+        ]
+      ]
+    },
+    {
+      "bm": "MMBench_EN_dev",
+      "eval_unique": 1132,
+      "sha256": 0,
+      "dp0": 205,
+      "dp2": 297,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/ScienceQA",
+          77
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          63
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          45
+        ],
+        [
+          "v1/tallyqa_train",
+          44
+        ],
+        [
+          "RS_OUT/MathV360K",
+          40
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          22
+        ]
+      ]
+    },
+    {
+      "bm": "ChartQA_test",
+      "eval_unique": 1509,
+      "sha256": 5,
+      "dp0": 259,
+      "dp2": 632,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/ChartToText",
+          246
+        ],
+        [
+          "RS_OUT/ChartQA",
+          26
+        ],
+        [
+          "v1/tqa__x",
+          7
+        ],
+        [
+          "RS_OUT/DocVQA",
+          6
+        ],
+        [
+          "RS_OUT/MathV360K",
+          3
+        ]
+      ]
+    },
+    {
+      "bm": "OCRBench",
+      "eval_unique": 930,
+      "sha256": 0,
+      "dp0": 137,
+      "dp2": 182,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/TextOCRcaption",
+          50
+        ],
+        [
+          "RS_OUT/STVQA",
+          46
+        ],
+        [
+          "RS_OUT/ESTVQA",
+          32
+        ],
+        [
+          "RS_OUT/TextOCR",
+          23
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          13
+        ],
+        [
+          "v1/tallyqa_train",
+          13
+        ]
+      ]
+    },
+    {
+      "bm": "MMStar",
+      "eval_unique": 1430,
+      "sha256": 0,
+      "dp0": 82,
+      "dp2": 187,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/MathV360K",
+          23
+        ],
+        [
+          "RS_OUT/AI2D",
+          22
+        ],
+        [
+          "RS_OUT/ScienceQA",
+          19
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          14
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          14
+        ],
+        [
+          "v1/tallyqa_train",
+          13
+        ]
+      ]
+    },
+    {
+      "bm": "MME",
+      "eval_unique": 1177,
+      "sha256": 0,
+      "dp0": 59,
+      "dp2": 70,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/lvis_instruct4v__x",
+          35
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          28
+        ],
+        [
+          "v1/sharegpt4o__x",
+          7
+        ],
+        [
+          "v1/tallyqa_train",
+          4
+        ],
+        [
+          "RS_OUT/STVQA",
+          2
+        ],
+        [
+          "RS_OUT/ChartQA",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "InfoVQA_val",
+      "eval_unique": 500,
+      "sha256": 8,
+      "dp0": 8,
+      "dp2": 8,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/dvqa_merged",
+          8
+        ],
+        [
+          "RS_OUT/DocVQA",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_val",
+      "eval_unique": 879,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 2,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/AI2D",
+          1
+        ],
+        [
+          "v1/tqa__x",
+          1
+        ],
+        [
+          "v1/sharegpt4o__x",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_Pro_10c",
+      "eval_unique": 1611,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 1,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/plotqa_merged",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_Pro_vision",
+      "eval_unique": 1730,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "RealWorldQA",
+      "eval_unique": 762,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "ScreenSpot",
+      "eval_unique": 606,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "CountBench",
+      "eval_unique": 485,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    }
+  ],
+  "all_pools": [
+    {
+      "bm": "TextVQA_val",
+      "eval_unique": 3166,
+      "sha256": 4,
+      "dp0": 3166,
+      "dp2": 3166,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/TextOCRcaption",
+          3166
+        ],
+        [
+          "RS_OUT/TextOCR",
+          1752
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          9
+        ],
+        [
+          "v1/sharegpt4o__x",
+          8
+        ],
+        [
+          "RS_OUT/TextVQA",
+          4
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "RefCOCO_val",
+      "eval_unique": 5696,
+      "sha256": 5550,
+      "dp0": 5550,
+      "dp2": 5550,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/tallyqa_train",
+          5550
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          2382
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          1284
+        ],
+        [
+          "v1/dvqa_merged",
+          940
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          807
+        ],
+        [
+          "RS_OUT/CocoText",
+          392
+        ]
+      ]
+    },
+    {
+      "bm": "VQAv2_val",
+      "eval_unique": 40504,
+      "sha256": 32072,
+      "dp0": 32072,
+      "dp2": 32072,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/tallyqa_train",
+          32072
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          15689
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          7473
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          5716
+        ],
+        [
+          "v1/dvqa_merged",
+          2799
+        ],
+        [
+          "nemotron/gqa_2",
+          1740
+        ]
+      ]
+    },
+    {
+      "bm": "AI2D_test",
+      "eval_unique": 814,
+      "sha256": 9,
+      "dp0": 253,
+      "dp2": 335,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/AI2D",
+          252
+        ],
+        [
+          "v1/tqa__x",
+          43
+        ],
+        [
+          "RS_OUT/MathV360K",
+          6
+        ],
+        [
+          "v1/geometry3k_merged",
+          2
+        ],
+        [
+          "v1/eval_annot_qa",
+          1
+        ],
+        [
+          "nemotron/mulberry_cot_2",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "DocVQA_val",
+      "eval_unique": 1285,
+      "sha256": 2,
+      "dp0": 3,
+      "dp2": 17,
+      "idl_pages": 342,
+      "top_sources": [
+        [
+          "midtrain_v2/mt_idl_wds",
+          342
+        ],
+        [
+          "RS_OUT/DocVQA",
+          3
+        ],
+        [
+          "nemotron/docvqa_cot",
+          2
+        ],
+        [
+          "nemotron/docvqa",
+          2
+        ],
+        [
+          "nemotron/mulberry_cot_1",
+          1
+        ],
+        [
+          "nemotron/mulberry_2",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MathVista_mini",
+      "eval_unique": 972,
+      "sha256": 47,
+      "dp0": 196,
+      "dp2": 250,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/geo170k_merged",
+          76
+        ],
+        [
+          "RS_OUT/Geo170K",
+          68
+        ],
+        [
+          "RS_OUT/MathV360K",
+          62
+        ],
+        [
+          "RS_OUT/AI2D",
+          48
+        ],
+        [
+          "RS_OUT/Geometry3K",
+          32
+        ],
+        [
+          "v1/geometry3k_merged",
+          32
+        ]
+      ]
+    },
+    {
+      "bm": "MMBench_EN_dev",
+      "eval_unique": 1132,
+      "sha256": 0,
+      "dp0": 205,
+      "dp2": 299,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/ScienceQA",
+          77
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          63
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          45
+        ],
+        [
+          "v1/tallyqa_train",
+          44
+        ],
+        [
+          "nemotron/mulberry_cot_2",
+          42
+        ],
+        [
+          "RS_OUT/MathV360K",
+          40
+        ]
+      ]
+    },
+    {
+      "bm": "ChartQA_test",
+      "eval_unique": 1509,
+      "sha256": 11,
+      "dp0": 259,
+      "dp2": 634,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/ChartToText",
+          246
+        ],
+        [
+          "RS_OUT/ChartQA",
+          26
+        ],
+        [
+          "nemotron/chartqa_cot",
+          21
+        ],
+        [
+          "nemotron/chartqa_1",
+          20
+        ],
+        [
+          "nemotron/chartqa_2",
+          20
+        ],
+        [
+          "v1/tqa__x",
+          7
+        ]
+      ]
+    },
+    {
+      "bm": "OCRBench",
+      "eval_unique": 930,
+      "sha256": 1,
+      "dp0": 137,
+      "dp2": 183,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/TextOCRcaption",
+          50
+        ],
+        [
+          "RS_OUT/STVQA",
+          46
+        ],
+        [
+          "RS_OUT/ESTVQA",
+          32
+        ],
+        [
+          "RS_OUT/TextOCR",
+          23
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          13
+        ],
+        [
+          "v1/tallyqa_train",
+          13
+        ]
+      ]
+    },
+    {
+      "bm": "MMStar",
+      "eval_unique": 1430,
+      "sha256": 0,
+      "dp0": 82,
+      "dp2": 187,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/MathV360K",
+          23
+        ],
+        [
+          "RS_OUT/AI2D",
+          22
+        ],
+        [
+          "RS_OUT/ScienceQA",
+          19
+        ],
+        [
+          "nemotron/mulberry_cot_2",
+          17
+        ],
+        [
+          "v1/lvis_instruct4v__x",
+          14
+        ],
+        [
+          "v1/sharegpt4v_merged",
+          14
+        ]
+      ]
+    },
+    {
+      "bm": "MME",
+      "eval_unique": 1177,
+      "sha256": 0,
+      "dp0": 59,
+      "dp2": 70,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/lvis_instruct4v__x",
+          35
+        ],
+        [
+          "RS_OUT/AOKVQA",
+          28
+        ],
+        [
+          "v1/sharegpt4o__x",
+          7
+        ],
+        [
+          "v1/tallyqa_train",
+          4
+        ],
+        [
+          "RS_OUT/STVQA",
+          2
+        ],
+        [
+          "RS_OUT/ChartQA",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "InfoVQA_val",
+      "eval_unique": 500,
+      "sha256": 8,
+      "dp0": 8,
+      "dp2": 8,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/dvqa_merged",
+          8
+        ],
+        [
+          "RS_OUT/DocVQA",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_val",
+      "eval_unique": 879,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 3,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "RS_OUT/AI2D",
+          1
+        ],
+        [
+          "v1/tqa__x",
+          1
+        ],
+        [
+          "v1/sharegpt4o__x",
+          1
+        ],
+        [
+          "nemotron/visual_web_instruct_cot",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_Pro_10c",
+      "eval_unique": 1611,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 2,
+      "idl_pages": 0,
+      "top_sources": [
+        [
+          "v1/plotqa_merged",
+          1
+        ],
+        [
+          "nemotron/visual_web_instruct_cot",
+          1
+        ]
+      ]
+    },
+    {
+      "bm": "MMMU_Pro_vision",
+      "eval_unique": 1730,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "RealWorldQA",
+      "eval_unique": 762,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "ScreenSpot",
+      "eval_unique": 606,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    },
+    {
+      "bm": "CountBench",
+      "eval_unique": 485,
+      "sha256": 0,
+      "dp0": 0,
+      "dp2": 0,
+      "idl_pages": 0,
+      "top_sources": []
+    }
+  ]
+}

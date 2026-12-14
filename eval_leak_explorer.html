@@ -58,6 +58,15 @@
   button { cursor: pointer; }
   button:hover { border-color: var(--accent); }
   button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
+  .toggle-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+    border-radius: 6px; border: 1px solid #388bfd; background: rgba(31,111,235,0.16);
+    color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .toggle-pill.off {
+    border-color: var(--border); background: var(--surface2); color: var(--muted); font-weight: 500;
+  }
+  .toggle-pill input { accent-color: #388bfd; width: 15px; height: 15px; cursor: pointer; margin: 0; }
 
   .stats-bar {
     display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
@@ -175,6 +184,10 @@
 
   <div class="card">
     <div class="controls">
+      <label class="toggle-pill" id="lbl-orig-only" title="Show only original Midtrain (mt_idl_wds) & SFT (RS_OUT / sft_pool_v1) leak sources; hide nemotron/*">
+        <input type="checkbox" id="f-orig-only" checked>
+        <span>Original Midtrain &amp; SFT only (hide Nemotron)</span>
+      </label>
       <select id="f-bm"><option value="">All Eval Benchmarks</option></select>
       <select id="f-ds"><option value="">All Training Leak Sources</option></select>
       <select id="f-mt">
@@ -205,8 +218,13 @@
 <script>
 const PAGE_SIZE = 20;
 let ALL = [];
+let ACTIVE = [];
 let FILTERED = [];
 let PAGE = 0;
+
+function isOrigPool(r) {
+  return !String(r.train_dataset || '').startsWith('nemotron/');
+}
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -228,11 +246,14 @@ async function loadData() {
   initUI();
 }
 
-function initUI() {
-  document.getElementById('loading').style.display = 'none';
+function rebuildPoolView() {
+  const origOnly = document.getElementById('f-orig-only').checked;
+  document.getElementById('lbl-orig-only').classList.toggle('off', !origOnly);
+  ACTIVE = origOnly ? ALL.filter(isOrigPool) : ALL;
+
   const bmCounts = {}, dsCounts = {};
   const bmStats = {};
-  for (const r of ALL) {
+  for (const r of ACTIVE) {
     bmCounts[r.eval_benchmark] = (bmCounts[r.eval_benchmark] || 0) + 1;
     dsCounts[r.train_dataset] = (dsCounts[r.train_dataset] || 0) + 1;
     if (!bmStats[r.eval_benchmark]) bmStats[r.eval_benchmark] = {n:0, sha:0, dp0:0, dp2:0, idl:0, srcs: {}};
@@ -245,24 +266,32 @@ function initUI() {
     st.srcs[r.train_dataset] = (st.srcs[r.train_dataset] || 0) + 1;
   }
 
+  const scopeLabel = origOnly ? 'Original Midtrain & SFT only (RS_OUT + sft_pool_v1 + mt_idl_wds)' : 'All pools incl. Nemotron';
   document.getElementById('hdr-sub').textContent =
-    `${ALL.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} leak sources & ${Object.keys(bmCounts).length} benchmarks (≤200/source)`;
+    `${ACTIVE.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} leak sources & ${Object.keys(bmCounts).length} benchmarks · ${scopeLabel}`;
 
   const fBm = document.getElementById('f-bm');
+  const prevBm = fBm.value;
+  fBm.innerHTML = '<option value="">All Eval Benchmarks</option>';
   Object.entries(bmCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
     const o = document.createElement('option');
     o.value = k; o.textContent = `${k} (${v})`;
     fBm.appendChild(o);
   });
+  fBm.value = bmCounts[prevBm] ? prevBm : '';
 
   const fDs = document.getElementById('f-ds');
+  const prevDs = fDs.value;
+  fDs.innerHTML = '<option value="">All Training Leak Sources</option>';
   Object.entries(dsCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
     const o = document.createElement('option');
     o.value = k; o.textContent = `${k} (${v})`;
     fDs.appendChild(o);
   });
+  fDs.value = dsCounts[prevDs] ? prevDs : '';
 
   const tbody = document.getElementById('summary-body');
+  tbody.innerHTML = '';
   Object.entries(bmStats).sort((a,b)=>b[1].n - a[1].n).forEach(([bm, st]) => {
     const topSrcs = Object.entries(st.srcs).sort((a,b)=>b[1]-a[1]).slice(0, 5)
       .map(([s,c]) => `${s} (${c})`).join(', ');
@@ -282,6 +311,12 @@ function initUI() {
     tbody.appendChild(tr);
   });
 
+  applyFilters();
+}
+
+function initUI() {
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('f-orig-only').addEventListener('change', rebuildPoolView);
   ['f-bm','f-ds','f-mt'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
   let qTimer = null;
   document.getElementById('f-q').addEventListener('input', () => {
@@ -305,7 +340,7 @@ function initUI() {
   document.getElementById('pg-prev').onclick = () => { if (PAGE > 0) { PAGE--; renderPage(); window.scrollTo(0, 260); } };
   document.getElementById('pg-next').onclick = () => { if ((PAGE+1)*PAGE_SIZE < FILTERED.length) { PAGE++; renderPage(); window.scrollTo(0, 260); } };
 
-  applyFilters();
+  rebuildPoolView();
 }
 
 function applyFilters() {
@@ -314,7 +349,7 @@ function applyFilters() {
   const mt = document.getElementById('f-mt').value;
   const q = document.getElementById('f-q').value.trim().toLowerCase();
 
-  FILTERED = ALL.filter(r => {
+  FILTERED = ACTIVE.filter(r => {
     if (bm && r.eval_benchmark !== bm) return false;
     if (ds && r.train_dataset !== ds) return false;
     if (mt && r.match_type !== mt) return false;
@@ -339,7 +374,7 @@ function updateStats() {
     else if (r.match_type === 'idl_doc_page_exact') idl++;
   }
   document.getElementById('stats-bar').innerHTML = `
-    <span>Showing <strong>${FILTERED.length.toLocaleString()}</strong> / ${ALL.length.toLocaleString()} pairs</span>
+    <span>Showing <strong>${FILTERED.length.toLocaleString()}</strong> / ${ACTIVE.length.toLocaleString()} pairs</span>
     <span>Exact SHA-256: <strong>${sha}</strong></span>
     <span>Exact Visual (dp0): <strong>${dp0}</strong></span>
     <span>Near-Dup (dp2): <strong>${dp2}</strong></span>

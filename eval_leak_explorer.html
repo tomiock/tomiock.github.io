@@ -1,483 +1,1321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prelude-8B — Eval Leak Explorer (Side-by-Side Matches)</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ELLIOT Image &amp; Multimodal Benchmark Contamination Heatmap</title>
 <style>
   :root {
-    --bg: #0d1117; --surface: #161b22; --surface2: #1c222b; --border: #2a313c;
-    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
-    --red: #f85149; --orange: #e06c3a; --amber: #d29922; --green: #3fb950;
-    --purple: #a371f7; --cyan: #39c5cf;
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --warn: #dc2626;
+    --chip-bg: #f1f5f9;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    line-height: 1.5; font-size: 14px;
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
   }
   header {
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 18px 28px 16px;
+    border-bottom: 1px solid #1e293b;
   }
-  header .title { font-weight: 700; font-size: 1.1rem; color: #fff; }
-  header .sub { font-size: 0.78rem; color: var(--muted); }
-  header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hdr-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    max-width: 1080px;
+  }
+  header nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
   header nav a {
-    padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; color: var(--muted);
-    text-decoration: none; border: 1px solid var(--border); background: var(--surface2);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    font-weight: 500;
   }
-  header nav a:hover { color: #fff; border-color: var(--accent); }
-  header nav a.active { background: #da3633; border-color: #f85149; color: #fff; font-weight: 600; }
+  header nav a:hover { color: #fff; border-color: #60a5fa; }
+  header nav a.active { background: #dc2626; border-color: #ef4444; color: #fff; font-weight: 600; }
+  .meta-line {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .meta-line code {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+  }
+  .wrap {
+    padding: 18px 24px 48px;
+    max-width: 100%;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .kpi .lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi .val {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 3px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .val.danger { color: #b91c1c; }
+  .kpi .val.ok { color: #0f766e; }
+  .kpi .sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    font-size: 12.5px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ctrl-group label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .seg {
+    display: inline-flex;
+    background: #f1f5f9;
+    border-radius: 7px;
+    padding: 2px;
+    border: 1px solid #e2e8f0;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #475569;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+  select, input[type="text"], button.btn {
+    padding: 5px 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  button.btn { cursor: pointer; font-weight: 500; }
+  button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  button.btn-primary:hover { background: #1d4ed8; }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .grad-bar {
+    width: 130px;
+    height: 11px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    background: linear-gradient(90deg, #fffbeb 0%, #fde68a 22%, #fb923c 48%, #ef4444 74%, #7f1d1d 100%);
+  }
 
-  main { max-width: 1580px; margin: 0 auto; padding: 20px 28px 60px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 345px;
+    gap: 16px;
+    align-items: start;
   }
-  .card h2 { margin: 0 0 10px; font-size: 0.98rem; color: #fff; }
-  .summary-wrap { overflow-x: auto; }
-  table.summary {
-    width: 100%; border-collapse: collapse; font-size: 0.8rem;
+  @media (max-width: 1280px) {
+    .main-grid { grid-template-columns: 1fr; }
   }
-  table.summary th, table.summary td {
-    padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left;
+  .table-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: auto;
+    max-height: 76vh;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
-  table.summary th { color: var(--muted); font-weight: 600; background: var(--surface2); }
-  table.summary tr:hover td { background: rgba(88,166,255,0.06); cursor: pointer; }
-  table.summary td.num, table.summary th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.hm {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
+    font-size: 11.5px;
+  }
+  table.hm th, table.hm td {
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0;
+  }
+  table.hm thead tr.cat-row th {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 6px 8px;
+    text-align: center;
+    border-right: 2px solid #334155;
+  }
+  table.hm thead tr.col-row th {
+    position: sticky;
+    top: 27px;
+    z-index: 5;
+    background: #f8fafc;
+    vertical-align: bottom;
+    padding: 8px 4px 6px;
+    min-width: 60px;
+    max-width: 72px;
+    text-align: center;
+    border-bottom: 2px solid #94a3b8;
+  }
+  table.hm thead th.sticky-left {
+    left: 0;
+    z-index: 8 !important;
+    text-align: left;
+    padding-left: 12px;
+    min-width: 260px;
+    max-width: 280px;
+    border-right: 2px solid #94a3b8;
+  }
+  table.hm thead th.sticky-tot {
+    left: 260px;
+    z-index: 8 !important;
+    min-width: 82px;
+    border-right: 2px solid #94a3b8;
+  }
+  .col-hdr-name {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 700;
+    font-size: 11.5px;
+    color: #0f172a;
+    margin: 0 auto 4px;
+    max-height: 120px;
+    white-space: nowrap;
+  }
+  .col-hdr-denom {
+    font-size: 9.5px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-top: 2px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tag-test { background: #fee2e2; color: #991b1b; }
+  .tag-val { background: #fef3c7; color: #92400e; }
+  .pool-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .dot-midtrain { background: #2563eb; }
+  .dot-rs_out { background: #dc2626; }
+  .dot-sft_v1 { background: #d97706; }
+  .dot-nemotron { background: #7c3aed; }
 
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, input[type="text"], button {
-    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-family: inherit;
+  table.hm tbody td.sticky-left {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #ffffff;
+    padding: 4px 10px 4px 12px;
+    border-right: 2px solid #cbd5e1;
+    white-space: nowrap;
   }
-  select { max-width: 280px; }
-  button { cursor: pointer; }
-  button:hover { border-color: var(--accent); }
-  button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
-  .toggle-pill {
-    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
-    border-radius: 6px; border: 1px solid #388bfd; background: rgba(31,111,235,0.16);
-    color: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; user-select: none;
+  table.hm tbody td.sticky-tot {
+    position: sticky;
+    left: 260px;
+    z-index: 3;
+    background: #f8fafc;
+    padding: 4px 8px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    border-right: 2px solid #94a3b8;
+    color: #334155;
   }
-  .toggle-pill.off {
-    border-color: var(--border); background: var(--surface2); color: var(--muted); font-weight: 500;
+  table.hm tbody tr.pin-row td.sticky-left { background: #eff6ff; }
+  table.hm tbody tr.pin-row td.sticky-tot { background: #dbeafe; }
+  table.hm tbody tr.pin-sep td { border-bottom: 3px solid #64748b !important; }
+  table.hm tbody tr.union-row td {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    border-top: 2px solid #334155;
+    font-weight: 700;
   }
-  .toggle-pill input { accent-color: #388bfd; width: 15px; height: 15px; cursor: pointer; margin: 0; }
+  table.hm tbody tr.union-row td.sticky-left,
+  table.hm tbody tr.union-row td.sticky-tot {
+    z-index: 7;
+    background: #0f172a;
+    color: #f8fafc;
+  }
+  table.hm tbody tr.union-row-2 td {
+    position: sticky;
+    bottom: 28px;
+    z-index: 4;
+    border-top: 2px solid #64748b;
+    font-weight: 700;
+  }
+  table.hm tbody tr.union-row-2 td.sticky-left,
+  table.hm tbody tr.union-row-2 td.sticky-tot {
+    z-index: 7;
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .ds-name { font-weight: 600; color: #0f172a; font-size: 11.8px; }
+  .ds-meta { font-size: 10px; color: #64748b; margin-left: 5px; font-variant-numeric: tabular-nums; }
+  td.cell {
+    text-align: center;
+    height: 27px;
+    min-width: 60px;
+    max-width: 72px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    transition: outline 0.08s;
+  }
+  td.cell:hover { outline: 2px solid #0f172a; outline-offset: -2px; z-index: 2; position: relative; }
+  td.cell.selected { outline: 2.5px solid #2563eb; outline-offset: -2px; z-index: 2; position: relative; }
+  td.cell.zero { color: #cbd5e1; background: #ffffff; cursor: default; }
 
+  .inspector {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .inspector h2 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    word-break: break-word;
+  }
+  .inspector .empty { font-size: 12.5px; color: var(--muted); }
+  .stat-pair {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12.2px;
+  }
+  .stat-pair span:first-child { color: var(--muted); }
+  .stat-pair span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    margin: 2px 4px 2px 0;
+  }
+  .pill.red { background: #fee2e2; color: #991b1b; }
+  .pill.orange { background: #ffedd5; color: #9a3412; }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.purple { background: #f3e8ff; color: #6b21a8; }
+  .pill.cyan { background: #cffafe; color: #155e75; }
+  .pill.green { background: #dcfce7; color: #166534; }
+
+  .mini-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .mini-thumbs img {
+    width: 100%;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    background: #f1f5f9;
+  }
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: #334155;
+  }
+  .notes-footer {
+    margin-top: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 12.5px;
+    color: #334155;
+  }
+  .notes-footer h3 { margin: 0 0 8px; font-size: 13.5px; color: #0f172a; }
+  .notes-footer ul { margin: 0; padding-left: 18px; }
+  .notes-footer li { margin-bottom: 5px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* Section 2: Side-by-Side Visual Pair Explorer (light theme matching heatmap) */
+  .section-hdr {
+    margin: 26px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .section-hdr h2 { margin: 0; font-size: 17px; color: #0f172a; }
+  .section-hdr .sub { font-size: 12.5px; color: var(--muted); }
   .stats-bar {
-    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
-    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-    font-size: 0.82rem; color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    width: 100%;
   }
-  .stats-bar strong { color: #fff; }
-
+  .stats-bar strong { color: #0f172a; }
   .pair-list { display: flex; flex-direction: column; gap: 14px; }
   .pair-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
-    padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
-  .pair-card.m-sha256 { border-left: 4px solid var(--red); }
-  .pair-card.m-idl { border-left: 4px solid var(--purple); }
-  .pair-card.m-dp0 { border-left: 4px solid var(--orange); }
-  .pair-card.m-dp2 { border-left: 4px solid var(--amber); }
-
+  .pair-card.m-sha256 { border-left: 4px solid #dc2626; }
+  .pair-card.m-idl { border-left: 4px solid #7c3aed; }
+  .pair-card.m-dp0 { border-left: 4px solid #ea580c; }
+  .pair-card.m-dp2 { border-left: 4px solid #d97706; }
   .pair-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pair-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 700; color: #fff; }
-  .pair-title .bm { color: var(--red); }
-  .pair-title .ds { color: var(--accent); }
-  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-
-  .pill {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
-    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
-  }
-  .pill.red { background: rgba(248,81,73,0.16); border-color: rgba(248,81,73,0.45); color: #ff8b85; }
-  .pill.orange { background: rgba(224,108,58,0.16); border-color: rgba(224,108,58,0.45); color: #f69d73; }
-  .pill.amber { background: rgba(210,153,34,0.16); border-color: rgba(210,153,34,0.45); color: #e3b341; }
-  .pill.purple { background: rgba(163,113,247,0.16); border-color: rgba(163,113,247,0.45); color: #c297ff; }
-  .pill.cyan { background: rgba(57,197,207,0.16); border-color: rgba(57,197,207,0.45); color: #56d4dd; }
-  .pill.green { background: rgba(63,185,80,0.16); border-color: rgba(63,185,80,0.45); color: #56d364; }
-
+  .pair-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700; color: #0f172a; }
+  .pair-title .bm { color: #b91c1c; }
+  .pair-title .ds { color: #1d4ed8; }
   .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
   .pane {
-    background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 12px;
-    display: flex; flex-direction: column; gap: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
   }
   .pane-hdr {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
-  .pane-hdr.eval { color: #ff8b85; }
-  .pane-hdr.train { color: #79c0ff; }
-  .pane-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.71rem; color: var(--muted); font-weight: 400; text-transform: none; }
-
+  .pane-hdr.eval { color: #b91c1c; }
+  .pane-hdr.train { color: #1d4ed8; }
+  .pane-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--muted); font-weight: 400; text-transform: none; }
   .thumb-wrap {
-    background: #010409; border: 1px solid #21262d; border-radius: 6px; padding: 6px;
-    display: flex; justify-content: center; align-items: center; height: 240px; overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 230px;
+    overflow: hidden;
   }
   .thumb-img {
-    max-width: 100%; max-height: 226px; object-fit: contain; border-radius: 4px;
-    cursor: zoom-in; transition: transform 0.15s;
+    max-width: 100%;
+    max-height: 216px;
+    object-fit: contain;
+    border-radius: 4px;
+    cursor: zoom-in;
   }
-  .thumb-img:hover { transform: scale(1.02); }
-
-  .io-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .io-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
   .io-box {
-    background: #161b22; border: 1px solid #21262d; border-radius: 6px; padding: 8px 10px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem;
-    white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto;
-    resize: vertical; color: #d1d9e0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 210px;
+    overflow-y: auto;
+    resize: vertical;
+    color: #1e293b;
   }
-  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
-  #loading { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.95rem; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  #loading-pairs { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 13px; }
   #lightbox {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.9);
     z-index: 999; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px;
   }
   #lightbox.open { display: flex; }
-  #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.7); }
-  details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.85rem; }
+  #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.6); background: #fff; }
 </style>
 </head>
 <body>
+
 <header>
-  <div>
-    <div class="title">Prelude-8B — Eval Contamination &amp; Leak Explorer</div>
-    <div class="sub" id="hdr-sub">Loading stratified eval ↔ training duplicate matches (sha256 + joint dHash/pHash + IDL doc_id)…</div>
+  <div class="hdr-top">
+    <div>
+      <h1>ELLIOT Image &amp; Multimodal Benchmark Contamination Heatmap</h1>
+      <p>Non-destructive per-benchmark overlap matrix across all 232 original Midtrain &amp; SFT datasets (<code>mt_idl_wds</code> 19.1M pages + all 50 <code>RS_OUT</code> + all 181 <code>sft_pool_v1</code>) plus 21 Nemotron datasets versus all 18 audited WP2 image benchmarks. Combines exact raw-byte SHA-256, joint 64-bit perceptual hashing (<code>dHash + 2D DCT-II pHash</code>), and exact UCSF Industry Documents Library <code>(doc_id, page_no)</code> matching.</p>
+    </div>
+    <nav>
+      <a href="data_dashboard.html">Data Dashboard</a>
+      <a href="llm_audit_report.html">LLM Audit Report</a>
+      <a href="sample_explorer.html">Sample Explorer</a>
+      <a href="eval_leak_explorer.html" class="active">Contamination Heatmap</a>
+      <a href="prelude8b_stage_design.html">Stage Design</a>
+    </nav>
   </div>
-  <nav>
-    <a href="data_dashboard.html">Data Dashboard</a>
-    <a href="llm_audit_report.html">LLM Audit Report</a>
-    <a href="sample_explorer.html">Sample Explorer</a>
-    <a href="eval_leak_explorer.html" class="active">Eval Leak Explorer</a>
-    <a href="prelude8b_stage_design.html">Stage Design</a>
-  </nav>
+  <div class="meta-line">
+    <span>Generated: <strong id="gen-time">loading…</strong></span>
+    <span>Blacklist table: <code>blacklist_eval_leaks.parquet</code> (531,763 rows)</span>
+    <span>Perceptual copy detection: <code>dHash &le; 2 &amp; pHash &le; 2</code> (4&times;16-bit MIH)</span>
+    <span>Re-scoring masks: <code>elliot-data-tools/dedup/rescore_masks/</code></span>
+  </div>
 </header>
 
-<main>
-  <div class="card">
-    <details open>
-      <summary id="summary-hdr">Complete 18-Benchmark Contamination Totals (full deduplicated audit — click any row to filter preview)</summary>
-      <div class="summary-wrap" style="margin-top:10px;">
-        <table class="summary" id="summary-table">
-          <thead>
-            <tr>
-              <th>Eval Benchmark</th>
-              <th class="num">Eval Unique</th>
-              <th class="num">Leaked (dp0 / exact)</th>
-              <th class="num">Near-Dup (dp2)</th>
-              <th class="num">Exact SHA-256</th>
-              <th class="num">IDL Exact Page</th>
-              <th class="num">Preview Pairs</th>
-              <th>Top Leak Sources (complete dataset counts)</th>
-            </tr>
-          </thead>
-          <tbody id="summary-body"></tbody>
-        </table>
+<div class="wrap">
+  <div class="kpi-row" id="kpi-row"></div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Pool Scope</label>
+      <div class="seg" id="pool-seg">
+        <button data-val="orig" class="active">Original Midtrain &amp; SFT (232)</button>
+        <button data-val="all">All incl. Nemotron (253)</button>
       </div>
-    </details>
-  </div>
-
-  <div class="card">
-    <div class="controls">
-      <label class="toggle-pill" id="lbl-orig-only" title="Show only original Midtrain (mt_idl_wds) & SFT (RS_OUT / sft_pool_v1) leak sources; hide nemotron/*">
-        <input type="checkbox" id="f-orig-only" checked>
-        <span>Original Midtrain &amp; SFT only (hide Nemotron)</span>
-      </label>
-      <select id="f-bm"><option value="">All Eval Benchmarks</option></select>
-      <select id="f-ds"><option value="">All Training Leak Sources</option></select>
-      <select id="f-mt">
-        <option value="">All Match Types</option>
-        <option value="sha256">Exact SHA-256</option>
-        <option value="idl_doc_page_exact">IDL Exact (doc_id, page_no)</option>
-        <option value="dp0">Exact Visual (dHash=0 &amp; pHash=0)</option>
-        <option value="dp2">Near-Dup (dHash≤2 &amp; pHash≤2)</option>
-      </select>
-      <input type="text" id="f-q" placeholder="Search eval/train question, answer, doc_id, file…" style="min-width:260px; flex:1;">
-      <button id="btn-shuffle">Shuffle</button>
-      <button id="btn-reset">Reset</button>
     </div>
-    <div class="stats-bar" id="stats-bar">Loading…</div>
+
+    <div class="ctrl-group">
+      <label>Color Metric</label>
+      <div class="seg" id="metric-seg">
+        <button data-val="bench_pct" class="active">% of Benchmark</button>
+        <button data-val="rows">Training Rows</button>
+        <button data-val="ds_pct">% of Dataset</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <label>Eval Split</label>
+      <div class="seg" id="scope-seg">
+        <button data-val="all" class="active">All (18 cols)</button>
+        <button data-val="test">Test / Pure Eval</button>
+        <button data-val="val">Val / Dev</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <label>Match Tier</label>
+      <div class="seg" id="mode-seg">
+        <button data-val="dp0" class="active">Exact Visual (dp0 / SHA / IDL)</button>
+        <button data-val="dp2">All incl. Near-Dup (dp2)</button>
+        <button data-val="sha">Exact SHA-256 / IDL Only</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <label>Rows</label>
+      <select id="sort-sel">
+        <option value="max_bench_pct">Sort: Highest Benchmark %</option>
+        <option value="total_rows">Sort: Most Leaked Rows</option>
+        <option value="ds_pct">Sort: Highest % of Dataset</option>
+        <option value="alpha">Sort: Alphabetical</option>
+      </select>
+      <select id="pool-filter">
+        <option value="">All Pools</option>
+        <option value="midtrain">Midtrain (IDL)</option>
+        <option value="rs_out">RS_OUT (Bucket A)</option>
+        <option value="sft_v1">sft_pool_v1 (B0–B5/D0)</option>
+        <option value="nemotron">Nemotron</option>
+      </select>
+      <label style="font-weight:500;text-transform:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="hide-clean" checked /> Hide 0-hit datasets
+      </label>
+      <input type="text" id="search-box" placeholder="Filter dataset…" style="width:145px;" />
+    </div>
+
+    <div class="legend">
+      <span id="leg-lo">0%</span>
+      <div class="grad-bar"></div>
+      <span id="leg-hi">55%+ of bench</span>
+    </div>
   </div>
 
-  <div id="loading">Decompressing <code>leak_samples.json.gz</code>…</div>
+  <div class="main-grid">
+    <div class="table-shell">
+      <table class="hm" id="hm-table"><tbody><tr><td style="padding:24px;color:#64748b;">Loading heatmap matrix…</td></tr></tbody></table>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <h2>Cell Inspector</h2>
+      <div class="empty">Click any colored cell (or UNION footer cell) in the heatmap to inspect unique eval images hit, eval QA rows affected, training rows matched, match methods, and side-by-side thumbnail previews.</div>
+    </aside>
+  </div>
+
+  <div class="notes-footer">
+    <h3>Important Audit Notes &amp; Non-Destructive Usage</h3>
+    <ul>
+      <li><strong>No raw data is deleted.</strong> Every contaminated training row is indexed in <code>blacklist_eval_leaks.parquet</code> (<code>531,763</code> rows across 232 exhaustive original directories = <code>1.34%</code> of <code>39.77M</code> rows), enabling zero-copy pointer-tar filtering of <code>sft_pool_v12_wds</code> and <code>mt_idl_wds</code> under Energon 8.0.0.</li>
+      <li><strong>TextVQA_val (100.0% visual overlap):</strong> All <strong>3,166 / 3,166</strong> <code>TextVQA_val</code> images (<code>5,000 / 5,000</code> QA rows) appear inside <code>RS_OUT/TextOCRcaption</code> with dense captions/OCR (plus <code>55.3%</code> in <code>RS_OUT/TextOCR</code>), and <code>RS_OUT/TextOCRcaption</code> also leaks <code>50/50</code> of <code>OCRBench</code>'s textVQA subset.</li>
+      <li><strong>DocVQA_val in <code>mt_idl_wds</code> (26.6% exact page overlap):</strong> 100% ID scan over <code>19.13M</code> IDL pages found <strong>342 / 1,286</strong> exact <code>(ucsf_document_id, page_no)</code> pages (<strong>256 / 938</strong> UCSF documents = <code>4,502</code> pages = <code>0.0235%</code> of IDL) with full OCR transcripts.</li>
+      <li><strong>COCO val2014 cascade (<code>RefCOCO_val</code> 99.5% &amp; <code>VQAv2_val</code> 91.6%):</strong> Driven by COCO-derived SFT pools (<code>v1/tallyqa_train</code>, <code>v1/coco_train</code>, <code>v1/coco_colors__x</code>, <code>v1/laion_220k__x</code>, <code>v1/lvis_instruct4v__x</code>, <code>v1/sharegpt4v_merged</code>, <code>RS_OUT/AOKVQA</code>).</li>
+      <li><strong>Cleared false alarms:</strong> <code>RS_OUT/IIIT5K</code> &amp; <code>IIIT5Km</code> have <strong>0 / 15</strong> overlap with <code>OCRBench</code> IIIT5K crops; <code>sft_pool_v1/eval_annot_qa</code> (<code>1.73M</code> rows, <code>elliot/bing_crawl_eval</code>) is a clean Bing web crawl (<code>0</code> exact SHA-256 hits). <code>MMMU_val</code>, <code>MMMU-Pro</code>, <code>RealWorldQA</code>, <code>ScreenSpot</code>, and <code>CountBench</code> are <strong>0% clean</strong> in the audited pools (<code>locany_v006</code> JSONL manifests pending).</li>
+      <li><strong>Note on cell counts (`r` suffix):</strong> For the ~85 additional <code>sft_pool_v1</code> datasets discovered only during the exhaustive 232-dir blacklist pass (e.g. <code>v1/coco_train</code>, <code>v1/vision_flan_merged</code>, <code>v1/svit_merged</code>), exact <em>training row counts</em> (<code>c</code>, shown with an <code>r</code> suffix in <em>% of Benchmark</em> mode) are reported; switch to <em>Training Rows</em> or <em>% of Dataset</em> for uniform exact values across all 232 datasets.</li>
+    </ul>
+  </div>
+
+  <!-- Section 2: Side-by-Side Visual Sample Pair Explorer -->
+  <div class="section-hdr" id="pair-explorer">
+    <div>
+      <h2>Side-by-Side Visual Leak Explorer</h2>
+      <div class="sub" id="pair-sub">Loading 6,021 stratified eval &harr; training duplicate pairs (&le;200/source, 10,133 WebP thumbnails)…</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <select id="f-bm"><option value="">All Eval Benchmarks</option></select>
+    <select id="f-ds"><option value="">All Training Leak Sources</option></select>
+    <select id="f-mt">
+      <option value="">All Match Types</option>
+      <option value="sha256">Exact SHA-256</option>
+      <option value="idl_doc_page_exact">IDL Exact (doc_id, page_no)</option>
+      <option value="dp0">Exact Visual (dH=0 &amp; pH=0)</option>
+      <option value="dp2">Near-Dup (dH&le;2 &amp; pH&le;2)</option>
+    </select>
+    <input type="text" id="f-q" placeholder="Search eval/train question, answer, doc_id, parquet…" style="min-width:250px;flex:1;" />
+    <button class="btn" id="btn-shuffle">Shuffle</button>
+    <button class="btn" id="btn-reset">Reset Filters</button>
+    <div class="stats-bar" id="stats-bar">Loading sample pairs…</div>
+  </div>
+
+  <div id="loading-pairs">Decompressing <code>leak_samples.json.gz</code>…</div>
   <div class="pair-list" id="pair-list"></div>
   <div class="pager" id="pager" style="display:none;">
-    <button id="pg-prev">← Prev</button>
+    <button class="btn" id="pg-prev">&larr; Prev</button>
     <span id="pg-info"></span>
-    <button id="pg-next">Next →</button>
+    <button class="btn" id="pg-next">Next &rarr;</button>
   </div>
-</main>
+</div>
 
-<div id="lightbox" onclick="this.classList.remove('open')"><img id="lb-img" src=""></div>
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="zoom"></div>
 
 <script>
-const PAGE_SIZE = 20;
-let ALL = [];
-let TOTALS = null;
-let ACTIVE = [];
-let FILTERED = [];
+let DATA = null;
+let ALL_PAIRS = [];
+let ACTIVE_PAIRS = [];
+let FILTERED_PAIRS = [];
+let PAIR_MAP = {}; // "ds|||bm" -> first few pairs for inline inspector preview
 let PAGE = 0;
+const PAGE_SIZE = 16;
 
-function isOrigPool(r) {
-  return !String(r.train_dataset || '').startsWith('nemotron/');
-}
+const state = {
+  poolScope: "orig",     // "orig" | "all"
+  metric: "bench_pct",   // "bench_pct" | "rows" | "ds_pct"
+  scope: "all",          // "all" | "test" | "val"
+  mode: "dp0",           // "dp0" | "dp2" | "sha"
+  sort: "max_bench_pct",
+  poolFilter: "",
+  hideClean: true,
+  search: "",
+  selectedKey: null,
+};
 
 function esc(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-
+function fmtNum(n) {
+  if (n === null || n === undefined) return "0";
+  if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+  if (n >= 10000) return (n / 1e3).toFixed(1) + "k";
+  return Math.round(n).toLocaleString();
+}
+function fmtPct(p) {
+  if (p >= 99.95) return "100%";
+  if (p >= 10) return p.toFixed(1) + "%";
+  if (p >= 1) return p.toFixed(1) + "%";
+  if (p >= 0.05) return p.toFixed(2) + "%";
+  return "<0.1%";
+}
 function openLightbox(src) {
-  document.getElementById('lb-img').src = src;
-  document.getElementById('lightbox').classList.add('open');
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open"); });
 
-async function loadData() {
-  const [resp, totResp] = await Promise.all([
-    fetch('leak_samples.json.gz'),
-    fetch('leak_totals_summary.json')
-  ]);
-  if (!resp.ok) throw new Error('HTTP ' + resp.status);
-  const ds = new DecompressionStream('gzip');
-  const text = await new Response(resp.body.pipeThrough(ds)).text();
-  const payload = JSON.parse(text);
-  ALL = payload.records || [];
-  if (totResp.ok) TOTALS = await totResp.json();
-  initUI();
+function heatColor(ratio) {
+  const r = Math.max(0, Math.min(1, ratio));
+  if (r <= 0) return { bg: "#ffffff", fg: "#cbd5e1" };
+  const stops = [
+    [0.00, [255, 251, 235]],
+    [0.22, [253, 230, 138]],
+    [0.48, [251, 146,  60]],
+    [0.74, [239,  68,  68]],
+    [1.00, [127,  29,  29]],
+  ];
+  for (let i = 1; i < stops.length; i++) {
+    if (r <= stops[i][0]) {
+      const t = (r - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+      const a = stops[i - 1][1], b = stops[i][1];
+      const cr = Math.round(a[0] + t * (b[0] - a[0]));
+      const cg = Math.round(a[1] + t * (b[1] - a[1]));
+      const cb = Math.round(a[2] + t * (b[2] - a[2]));
+      return { bg: `rgb(${cr},${cg},${cb})`, fg: r > 0.45 ? "#ffffff" : "#0f172a" };
+    }
+  }
+  return { bg: "#7f1d1d", fg: "#ffffff" };
 }
 
-function pctPill(n, tot) {
-  const pct = tot > 0 ? (100 * n / tot) : 0;
-  let cls = 'green';
-  if (pct >= 15) cls = 'red';
-  else if (pct >= 5) cls = 'orange';
-  else if (pct > 0) cls = 'amber';
-  return `<span class="pill ${cls}">${n.toLocaleString()} (${pct.toFixed(1)}%)</span>`;
+function getVisibleCols() {
+  if (state.scope === "all") return DATA.cols;
+  return DATA.cols.filter(c => c.split_group === state.scope);
 }
 
-function rebuildPoolView() {
-  const origOnly = document.getElementById('f-orig-only').checked;
-  document.getElementById('lbl-orig-only').classList.toggle('off', !origOnly);
-  ACTIVE = origOnly ? ALL.filter(isOrigPool) : ALL;
+function rowTotalForVisible(row, cols, modeCells) {
+  if (state.scope === "all") return row.tot_leaked[state.mode] || 0;
+  const rc = modeCells[row.name] || {};
+  let s = 0;
+  for (const c of cols) {
+    if (rc[c.id]) s += rc[c.id].c;
+  }
+  return s;
+}
 
-  const bmCounts = {}, dsCounts = {};
-  for (const r of ACTIVE) {
-    bmCounts[r.eval_benchmark] = (bmCounts[r.eval_benchmark] || 0) + 1;
-    dsCounts[r.train_dataset] = (dsCounts[r.train_dataset] || 0) + 1;
+function cellMetricVal(cell, col, row) {
+  if (!cell || (cell.c <= 0 && cell.e <= 0)) return { val: 0, ratio: 0, text: "" };
+  if (state.metric === "bench_pct") {
+    if (cell.e > 0 && col.denom > 0) {
+      const p = 100.0 * cell.e / col.denom;
+      const ratio = Math.sqrt(Math.min(1, p / 55.0));
+      return { val: p, ratio, text: fmtPct(p), isRowFallback: false };
+    }
+    // Exhaustive blacklist row-only entry (unique eval image count not tracked separately)
+    const ratio = Math.min(0.65, Math.log10(cell.c + 1) / 4.8);
+    return { val: cell.c * 0.001, ratio, text: fmtNum(cell.c) + "r", isRowFallback: true };
+  }
+  if (state.metric === "rows") {
+    const ratio = Math.min(1, Math.log10(cell.c + 1) / 4.5);
+    return { val: cell.c, ratio, text: fmtNum(cell.c), isRowFallback: false };
+  }
+  // ds_pct
+  const p = 100.0 * cell.c / Math.max(1, row.n_items);
+  const ratio = Math.sqrt(Math.min(1, p / 35.0));
+  return { val: p, ratio, text: fmtPct(p), isRowFallback: false };
+}
+
+function renderKPIs() {
+  const k = DATA.kpis;
+  const u = DATA.unions[state.poolScope][state.mode];
+  let origHitRows = 0, cleanDs = 0;
+  for (const r of DATA.rows) {
+    if (state.poolScope === "orig" && r.kind === "nemotron") continue;
+    const t = r.tot_leaked[state.mode] || 0;
+    origHitRows += t;
+    if (t === 0) cleanDs++;
+  }
+  const nDs = state.poolScope === "orig" ? k.orig_datasets : k.all_datasets;
+  const idlCell = (DATA.cells[state.mode]["midtrain_v2/mt_idl_wds"] || {})["DocVQA_val"];
+  const idlRows = idlCell ? idlCell.c : 0;
+  const idlPages = idlCell ? idlCell.e : 0;
+
+  const tvPct = u["TextVQA_val"] ? 100 * u["TextVQA_val"].e / 3166 : 0;
+  const rcPct = u["RefCOCO_val"] ? 100 * u["RefCOCO_val"].e / 5696 : 0;
+  const vqPct = u["VQAv2_val"] ? 100 * u["VQAv2_val"].e / 40504 : 0;
+  const aiPct = u["AI2D_test"] ? 100 * u["AI2D_test"].e / 814 : 0;
+  const mvPct = u["MathVista_mini"] ? 100 * u["MathVista_mini"].e / 972 : 0;
+  const chPct = u["ChartQA_test"] ? 100 * u["ChartQA_test"].e / 1509 : 0;
+  const obPct = u["OCRBench"] ? 100 * u["OCRBench"].e / 930 : 0;
+
+  const cleanBms = DATA.cols.filter(c => !(u[c.id] && u[c.id].e > 0)).length;
+
+  const cards = [
+    {
+      lbl: state.poolScope === "orig" ? "Original 232 Datasets Affected" : "All 253 Datasets Affected",
+      val: fmtNum(origHitRows),
+      cls: "danger",
+      sub: `${(100 * origHitRows / k.orig_total_rows).toFixed(2)}% of ${fmtNum(k.orig_total_rows)} rows (${cleanDs}/${nDs} datasets at 0 hits)`,
+    },
+    {
+      lbl: "Midtrain IDL -> DocVQA val",
+      val: `${idlPages} / 1,286`,
+      cls: "danger",
+      sub: `26.6% exact eval pages (${fmtNum(idlRows)} / 19.13M IDL pages = ${(100 * idlRows / k.idl_total_rows).toFixed(4)}%)`,
+    },
+    {
+      lbl: "Top Val Leaks (TextVQA / RefCOCO / VQAv2)",
+      val: `${fmtPct(tvPct)} / ${fmtPct(rcPct)}`,
+      cls: tvPct > 10 ? "danger" : "ok",
+      sub: `VQAv2 val: ${fmtPct(vqPct)} (${fmtNum(u["VQAv2_val"] ? u["VQAv2_val"].e : 0)} / 40,504 COCO val imgs)`,
+    },
+    {
+      lbl: "Top Test Leaks (AI2D / MathVista / ChartQA)",
+      val: `${fmtPct(aiPct)} / ${fmtPct(mvPct)}`,
+      cls: aiPct > 5 ? "danger" : "ok",
+      sub: `ChartQA test: ${fmtPct(chPct)} · OCRBench: ${fmtPct(obPct)} (AI2D: 44.9% of QA rows)`,
+    },
+    {
+      lbl: "Clean Eval Benchmarks (0 Unique Hits)",
+      val: `${cleanBms} / 18`,
+      cls: "ok",
+      sub: `MMMU-Pro, MMMU val, RealWorldQA, ScreenSpot*, CountBench* (*locany pending)`,
+    },
+  ];
+  document.getElementById("kpi-row").innerHTML = cards.map(c => `
+    <div class="kpi">
+      <div class="lbl">${c.lbl}</div>
+      <div class="val ${c.cls}">${c.val}</div>
+      <div class="sub">${c.sub}</div>
+    </div>`).join("");
+}
+
+function updateLegend() {
+  const lo = document.getElementById("leg-lo");
+  const hi = document.getElementById("leg-hi");
+  if (state.metric === "bench_pct") { lo.textContent = "0%"; hi.textContent = "55%+ of bench"; }
+  else if (state.metric === "rows") { lo.textContent = "1 row"; hi.textContent = "30k+ rows (log)"; }
+  else { lo.textContent = "0%"; hi.textContent = "35%+ of dataset"; }
+}
+
+function jumpToPairs(bm, ds) {
+  document.getElementById("f-bm").value = bm || "";
+  document.getElementById("f-ds").value = ds || "";
+  document.getElementById("f-mt").value = "";
+  document.getElementById("f-q").value = "";
+  applyPairFilters();
+  document.getElementById("pair-explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showInspector(row, col, cell, isUnion) {
+  const el = document.getElementById("inspector");
+  if (!cell) {
+    el.innerHTML = `
+      <h2>${esc(row.name)} &times; ${esc(col.label)}</h2>
+      <div class="stat-pair"><span>Status</span><span><span class="pill green">0 overlaps detected</span></span></div>
+      <div class="stat-pair"><span>Benchmark Split</span><span>${esc(col.split_tag)} (${fmtNum(col.denom)} unique imgs)</span></div>
+      <div class="note-box">${esc(col.note)}</div>`;
+    return;
+  }
+  const benchPct = cell.e > 0 && col.denom > 0 ? (100 * cell.e / col.denom).toFixed(2) + "%" : null;
+  const qaPct = cell.er > 0 && col.n_rows > 0 ? (100 * cell.er / col.n_rows).toFixed(2) + "%" : null;
+  const dsPct = !isUnion && row.n_items > 0 ? (100 * cell.c / row.n_items).toFixed(3) + "%" : null;
+  const methodsHtml = (cell.m || []).map(m => `<span class="pill">${esc(m)}</span>`).join("");
+
+  // Find matching preview thumbnails
+  let previews = [];
+  if (isUnion) {
+    previews = ACTIVE_PAIRS.filter(p => p.eval_benchmark === col.id).slice(0, 6);
+  } else {
+    previews = PAIR_MAP[`${row.name}|||${col.id}`] || [];
+  }
+  const pvCount = isUnion
+    ? ACTIVE_PAIRS.filter(p => p.eval_benchmark === col.id).length
+    : (cell.pv || previews.length);
+
+  const thumbHtml = previews.length
+    ? `<div style="margin-top:10px;"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Sample Matched Eval Images</div><div class="mini-thumbs">${previews.slice(0, 6).map(p => `<img src="leak_thumbs/${esc(p.eval_thumb)}" onclick="openLightbox('leak_thumbs/${esc(p.eval_thumb)}')" title="${esc(p.eval_q||'')}" />`).join("")}</div></div>`
+    : "";
+
+  const btnHtml = pvCount > 0
+    ? `<button class="btn-primary" onclick="jumpToPairs('${esc(col.id)}', '${isUnion ? "" : esc(row.name)}')">Inspect ${pvCount.toLocaleString()} Side-by-Side Visual Pairs &darr;</button>`
+    : "";
+
+  const poolNames = { midtrain: "Midtrain (IDL)", rs_out: "RS_OUT (Bucket A)", sft_v1: "sft_pool_v1 (B0–B5/D0)", nemotron: "Nemotron" };
+
+  el.innerHTML = `
+    <h2>${esc(row.name)} &times; ${esc(col.label)}</h2>
+    ${!isUnion ? `<div class="stat-pair"><span>Training Pool</span><span>${poolNames[row.kind] || row.kind}</span></div>` : ""}
+    <div class="stat-pair"><span>Benchmark Split</span><span>${esc(col.split_tag)}</span></div>
+    <div class="stat-pair"><span>Unique Eval Imgs Hit</span><span>${cell.e > 0 ? `${fmtNum(cell.e)} / ${fmtNum(col.denom)} (${benchPct})` : "<em>See row count below</em>"}</span></div>
+    ${qaPct ? `<div class="stat-pair"><span>Eval QA Rows Hit</span><span>${fmtNum(cell.er)} / ${fmtNum(col.n_rows)} (${qaPct})</span></div>` : ""}
+    <div class="stat-pair"><span>Training Rows Affected</span><span>${fmtNum(cell.c)}${dsPct ? ` (${dsPct})` : ""}</span></div>
+    ${cell.ds !== undefined ? `<div class="stat-pair"><span>Leaking Datasets Hit</span><span>${cell.ds} datasets</span></div>` : ""}
+    ${methodsHtml ? `<div style="margin-top:8px;"><div style="font-size:10.5px;font-weight:700;color:#64748b;margin-bottom:3px;">MATCH METHODS</div>${methodsHtml}</div>` : ""}
+    ${thumbHtml}
+    ${btnHtml}
+    <div class="note-box">${esc(col.note)}</div>`;
+}
+
+function renderTable() {
+  if (!DATA) return;
+  renderKPIs();
+  updateLegend();
+
+  const cols = getVisibleCols();
+  const modeCells = DATA.cells[state.mode];
+
+  // Category header spans
+  const cats = [];
+  for (const c of cols) {
+    if (!cats.length || cats[cats.length - 1].name !== c.category) cats.push({ name: c.category, count: 1 });
+    else cats[cats.length - 1].count++;
   }
 
-  const scopeLabel = origOnly ? 'Original Midtrain & SFT only (RS_OUT + sft_pool_v1 + mt_idl_wds)' : 'All pools incl. Nemotron';
-  document.getElementById('hdr-sub').textContent =
-    `${ACTIVE.length.toLocaleString()} stratified preview pairs across ${Object.keys(dsCounts).length} leak sources · Complete totals across all 18 WP2 benchmarks · ${scopeLabel}`;
-  document.getElementById('summary-hdr').textContent =
-    `Complete 18-Benchmark Contamination Totals — ${scopeLabel} (click any leaked row to filter preview)`;
+  // Filter rows by poolScope, poolFilter, search, hideClean
+  let rows = DATA.rows.filter(r => state.poolScope === "all" || r.kind !== "nemotron");
+  const pinnedRows = rows.filter(r => r.kind === "midtrain");
+  let bodyRows = rows.filter(r => r.kind !== "midtrain");
 
-  const fBm = document.getElementById('f-bm');
+  if (state.poolFilter) {
+    if (state.poolFilter === "midtrain") bodyRows = [];
+    else bodyRows = bodyRows.filter(r => r.kind === state.poolFilter);
+  }
+  const q = state.search.trim().toLowerCase();
+  if (q) {
+    bodyRows = bodyRows.filter(r => r.name.toLowerCase().includes(q));
+  }
+  if (state.hideClean) {
+    bodyRows = bodyRows.filter(r => rowTotalForVisible(r, cols, modeCells) > 0);
+  }
+
+  const maxBenchPct = (row) => {
+    const rc = modeCells[row.name] || {};
+    let mx = 0;
+    for (const c of cols) {
+      const cell = rc[c.id];
+      if (!cell) continue;
+      const p = cell.e > 0 ? (100 * cell.e / c.denom) : (Math.min(5, cell.c / 2000));
+      if (p > mx) mx = p;
+    }
+    return mx;
+  };
+
+  bodyRows.sort((a, b) => {
+    if (state.sort === "alpha") return a.name.localeCompare(b.name);
+    const ta = rowTotalForVisible(a, cols, modeCells), tb = rowTotalForVisible(b, cols, modeCells);
+    if (state.sort === "total_rows") return tb - ta || a.name.localeCompare(b.name);
+    if (state.sort === "ds_pct") return (tb / Math.max(1, b.n_items)) - (ta / Math.max(1, a.n_items)) || tb - ta;
+    const diff = maxBenchPct(b) - maxBenchPct(a);
+    if (Math.abs(diff) > 1e-6) return diff;
+    return tb - ta || a.name.localeCompare(b.name);
+  });
+
+  const showPinned = (!state.poolFilter || state.poolFilter === "midtrain") && (!q || "midtrain_v2/mt_idl_wds".includes(q));
+  const orderedRows = showPinned ? [...pinnedRows, ...bodyRows] : bodyRows;
+
+  const tagCls = sg => sg === "test" ? "tag-test" : "tag-val";
+  const hdrTitle = state.poolScope === "orig"
+    ? `Training Dataset (${orderedRows.length} shown / 232 Original)`
+    : `Training Dataset (${orderedRows.length} shown / 253 Total)`;
+
+  let html = "<thead>";
+  html += `<tr class="cat-row"><th class="sticky-left">${hdrTitle}</th><th class="sticky-tot">Total Hit</th>`;
+  for (const cat of cats) html += `<th colspan="${cat.count}">${esc(cat.name)}</th>`;
+  html += "</tr>";
+
+  html += `<tr class="col-row"><th class="sticky-left" style="font-size:11px;color:#475569;">Dataset &amp; total training rows</th><th class="sticky-tot" style="font-size:10.5px;color:#475569;">Rows hit</th>`;
+  for (const c of cols) {
+    html += `<th title="${esc(c.note)}"><div class="col-hdr-name">${esc(c.label)}</div><div class="col-hdr-denom">${fmtNum(c.denom)}</div><div><span class="tag ${tagCls(c.split_group)}">${esc(c.split_tag)}</span></div></th>`;
+  }
+  html += "</tr></thead><tbody>";
+
+  orderedRows.forEach((row, idx) => {
+    const isPin = row.kind === "midtrain";
+    const isLastPin = isPin && idx === pinnedRows.length - 1;
+    const trCls = [isPin ? "pin-row" : "", isLastPin ? "pin-sep" : ""].filter(Boolean).join(" ");
+    const rowTot = rowTotalForVisible(row, cols, modeCells);
+    const rc = modeCells[row.name] || {};
+    html += `<tr class="${trCls}">`;
+    html += `<td class="sticky-left"><span class="pool-dot dot-${row.kind}"></span><span class="ds-name">${esc(row.name)}</span><span class="ds-meta">${fmtNum(row.n_items)}</span></td>`;
+    html += `<td class="sticky-tot">${rowTot > 0 ? fmtNum(rowTot) : '<span style="color:#cbd5e1;">0</span>'}</td>`;
+    for (const c of cols) {
+      const cell = rc[c.id];
+      const cellKey = `${row.name}|||${c.id}`;
+      const selCls = state.selectedKey === cellKey ? " selected" : "";
+      if (cell && (cell.c > 0 || cell.e > 0)) {
+        const mv = cellMetricVal(cell, c, row);
+        const cs = heatColor(mv.ratio);
+        const tip = `${row.name} x ${c.label}: ${cell.e > 0 ? fmtNum(cell.e) + " unique eval imgs, " : ""}${fmtNum(cell.c)} training rows`;
+        html += `<td class="cell${selCls}" data-row="${esc(row.name)}" data-col="${esc(c.id)}" style="background:${cs.bg};color:${cs.fg};font-weight:${mv.ratio > 0.3 ? 700 : 500};" title="${esc(tip)}">${mv.text}</td>`;
+      } else {
+        html += `<td class="cell zero${selCls}" data-row="${esc(row.name)}" data-col="${esc(c.id)}">&middot;</td>`;
+      }
+    }
+    html += "</tr>";
+  });
+
+  // Sticky UNION footer rows
+  const unionSpecs = state.poolScope === "orig"
+    ? [{ key: "orig", label: "UNION: Original Midtrain & SFT (232 ds)", cls: "union-row", nItems: DATA.kpis.orig_total_rows }]
+    : [
+        { key: "orig", label: "UNION: Original Midtrain & SFT (232 ds)", cls: "union-row-2", nItems: DATA.kpis.orig_total_rows },
+        { key: "all", label: "UNION: All Pools incl. Nemotron (253 ds)", cls: "union-row", nItems: DATA.kpis.orig_total_rows },
+      ];
+
+  for (const us of unionSpecs) {
+    const uMap = DATA.unions[us.key][state.mode];
+    let totSum = 0;
+    for (const r of DATA.rows) {
+      if (us.key === "orig" && r.kind === "nemotron") continue;
+      totSum += rowTotalForVisible(r, cols, modeCells);
+    }
+    html += `<tr class="${us.cls}"><td class="sticky-left">${us.label}</td><td class="sticky-tot">${fmtNum(totSum)}</td>`;
+    for (const c of cols) {
+      const cell = uMap[c.id];
+      const cellKey = `__UNION_${us.key}|||${c.id}`;
+      const selCls = state.selectedKey === cellKey ? " selected" : "";
+      if (cell && (cell.e > 0 || cell.c > 0)) {
+        const mv = cellMetricVal(cell, c, { n_items: us.nItems });
+        const cs = heatColor(mv.ratio);
+        html += `<td class="cell${selCls}" data-union="${us.key}" data-col="${esc(c.id)}" style="background:${cs.bg};color:${cs.fg};font-weight:700;">${mv.text}</td>`;
+      } else {
+        html += `<td class="cell zero" style="background:#1e293b;color:#64748b;">0%</td>`;
+      }
+    }
+    html += "</tr>";
+  }
+
+  html += "</tbody>";
+  const tbl = document.getElementById("hm-table");
+  tbl.innerHTML = html;
+
+  tbl.querySelectorAll("td.cell").forEach(td => {
+    td.addEventListener("click", () => {
+      const colId = td.dataset.col;
+      const col = DATA.cols.find(x => x.id === colId);
+      if (td.dataset.union) {
+        const uk = td.dataset.union;
+        state.selectedKey = `__UNION_${uk}|||${colId}`;
+        const uRow = { name: uk === "orig" ? "UNION: Original Midtrain & SFT" : "UNION: All Pools incl. Nemotron", n_items: 0 };
+        showInspector(uRow, col, DATA.unions[uk][state.mode][colId], true);
+      } else {
+        const rName = td.dataset.row;
+        state.selectedKey = `${rName}|||${colId}`;
+        const row = DATA.rows.find(x => x.name === rName);
+        const cell = (DATA.cells[state.mode][rName] || {})[colId];
+        showInspector(row, col, cell, false);
+      }
+      renderTable();
+    });
+  });
+}
+
+// --- Section 2: Visual Sample Pairs ---
+function rebuildPairPool() {
+  ACTIVE_PAIRS = state.poolScope === "orig"
+    ? ALL_PAIRS.filter(r => !String(r.train_dataset || "").startsWith("nemotron/"))
+    : ALL_PAIRS;
+
+  PAIR_MAP = {};
+  const bmCounts = {}, dsCounts = {};
+  for (const r of ACTIVE_PAIRS) {
+    bmCounts[r.eval_benchmark] = (bmCounts[r.eval_benchmark] || 0) + 1;
+    dsCounts[r.train_dataset] = (dsCounts[r.train_dataset] || 0) + 1;
+    const k = `${r.train_dataset}|||${r.eval_benchmark}`;
+    if (!PAIR_MAP[k]) PAIR_MAP[k] = [];
+    if (PAIR_MAP[k].length < 6) PAIR_MAP[k].push(r);
+  }
+
+  document.getElementById("pair-sub").textContent =
+    `${ACTIVE_PAIRS.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} leak sources & ${Object.keys(bmCounts).length} benchmarks (≤200/source)`;
+
+  const fBm = document.getElementById("f-bm");
   const prevBm = fBm.value;
   fBm.innerHTML = '<option value="">All Eval Benchmarks</option>';
   Object.entries(bmCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
-    const o = document.createElement('option');
-    o.value = k; o.textContent = `${k} (${v} preview)`;
+    const o = document.createElement("option");
+    o.value = k; o.textContent = `${k} (${v})`;
     fBm.appendChild(o);
   });
-  fBm.value = bmCounts[prevBm] ? prevBm : '';
+  fBm.value = bmCounts[prevBm] ? prevBm : "";
 
-  const fDs = document.getElementById('f-ds');
+  const fDs = document.getElementById("f-ds");
   const prevDs = fDs.value;
   fDs.innerHTML = '<option value="">All Training Leak Sources</option>';
   Object.entries(dsCounts).sort((a,b)=>b[1]-a[1]).forEach(([k,v]) => {
-    const o = document.createElement('option');
-    o.value = k; o.textContent = `${k} (${v} preview)`;
+    const o = document.createElement("option");
+    o.value = k; o.textContent = `${k} (${v})`;
     fDs.appendChild(o);
   });
-  fDs.value = dsCounts[prevDs] ? prevDs : '';
+  fDs.value = dsCounts[prevDs] ? prevDs : "";
 
-  const tbody = document.getElementById('summary-body');
-  tbody.innerHTML = '';
-  const summaryRows = TOTALS ? (origOnly ? TOTALS.orig_only : TOTALS.all_pools) : [];
-  for (const row of summaryRows) {
-    const eff = Math.max(row.dp0, row.idl_pages);
-    const prevN = bmCounts[row.bm] || 0;
-    const topSrcs = (row.top_sources || []).map(([s,c]) => `${s} (${c.toLocaleString()})`).join(', ');
-    const dp2Pct = row.eval_unique > 0 ? (100 * row.dp2 / row.eval_unique).toFixed(1) : '0.0';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong>${esc(row.bm)}</strong></td>
-      <td class="num">${row.eval_unique.toLocaleString()}</td>
-      <td class="num">${pctPill(eff, row.eval_unique)}</td>
-      <td class="num">${row.dp2.toLocaleString()} <span style="color:var(--muted)">(${dp2Pct}%)</span></td>
-      <td class="num">${row.sha256.toLocaleString()}</td>
-      <td class="num">${row.idl_pages ? `<span class="pill purple">${row.idl_pages}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
-      <td class="num" style="color:var(--muted)">${prevN ? prevN.toLocaleString() : '0'}</td>
-      <td style="color:var(--muted)">${topSrcs ? esc(topSrcs) : '<span class="pill green">CLEAN</span>'}</td>`;
-    if (prevN > 0) {
-      tr.onclick = () => {
-        document.getElementById('f-bm').value = row.bm;
-        applyFilters();
-      };
-    } else {
-      tr.style.cursor = 'default';
-    }
-    tbody.appendChild(tr);
-  }
-
-  applyFilters();
+  applyPairFilters();
 }
 
-function initUI() {
-  document.getElementById('loading').style.display = 'none';
-  document.getElementById('f-orig-only').addEventListener('change', rebuildPoolView);
-  ['f-bm','f-ds','f-mt'].forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
-  let qTimer = null;
-  document.getElementById('f-q').addEventListener('input', () => {
-    clearTimeout(qTimer);
-    qTimer = setTimeout(applyFilters, 180);
-  });
-  document.getElementById('btn-shuffle').onclick = () => {
-    for (let i = FILTERED.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [FILTERED[i], FILTERED[j]] = [FILTERED[j], FILTERED[i]];
-    }
-    PAGE = 0; renderPage();
-  };
-  document.getElementById('btn-reset').onclick = () => {
-    document.getElementById('f-bm').value = '';
-    document.getElementById('f-ds').value = '';
-    document.getElementById('f-mt').value = '';
-    document.getElementById('f-q').value = '';
-    applyFilters();
-  };
-  document.getElementById('pg-prev').onclick = () => { if (PAGE > 0) { PAGE--; renderPage(); window.scrollTo(0, 260); } };
-  document.getElementById('pg-next').onclick = () => { if ((PAGE+1)*PAGE_SIZE < FILTERED.length) { PAGE++; renderPage(); window.scrollTo(0, 260); } };
+function applyPairFilters() {
+  const bm = document.getElementById("f-bm").value;
+  const ds = document.getElementById("f-ds").value;
+  const mt = document.getElementById("f-mt").value;
+  const q = document.getElementById("f-q").value.trim().toLowerCase();
 
-  rebuildPoolView();
-}
-
-function applyFilters() {
-  const bm = document.getElementById('f-bm').value;
-  const ds = document.getElementById('f-ds').value;
-  const mt = document.getElementById('f-mt').value;
-  const q = document.getElementById('f-q').value.trim().toLowerCase();
-
-  FILTERED = ACTIVE.filter(r => {
+  FILTERED_PAIRS = ACTIVE_PAIRS.filter(r => {
     if (bm && r.eval_benchmark !== bm) return false;
     if (ds && r.train_dataset !== ds) return false;
     if (mt && r.match_type !== mt) return false;
     if (q) {
-      const hay = `${r.eval_benchmark} ${r.train_dataset} ${r.eval_meta||''} ${r.eval_q||''} ${r.eval_a||''} ${r.train_q||''} ${r.train_a||''} ${r.train_loc||''}`.toLowerCase();
+      const hay = `${r.eval_benchmark} ${r.train_dataset} ${r.eval_meta||""} ${r.eval_q||""} ${r.eval_a||""} ${r.train_q||""} ${r.train_a||""} ${r.train_loc||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   PAGE = 0;
-  updateStats();
-  renderPage();
-}
-
-function updateStats() {
   let sha=0, dp0=0, dp2=0, idl=0;
-  for (const r of FILTERED) {
-    if (r.match_type === 'sha256') sha++;
-    else if (r.match_type === 'dp0') dp0++;
-    else if (r.match_type === 'dp2') dp2++;
-    else if (r.match_type === 'idl_doc_page_exact') idl++;
+  for (const r of FILTERED_PAIRS) {
+    if (r.match_type === "sha256") sha++;
+    else if (r.match_type === "dp0") dp0++;
+    else if (r.match_type === "dp2") dp2++;
+    else if (r.match_type === "idl_doc_page_exact") idl++;
   }
-  document.getElementById('stats-bar').innerHTML = `
-    <span>Showing <strong>${FILTERED.length.toLocaleString()}</strong> / ${ACTIVE.length.toLocaleString()} pairs</span>
+  document.getElementById("stats-bar").innerHTML = `
+    <span>Showing <strong>${FILTERED_PAIRS.length.toLocaleString()}</strong> / ${ACTIVE_PAIRS.length.toLocaleString()} pairs</span>
     <span>Exact SHA-256: <strong>${sha}</strong></span>
     <span>Exact Visual (dp0): <strong>${dp0}</strong></span>
     <span>Near-Dup (dp2): <strong>${dp2}</strong></span>
-    <span>IDL Exact Page: <strong>${idl}</strong></span>
-  `;
+    <span>IDL Exact Page: <strong>${idl}</strong></span>`;
+  renderPairPage();
 }
 
 function badgeFor(r) {
-  if (r.match_type === 'sha256') return ['m-sha256', '<span class="pill red">EXACT SHA-256</span>'];
-  if (r.match_type === 'idl_doc_page_exact') return ['m-idl', '<span class="pill purple">IDL EXACT (doc_id, page)</span>'];
-  if (r.match_type === 'dp0') return ['m-dp0', '<span class="pill orange">EXACT VISUAL (dH=0, pH=0)</span>'];
-  return ['m-dp2', `<span class="pill amber">NEAR-DUP (dH=${r.dhash_dist}, pH=${r.phash_dist})</span>`];
+  if (r.match_type === "sha256") return ["m-sha256", '<span class="pill red">EXACT SHA-256</span>'];
+  if (r.match_type === "idl_doc_page_exact") return ["m-idl", '<span class="pill purple">IDL EXACT (doc_id, page)</span>'];
+  if (r.match_type === "dp0") return ["m-dp0", '<span class="pill orange">EXACT VISUAL (dH=0, pH=0)</span>'];
+  return ["m-dp2", `<span class="pill amber">NEAR-DUP (dH=${r.dhash_dist}, pH=${r.phash_dist})</span>`];
 }
 
-function renderPage() {
-  const list = document.getElementById('pair-list');
-  const pager = document.getElementById('pager');
+function renderPairPage() {
+  const list = document.getElementById("pair-list");
+  const pager = document.getElementById("pager");
   const start = PAGE * PAGE_SIZE;
-  const slice = FILTERED.slice(start, start + PAGE_SIZE);
-
+  const slice = FILTERED_PAIRS.slice(start, start + PAGE_SIZE);
   if (!slice.length) {
-    list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">No matching pairs.</div>';
-    pager.style.display = 'none';
+    list.innerHTML = '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:28px;text-align:center;color:#64748b;">No visual pairs match these filters.</div>';
+    pager.style.display = "none";
     return;
   }
-
   list.innerHTML = slice.map(r => {
     const [cls, badge] = badgeFor(r);
-    const eSrc = 'leak_thumbs/' + r.eval_thumb;
-    const tSrc = 'leak_thumbs/' + r.train_thumb;
-    const eWh = r.eval_wh ? `${r.eval_wh[0]}×${r.eval_wh[1]}` : '';
-    const tWh = r.train_wh ? `${r.train_wh[0]}×${r.train_wh[1]}` : '';
-    const distPill = (r.dhash_dist >= 0) ? `<span class="pill cyan">dH=${r.dhash_dist} · pH=${r.phash_dist}</span>` : '';
+    const eSrc = "leak_thumbs/" + r.eval_thumb;
+    const tSrc = "leak_thumbs/" + r.train_thumb;
+    const eWh = r.eval_wh ? `${r.eval_wh[0]}×${r.eval_wh[1]}` : "";
+    const tWh = r.train_wh ? `${r.train_wh[0]}×${r.train_wh[1]}` : "";
+    const distPill = r.dhash_dist >= 0 ? `<span class="pill cyan">dH=${r.dhash_dist} · pH=${r.phash_dist}</span>` : "";
     return `
       <div class="pair-card ${cls}">
         <div class="pair-hdr">
-          <div class="pair-title">
-            <span class="bm">${esc(r.eval_benchmark)}</span>
-            <span style="color:var(--muted)"> ↔ </span>
-            <span class="ds">${esc(r.train_dataset)}</span>
-          </div>
-          <div class="tag-row">
-            ${badge}
-            ${distPill}
-            ${r.eval_meta ? `<span class="pill">${esc(r.eval_meta)}</span>` : ''}
-          </div>
+          <div class="pair-title"><span class="bm">${esc(r.eval_benchmark)}</span> &harr; <span class="ds">${esc(r.train_dataset)}</span></div>
+          <div>${badge}${distPill}${r.eval_meta ? `<span class="pill">${esc(r.eval_meta)}</span>` : ""}</div>
         </div>
         <div class="split-2">
           <div class="pane">
-            <div class="pane-hdr eval">
-              <span>Eval Benchmark (${esc(r.eval_benchmark)})</span>
-              <span class="pane-meta">idx=${r.eval_idx} · ${eWh}</span>
-            </div>
-            <div class="thumb-wrap">
-              <img class="thumb-img" loading="lazy" src="${esc(eSrc)}" onclick="openLightbox('${esc(eSrc)}')" alt="eval">
-            </div>
+            <div class="pane-hdr eval"><span>Eval Benchmark (${esc(r.eval_benchmark)})</span><span class="pane-meta">idx=${r.eval_idx} · ${eWh}</span></div>
+            <div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="${esc(eSrc)}" onclick="openLightbox('${esc(eSrc)}')" alt="eval"></div>
             <div class="io-lbl">Eval Question</div>
-            <div class="io-box">${esc(r.eval_q || '(none)')}</div>
+            <div class="io-box">${esc(r.eval_q || "(none)")}</div>
             <div class="io-lbl">Eval Ground-Truth Answer</div>
-            <div class="io-box">${esc(r.eval_a || '(none)')}</div>
+            <div class="io-box">${esc(r.eval_a || "(none)")}</div>
           </div>
           <div class="pane">
-            <div class="pane-hdr train">
-              <span>Training Sample (${esc(r.train_dataset)})</span>
-              <span class="pane-meta">${esc(r.train_loc || '')} · ${tWh}</span>
-            </div>
-            <div class="thumb-wrap">
-              <img class="thumb-img" loading="lazy" src="${esc(tSrc)}" onclick="openLightbox('${esc(tSrc)}')" alt="train">
-            </div>
+            <div class="pane-hdr train"><span>Training Sample (${esc(r.train_dataset)})</span><span class="pane-meta">${esc(r.train_loc || "")} · ${tWh}</span></div>
+            <div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="${esc(tSrc)}" onclick="openLightbox('${esc(tSrc)}')" alt="train"></div>
             <div class="io-lbl">Training Prompt / Question</div>
-            <div class="io-box">${esc(r.train_q || '(none)')}</div>
+            <div class="io-box">${esc(r.train_q || "(none)")}</div>
             <div class="io-lbl">Training Target / Answer</div>
-            <div class="io-box">${esc(r.train_a || '(none)')}</div>
+            <div class="io-box">${esc(r.train_a || "(none)")}</div>
           </div>
         </div>
       </div>`;
-  }).join('');
-
-  const totalPages = Math.ceil(FILTERED.length / PAGE_SIZE);
-  document.getElementById('pg-info').textContent = `Page ${PAGE + 1} / ${totalPages} (${start + 1}–${Math.min(start + PAGE_SIZE, FILTERED.length)} of ${FILTERED.length.toLocaleString()})`;
-  document.getElementById('pg-prev').disabled = PAGE === 0;
-  document.getElementById('pg-next').disabled = PAGE + 1 >= totalPages;
-  pager.style.display = 'flex';
+  }).join("");
+  const totalPages = Math.ceil(FILTERED_PAIRS.length / PAGE_SIZE);
+  document.getElementById("pg-info").textContent = `Page ${PAGE + 1} / ${totalPages} (${start + 1}–${Math.min(start + PAGE_SIZE, FILTERED_PAIRS.length)} of ${FILTERED_PAIRS.length.toLocaleString()})`;
+  document.getElementById("pg-prev").disabled = PAGE === 0;
+  document.getElementById("pg-next").disabled = PAGE + 1 >= totalPages;
+  pager.style.display = "flex";
 }
 
-loadData().catch(err => {
-  document.getElementById('loading').innerHTML = `<span style="color:var(--red)">Failed to load leak_samples.json.gz: ${esc(err.message)}</span>`;
+function bindSeg(id, key, onChange) {
+  const el = document.getElementById(id);
+  el.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state[key] = btn.dataset.val;
+      if (onChange) onChange();
+      renderTable();
+    });
+  });
+}
+
+bindSeg("pool-seg", "poolScope", () => { if (ALL_PAIRS.length) rebuildPairPool(); });
+bindSeg("metric-seg", "metric");
+bindSeg("scope-seg", "scope");
+bindSeg("mode-seg", "mode");
+
+document.getElementById("sort-sel").addEventListener("change", e => { state.sort = e.target.value; renderTable(); });
+document.getElementById("pool-filter").addEventListener("change", e => { state.poolFilter = e.target.value; renderTable(); });
+document.getElementById("hide-clean").addEventListener("change", e => { state.hideClean = e.target.checked; renderTable(); });
+document.getElementById("search-box").addEventListener("input", e => { state.search = e.target.value; renderTable(); });
+
+["f-bm","f-ds","f-mt"].forEach(id => document.getElementById(id).addEventListener("change", applyPairFilters));
+let qTimer = null;
+document.getElementById("f-q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(applyPairFilters, 180); });
+document.getElementById("btn-shuffle").onclick = () => {
+  for (let i = FILTERED_PAIRS.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [FILTERED_PAIRS[i], FILTERED_PAIRS[j]] = [FILTERED_PAIRS[j], FILTERED_PAIRS[i]];
+  }
+  PAGE = 0; renderPairPage();
+};
+document.getElementById("btn-reset").onclick = () => {
+  document.getElementById("f-bm").value = "";
+  document.getElementById("f-ds").value = "";
+  document.getElementById("f-mt").value = "";
+  document.getElementById("f-q").value = "";
+  applyPairFilters();
+};
+document.getElementById("pg-prev").onclick = () => { if (PAGE > 0) { PAGE--; renderPairPage(); document.getElementById("pair-explorer").scrollIntoView({ behavior: "smooth" }); } };
+document.getElementById("pg-next").onclick = () => { if ((PAGE + 1) * PAGE_SIZE < FILTERED_PAIRS.length) { PAGE++; renderPairPage(); document.getElementById("pair-explorer").scrollIntoView({ behavior: "smooth" }); } };
+
+async function boot() {
+  // 1. Load heatmap matrix immediately (~122 KB)
+  const hmResp = await fetch("heatmap_data.json");
+  if (!hmResp.ok) throw new Error("Failed to load heatmap_data.json: HTTP " + hmResp.status);
+  DATA = await hmResp.json();
+  document.getElementById("gen-time").textContent = DATA.generated_at;
+  renderTable();
+
+  // 2. Load stratified visual sample pairs in background (~2.1 MB gz)
+  const pResp = await fetch("leak_samples.json.gz");
+  if (!pResp.ok) throw new Error("Failed to load leak_samples.json.gz: HTTP " + pResp.status);
+  const ds = new DecompressionStream("gzip");
+  const text = await new Response(pResp.body.pipeThrough(ds)).text();
+  ALL_PAIRS = (JSON.parse(text).records) || [];
+  document.getElementById("loading-pairs").style.display = "none";
+  rebuildPairPool();
+}
+
+boot().catch(err => {
+  document.getElementById("hm-table").innerHTML = `<tbody><tr><td style="padding:20px;color:#b91c1c;">Error: ${esc(err.message)}</td></tr></tbody>`;
 });
 </script>
 </body>

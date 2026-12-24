@@ -314,6 +314,9 @@
   .dot-rs_out { background: #dc2626; }
   .dot-sft_v1 { background: #d97706; }
   .dot-nemotron { background: #7c3aed; }
+  .dot-s3cd { background: #7c3aed; }
+  .pair-card.m-idl_same_doc { border-left: 4px solid #a78bfa; }
+  .no-eval { padding: 18px; font-size: 12px; color: #64748b; text-align: center; }
 
   table.hm tbody td.sticky-left {
     position: sticky;
@@ -586,8 +589,8 @@
 <header>
   <div class="hdr-top">
     <div>
-      <h1>ELLIOT Image &amp; Multimodal Benchmark Contamination Heatmap</h1>
-      <p>Non-destructive per-benchmark overlap matrix across all 232 original Midtrain &amp; SFT datasets (<code>mt_idl_wds</code> 19.1M pages + all 50 <code>RS_OUT</code> + all 181 <code>sft_pool_v1</code>) plus 21 Nemotron datasets versus all 18 audited WP2 image benchmarks. Combines exact raw-byte SHA-256, joint 64-bit perceptual hashing (<code>dHash + 2D DCT-II pHash</code>), and exact UCSF Industry Documents Library <code>(doc_id, page_no)</code> matching.</p>
+      <h1>ELLIOT v1.2 Training Mix: Benchmark Contamination Heatmap</h1>
+      <p>Per-benchmark overlap of the ElliotVL v1.2 training manifests as they are trained: the 5 S2 mid-train datasets and the 313 S3 SFT subsets (<span id="hdr-entries">90.93M</span> manifest entries, every one scanned) against 31 image benchmarks (the eval16 suite plus VQAv2, RefCOCO, ScreenSpot, CountBench, PixMo-Count and the MMMU-Pro vision split). A training image matches an eval image when the raw bytes are identical (SHA-256) or when both its dHash and its pHash are within 2 bits of that eval image; IDL pages also match by DocVQA document and page id. Scan on Leonardo, 2026-12-24. The earlier source-level audit (253 source datasets, 18 benchmarks) is kept at <a href="eval_leak_explorer_20261218.html">eval_leak_explorer_20261218.html</a>.</p>
     </div>
     <nav>
       <a href="data_dashboard.html">Data Dashboard</a>
@@ -599,9 +602,9 @@
   </div>
   <div class="meta-line">
     <span>Generated: <strong id="gen-time">loading…</strong></span>
-    <span>Blacklist table: <code>blacklist_eval_leaks.parquet</code> (531,763 rows)</span>
-    <span>Perceptual copy detection: <code>dHash &le; 2 &amp; pHash &le; 2</code> (4&times;16-bit MIH)</span>
-    <span>Re-scoring masks: <code>elliot-data-tools/dedup/rescore_masks/</code></span>
+    <span>Blacklist: <code>checks/contam/exact/blacklist_entries.parquet</code> (<span id="hdr-bl">616,718</span> entries)</span>
+    <span>Perceptual copy detection: <code>dHash &le; 2 &amp; pHash &le; 2</code> per eval image (4&times;16-bit MIH)</span>
+    <span>Clean manifests: <code>elliot_data/clean_v12</code> (all hits at dp2 dropped)</span>
   </div>
 </header>
 
@@ -609,14 +612,6 @@
   <div class="kpi-row" id="kpi-row"></div>
 
   <div class="controls">
-    <div class="ctrl-group">
-      <label>Pool Scope</label>
-      <div class="seg" id="pool-seg">
-        <button data-val="orig" class="active">Original Midtrain &amp; SFT (232)</button>
-        <button data-val="all">All incl. Nemotron (253)</button>
-      </div>
-    </div>
-
     <div class="ctrl-group">
       <label>Color Metric</label>
       <div class="seg" id="metric-seg">
@@ -629,7 +624,8 @@
     <div class="ctrl-group">
       <label>Eval Split</label>
       <div class="seg" id="scope-seg">
-        <button data-val="all" class="active">All (18 cols)</button>
+        <button data-val="all" class="active">All (31 cols)</button>
+        <button data-val="suite">Eval suite (eval16)</button>
         <button data-val="test">Test / Pure Eval</button>
         <button data-val="val">Val / Dev</button>
       </div>
@@ -654,15 +650,15 @@
       </select>
       <select id="pool-filter">
         <option value="">All Pools</option>
-        <option value="midtrain">Midtrain (IDL)</option>
-        <option value="rs_out">RS_OUT (Bucket A)</option>
-        <option value="sft_v1">sft_pool_v1 (B0–B5/D0)</option>
-        <option value="nemotron">Nemotron</option>
+        <option value="midtrain">S2 mid-train</option>
+        <option value="rs_out">S3 bucket A</option>
+        <option value="sft_v1">S3 B0–B5</option>
+        <option value="s3cd">S3 C0 / D0–D3</option>
       </select>
       <label style="font-weight:500;text-transform:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-        <input type="checkbox" id="hide-clean" checked /> Hide 0-hit datasets
+        <input type="checkbox" id="hide-clean" checked /> Hide 0-hit subsets
       </label>
-      <input type="text" id="search-box" placeholder="Filter dataset…" style="width:145px;" />
+      <input type="text" id="search-box" placeholder="Filter subset…" style="width:145px;" />
     </div>
 
     <div class="legend">
@@ -684,14 +680,16 @@
   </div>
 
   <div class="notes-footer">
-    <h3>Important Audit Notes &amp; Non-Destructive Usage</h3>
+    <h3>Audit Notes &amp; How the Blacklist Is Used</h3>
     <ul>
-      <li><strong>No raw data is deleted.</strong> Every contaminated training row is indexed in <code>blacklist_eval_leaks.parquet</code> (<code>531,763</code> rows across 232 exhaustive original directories = <code>1.34%</code> of <code>39.77M</code> rows), enabling zero-copy pointer-tar filtering of <code>sft_pool_v12_wds</code> and <code>mt_idl_wds</code> under Energon 8.0.0.</li>
-      <li><strong>TextVQA_val (100.0% visual overlap):</strong> All <strong>3,166 / 3,166</strong> <code>TextVQA_val</code> images (<code>5,000 / 5,000</code> QA rows) appear inside <code>RS_OUT/TextOCRcaption</code> with dense captions/OCR (plus <code>55.3%</code> in <code>RS_OUT/TextOCR</code>), and <code>RS_OUT/TextOCRcaption</code> also leaks <code>50/50</code> of <code>OCRBench</code>'s textVQA subset.</li>
-      <li><strong>DocVQA_val in <code>mt_idl_wds</code> (26.6% exact page overlap):</strong> 100% ID scan over <code>19.13M</code> IDL pages found <strong>342 / 1,286</strong> exact <code>(ucsf_document_id, page_no)</code> pages (<strong>256 / 938</strong> UCSF documents = <code>4,502</code> pages = <code>0.0235%</code> of IDL) with full OCR transcripts.</li>
-      <li><strong>COCO val2014 cascade (<code>RefCOCO_val</code> 99.5% &amp; <code>VQAv2_val</code> 91.6%):</strong> Driven by COCO-derived SFT pools (<code>v1/tallyqa_train</code>, <code>v1/coco_train</code>, <code>v1/coco_colors__x</code>, <code>v1/laion_220k__x</code>, <code>v1/lvis_instruct4v__x</code>, <code>v1/sharegpt4v_merged</code>, <code>RS_OUT/AOKVQA</code>).</li>
-      <li><strong>Cleared false alarms:</strong> <code>RS_OUT/IIIT5K</code> &amp; <code>IIIT5Km</code> have <strong>0 / 15</strong> overlap with <code>OCRBench</code> IIIT5K crops; <code>sft_pool_v1/eval_annot_qa</code> (<code>1.73M</code> rows, <code>elliot/bing_crawl_eval</code>) is a clean Bing web crawl (<code>0</code> exact SHA-256 hits). <code>MMMU_val</code>, <code>MMMU-Pro</code>, <code>RealWorldQA</code>, <code>ScreenSpot</code>, and <code>CountBench</code> are <strong>0% clean</strong> in the audited pools (<code>locany_v006</code> JSONL manifests pending).</li>
-      <li><strong>Note on cell counts (`r` suffix):</strong> For the ~85 additional <code>sft_pool_v1</code> datasets discovered only during the exhaustive 232-dir blacklist pass (e.g. <code>v1/coco_train</code>, <code>v1/vision_flan_merged</code>, <code>v1/svit_merged</code>), exact <em>training row counts</em> (<code>c</code>, shown with an <code>r</code> suffix in <em>% of Benchmark</em> mode) are reported; switch to <em>Training Rows</em> or <em>% of Dataset</em> for uniform exact values across all 232 datasets.</li>
+      <li><strong>No data is deleted.</strong> <code>blacklist_entries.parquet</code> lists <code>616,718</code> of the <code>90.93M</code> manifest entries (<code>0.68%</code>; S2 <code>6,103</code> = 0.011%, S3 <code>610,615</code> = 1.76%). The clean mixes (<code>elliot_data/clean_v12</code>, used by the <code>*_clean.yaml</code> configs) are copies of the manifest tars without those entries; the parquets are unchanged. 161 of the 318 subsets have no hit.</li>
+      <li><strong>Threshold.</strong> Exact SHA-256 + IDL pages alone flag <code>126,523</code> entries; dH = pH = 0 flags <code>523,157</code>; the dp2 rule used for the clean mixes flags <code>616,718</code>. Most of the step from dp0 to dp2 comes from charts and diagrams (ChartQA 308 &rarr; 729 images), where near-identical templates are common; check those pairs below before trusting dp2 there.</li>
+      <li><strong>TextVQA_val (100%):</strong> all <strong>3,166 / 3,166</strong> images appear in <code>S3/A/TextOCRcaption</code>, and 1,808 in each of <code>S3/A/TextOCR_RS_think</code> / <code>_nothink</code>.</li>
+      <li><strong>DocVQA_val via IDL (27.5%):</strong> <code>S2/idl</code> holds <strong>341 / 1,286</strong> DocVQA val pages by exact (UCSF document, page) id and 4,502 pages of the same documents. All of them are dropped from the clean S2 mix.</li>
+      <li><strong>COCO cascade (VQAv2_val 99.9%, RefCOCO 100%):</strong> COCO-derived SFT subsets (<code>S3/B1/coco_train</code>, <code>coco_colors__x</code>, <code>S3/B2/laion_220k__x</code>, <code>S3/B4/tallyqa_train</code>, <code>S3/B3/lvis_instruct4v__x</code>, <code>S3/A/AOKVQA_RS_*</code>). These two benchmarks are not in the eval16 suite but account for most of the blacklist; matching only eval16 + IDL would flag <code>46,897</code> entries.</li>
+      <li><strong>Eval-suite test sets:</strong> AI2D test 41.4% (mostly <code>S3/A/AI2D_longform</code>), ChartQA test 48.3% at dp2 / 20.4% at dp0 (<code>S3/B1/chart2text_merged</code>, <code>S3/A/ChartToText</code>, <code>S3/B4/tinychart_train__x</code>), MathVista mini 32.2%, MME 19.6%, MMStar 16.9%, HallusionBench 23.1%.</li>
+      <li><strong>Nearly clean:</strong> RealWorldQA (3 images), MMMU val (8), MMMU-Pro (17 / 23), ScreenSpot (&le;2), SEEDBench (1.3%), PerceptionBench (1.5%); MMMU-Pro vision has no hit. <code>S3/B3/pixmo_pixmo_count__x</code> contains 94.5% of PixMo-Count.</li>
+      <li><strong>Method.</strong> Every image of every manifest entry was hashed (SHA-256 of the raw bytes, 64-bit dHash and DCT pHash) and matched against the 31 benchmarks with 4&times;16-bit multi-index hashing. A match needs dH &le; 2 and pH &le; 2 <em>to the same eval image</em>. <em>% of Benchmark</em> counts unique eval images; <em>Training Rows</em> counts manifest entries, so a row listed twice in a mix counts twice. Eval thumbnails exist for the VLMEvalKit TSV benchmarks and for images already shown on the 2026-12-18 page; VQAv2, RefCOCO, ScreenSpot, CountBench and PixMo pairs may show the training side only.</li>
     </ul>
   </div>
 
@@ -699,7 +697,7 @@
   <div class="section-hdr" id="pair-explorer">
     <div>
       <h2>Side-by-Side Visual Leak Explorer</h2>
-      <div class="sub" id="pair-sub">Loading 6,021 stratified eval &harr; training duplicate pairs (&le;200/source, 10,133 WebP thumbnails)…</div>
+      <div class="sub" id="pair-sub">Loading stratified eval &harr; training pairs (&le;20 per subset)…</div>
     </div>
   </div>
 
@@ -710,6 +708,7 @@
       <option value="">All Match Types</option>
       <option value="sha256">Exact SHA-256</option>
       <option value="idl_doc_page_exact">IDL Exact (doc_id, page_no)</option>
+      <option value="idl_same_doc">IDL same document (other page)</option>
       <option value="dp0">Exact Visual (dH=0 &amp; pH=0)</option>
       <option value="dp2">Near-Dup (dH&le;2 &amp; pH&le;2)</option>
     </select>
@@ -799,6 +798,7 @@ function heatColor(ratio) {
 
 function getVisibleCols() {
   if (state.scope === "all") return DATA.cols;
+  if (state.scope === "suite") return DATA.cols.filter(c => c.suite);
   return DATA.cols.filter(c => c.split_group === state.scope);
 }
 
@@ -836,60 +836,31 @@ function cellMetricVal(cell, col, row) {
 
 function renderKPIs() {
   const k = DATA.kpis;
-  const u = DATA.unions[state.poolScope][state.mode];
-  let origHitRows = 0, cleanDs = 0;
+  const u = DATA.unions.orig[state.mode];
+  const col = id => DATA.cols.find(c => c.id === id) || { denom: 1 };
+  const bp = id => u[id] ? 100 * u[id].e / col(id).denom : 0;
+  let hit = 0, s2 = 0, cleanDs = 0;
   for (const r of DATA.rows) {
-    if (state.poolScope === "orig" && r.kind === "nemotron") continue;
     const t = r.tot_leaked[state.mode] || 0;
-    origHitRows += t;
+    hit += t;
+    if (r.kind === "midtrain") s2 += t;
     if (t === 0) cleanDs++;
   }
-  const nDs = state.poolScope === "orig" ? k.orig_datasets : k.all_datasets;
-  const idlCell = (DATA.cells[state.mode]["midtrain_v2/mt_idl_wds"] || {})["DocVQA_val"];
-  const idlRows = idlCell ? idlCell.c : 0;
-  const idlPages = idlCell ? idlCell.e : 0;
-
-  const tvPct = u["TextVQA_val"] ? 100 * u["TextVQA_val"].e / 3166 : 0;
-  const rcPct = u["RefCOCO_val"] ? 100 * u["RefCOCO_val"].e / 5696 : 0;
-  const vqPct = u["VQAv2_val"] ? 100 * u["VQAv2_val"].e / 40504 : 0;
-  const aiPct = u["AI2D_test"] ? 100 * u["AI2D_test"].e / 814 : 0;
-  const mvPct = u["MathVista_mini"] ? 100 * u["MathVista_mini"].e / 972 : 0;
-  const chPct = u["ChartQA_test"] ? 100 * u["ChartQA_test"].e / 1509 : 0;
-  const obPct = u["OCRBench"] ? 100 * u["OCRBench"].e / 930 : 0;
-
-  const cleanBms = DATA.cols.filter(c => !(u[c.id] && u[c.id].e > 0)).length;
-
+  const idl = (DATA.cells[state.mode]["S2/idl"] || {})["DocVQA_val"];
+  const clean = DATA.cols.filter(c => !(u[c.id] && u[c.id].e > 0));
+  const suite = DATA.cols.filter(c => c.suite);
+  const suiteHit = suite.filter(c => u[c.id] && u[c.id].e > 0).length;
   const cards = [
-    {
-      lbl: state.poolScope === "orig" ? "Original 232 Datasets Affected" : "All 253 Datasets Affected",
-      val: fmtNum(origHitRows),
-      cls: "danger",
-      sub: `${(100 * origHitRows / k.orig_total_rows).toFixed(2)}% of ${fmtNum(k.orig_total_rows)} rows (${cleanDs}/${nDs} datasets at 0 hits)`,
-    },
-    {
-      lbl: "Midtrain IDL -> DocVQA val",
-      val: `${idlPages} / 1,286`,
-      cls: "danger",
-      sub: `26.6% exact eval pages (${fmtNum(idlRows)} / 19.13M IDL pages = ${(100 * idlRows / k.idl_total_rows).toFixed(4)}%)`,
-    },
-    {
-      lbl: "Top Val Leaks (TextVQA / RefCOCO / VQAv2)",
-      val: `${fmtPct(tvPct)} / ${fmtPct(rcPct)}`,
-      cls: tvPct > 10 ? "danger" : "ok",
-      sub: `VQAv2 val: ${fmtPct(vqPct)} (${fmtNum(u["VQAv2_val"] ? u["VQAv2_val"].e : 0)} / 40,504 COCO val imgs)`,
-    },
-    {
-      lbl: "Top Test Leaks (AI2D / MathVista / ChartQA)",
-      val: `${fmtPct(aiPct)} / ${fmtPct(mvPct)}`,
-      cls: aiPct > 5 ? "danger" : "ok",
-      sub: `ChartQA test: ${fmtPct(chPct)} · OCRBench: ${fmtPct(obPct)} (AI2D: 44.9% of QA rows)`,
-    },
-    {
-      lbl: "Clean Eval Benchmarks (0 Unique Hits)",
-      val: `${cleanBms} / 18`,
-      cls: "ok",
-      sub: `MMMU-Pro, MMMU val, RealWorldQA, ScreenSpot*, CountBench* (*locany pending)`,
-    },
+    { lbl: "Training Entries Flagged", val: fmtNum(hit), cls: "danger",
+      sub: `${(100 * hit / k.total_entries).toFixed(2)}% of ${fmtNum(k.total_entries)} entries (${cleanDs}/${DATA.rows.length} subsets at 0 hits)` },
+    { lbl: "S2 Mid-train", val: fmtNum(s2), cls: s2 ? "danger" : "ok",
+      sub: `${(100 * s2 / k.s2_entries).toFixed(3)}% of ${fmtNum(k.s2_entries)} · IDL → DocVQA val: ${idl ? fmtNum(idl.e) : 0} / ${fmtNum(col("DocVQA_val").denom)} eval pages` },
+    { lbl: "Top Val Leaks (TextVQA / RefCOCO val)", val: `${fmtPct(bp("TextVQA_val"))} / ${fmtPct(bp("RefCOCO_val"))}`, cls: bp("TextVQA_val") > 10 ? "danger" : "ok",
+      sub: `VQAv2 val: ${fmtPct(bp("VQAv2_val"))} (${fmtNum(u.VQAv2_val ? u.VQAv2_val.e : 0)} / ${fmtNum(col("VQAv2_val").denom)} COCO val images)` },
+    { lbl: "Top Test Leaks (AI2D / MathVista)", val: `${fmtPct(bp("AI2D_test"))} / ${fmtPct(bp("MathVista_mini"))}`, cls: bp("AI2D_test") > 5 ? "danger" : "ok",
+      sub: `ChartQA test: ${fmtPct(bp("ChartQA_test"))} · OCRBench: ${fmtPct(bp("OCRBench"))} · MMStar: ${fmtPct(bp("MMStar"))}` },
+    { lbl: "Eval Suite Benchmarks Hit", val: `${suiteHit} / ${suite.length}`, cls: suiteHit ? "danger" : "ok",
+      sub: clean.length ? `0 unique hits: ${clean.map(c => c.label).join(", ")}` : "every benchmark has at least one hit" },
   ];
   document.getElementById("kpi-row").innerHTML = cards.map(c => `
     <div class="kpi">
@@ -934,9 +905,9 @@ function showInspector(row, col, cell, isUnion) {
   // Find matching preview thumbnails
   let previews = [];
   if (isUnion) {
-    previews = ACTIVE_PAIRS.filter(p => p.eval_benchmark === col.id).slice(0, 6);
+    previews = ACTIVE_PAIRS.filter(p => p.eval_benchmark === col.id && p.eval_thumb).slice(0, 6);
   } else {
-    previews = PAIR_MAP[`${row.name}|||${col.id}`] || [];
+    previews = (PAIR_MAP[`${row.name}|||${col.id}`] || []).filter(p => p.eval_thumb);
   }
   const pvCount = isUnion
     ? ACTIVE_PAIRS.filter(p => p.eval_benchmark === col.id).length
@@ -950,7 +921,7 @@ function showInspector(row, col, cell, isUnion) {
     ? `<button class="btn-primary" onclick="jumpToPairs('${esc(col.id)}', '${isUnion ? "" : esc(row.name)}')">Inspect ${pvCount.toLocaleString()} Side-by-Side Visual Pairs &darr;</button>`
     : "";
 
-  const poolNames = { midtrain: "Midtrain (IDL)", rs_out: "RS_OUT (Bucket A)", sft_v1: "sft_pool_v1 (B0–B5/D0)", nemotron: "Nemotron" };
+  const poolNames = { midtrain: "S2 mid-train", rs_out: "S3 bucket A", sft_v1: "S3 B0–B5", s3cd: "S3 C0 / D0–D3" };
 
   el.innerHTML = `
     <h2>${esc(row.name)} &times; ${esc(col.label)}</h2>
@@ -982,15 +953,15 @@ function renderTable() {
   }
 
   // Filter rows by poolScope, poolFilter, search, hideClean
-  let rows = DATA.rows.filter(r => state.poolScope === "all" || r.kind !== "nemotron");
-  const pinnedRows = rows.filter(r => r.kind === "midtrain");
+  let rows = DATA.rows;
+  const q = state.search.trim().toLowerCase();
+  const pinnedRows = rows.filter(r => r.kind === "midtrain" && (!q || r.name.toLowerCase().includes(q)));
   let bodyRows = rows.filter(r => r.kind !== "midtrain");
 
   if (state.poolFilter) {
     if (state.poolFilter === "midtrain") bodyRows = [];
     else bodyRows = bodyRows.filter(r => r.kind === state.poolFilter);
   }
-  const q = state.search.trim().toLowerCase();
   if (q) {
     bodyRows = bodyRows.filter(r => r.name.toLowerCase().includes(q));
   }
@@ -1020,20 +991,18 @@ function renderTable() {
     return tb - ta || a.name.localeCompare(b.name);
   });
 
-  const showPinned = (!state.poolFilter || state.poolFilter === "midtrain") && (!q || "midtrain_v2/mt_idl_wds".includes(q));
+  const showPinned = !state.poolFilter || state.poolFilter === "midtrain";
   const orderedRows = showPinned ? [...pinnedRows, ...bodyRows] : bodyRows;
 
   const tagCls = sg => sg === "test" ? "tag-test" : "tag-val";
-  const hdrTitle = state.poolScope === "orig"
-    ? `Training Dataset (${orderedRows.length} shown / 232 Original)`
-    : `Training Dataset (${orderedRows.length} shown / 253 Total)`;
+  const hdrTitle = `Training Subset (${orderedRows.length} shown / ${DATA.rows.length})`;
 
   let html = "<thead>";
   html += `<tr class="cat-row"><th class="sticky-left">${hdrTitle}</th><th class="sticky-tot">Total Hit</th>`;
   for (const cat of cats) html += `<th colspan="${cat.count}">${esc(cat.name)}</th>`;
   html += "</tr>";
 
-  html += `<tr class="col-row"><th class="sticky-left" style="font-size:11px;color:#475569;">Dataset &amp; total training rows</th><th class="sticky-tot" style="font-size:10.5px;color:#475569;">Rows hit</th>`;
+  html += `<tr class="col-row"><th class="sticky-left" style="font-size:11px;color:#475569;">Subset &amp; manifest entries</th><th class="sticky-tot" style="font-size:10.5px;color:#475569;">Rows hit</th>`;
   for (const c of cols) {
     html += `<th title="${esc(c.note)}"><div class="col-hdr-name">${esc(c.label)}</div><div class="col-hdr-denom">${fmtNum(c.denom)}</div><div><span class="tag ${tagCls(c.split_group)}">${esc(c.split_tag)}</span></div></th>`;
   }
@@ -1065,18 +1034,12 @@ function renderTable() {
   });
 
   // Sticky UNION footer rows
-  const unionSpecs = state.poolScope === "orig"
-    ? [{ key: "orig", label: "UNION: Original Midtrain & SFT (232 ds)", cls: "union-row", nItems: DATA.kpis.orig_total_rows }]
-    : [
-        { key: "orig", label: "UNION: Original Midtrain & SFT (232 ds)", cls: "union-row-2", nItems: DATA.kpis.orig_total_rows },
-        { key: "all", label: "UNION: All Pools incl. Nemotron (253 ds)", cls: "union-row", nItems: DATA.kpis.orig_total_rows },
-      ];
+  const unionSpecs = [{ key: "orig", label: `UNION: all ${DATA.rows.length} subsets (S2 + S3)`, cls: "union-row", nItems: DATA.kpis.total_entries }];
 
   for (const us of unionSpecs) {
     const uMap = DATA.unions[us.key][state.mode];
     let totSum = 0;
     for (const r of DATA.rows) {
-      if (us.key === "orig" && r.kind === "nemotron") continue;
       totSum += rowTotalForVisible(r, cols, modeCells);
     }
     html += `<tr class="${us.cls}"><td class="sticky-left">${us.label}</td><td class="sticky-tot">${fmtNum(totSum)}</td>`;
@@ -1106,7 +1069,7 @@ function renderTable() {
       if (td.dataset.union) {
         const uk = td.dataset.union;
         state.selectedKey = `__UNION_${uk}|||${colId}`;
-        const uRow = { name: uk === "orig" ? "UNION: Original Midtrain & SFT" : "UNION: All Pools incl. Nemotron", n_items: 0 };
+        const uRow = { name: "UNION: all subsets", n_items: 0 };
         showInspector(uRow, col, DATA.unions[uk][state.mode][colId], true);
       } else {
         const rName = td.dataset.row;
@@ -1122,9 +1085,7 @@ function renderTable() {
 
 // --- Section 2: Visual Sample Pairs ---
 function rebuildPairPool() {
-  ACTIVE_PAIRS = state.poolScope === "orig"
-    ? ALL_PAIRS.filter(r => !String(r.train_dataset || "").startsWith("nemotron/"))
-    : ALL_PAIRS;
+  ACTIVE_PAIRS = ALL_PAIRS;
 
   PAIR_MAP = {};
   const bmCounts = {}, dsCounts = {};
@@ -1137,7 +1098,7 @@ function rebuildPairPool() {
   }
 
   document.getElementById("pair-sub").textContent =
-    `${ACTIVE_PAIRS.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} leak sources & ${Object.keys(bmCounts).length} benchmarks (≤200/source)`;
+    `${ACTIVE_PAIRS.length.toLocaleString()} stratified eval ↔ training pairs across ${Object.keys(dsCounts).length} subsets & ${Object.keys(bmCounts).length} benchmarks (≤20 per subset)`;
 
   const fBm = document.getElementById("f-bm");
   const prevBm = fBm.value;
@@ -1180,25 +1141,28 @@ function applyPairFilters() {
   });
 
   PAGE = 0;
-  let sha=0, dp0=0, dp2=0, idl=0;
+  let sha=0, dp0=0, dp2=0, idl=0, idlDoc=0;
   for (const r of FILTERED_PAIRS) {
     if (r.match_type === "sha256") sha++;
     else if (r.match_type === "dp0") dp0++;
     else if (r.match_type === "dp2") dp2++;
     else if (r.match_type === "idl_doc_page_exact") idl++;
+    else if (r.match_type === "idl_same_doc") idlDoc++;
   }
   document.getElementById("stats-bar").innerHTML = `
     <span>Showing <strong>${FILTERED_PAIRS.length.toLocaleString()}</strong> / ${ACTIVE_PAIRS.length.toLocaleString()} pairs</span>
     <span>Exact SHA-256: <strong>${sha}</strong></span>
     <span>Exact Visual (dp0): <strong>${dp0}</strong></span>
     <span>Near-Dup (dp2): <strong>${dp2}</strong></span>
-    <span>IDL Exact Page: <strong>${idl}</strong></span>`;
+    <span>IDL Exact Page: <strong>${idl}</strong></span>
+    <span>IDL Same Doc: <strong>${idlDoc}</strong></span>`;
   renderPairPage();
 }
 
 function badgeFor(r) {
   if (r.match_type === "sha256") return ["m-sha256", '<span class="pill red">EXACT SHA-256</span>'];
   if (r.match_type === "idl_doc_page_exact") return ["m-idl", '<span class="pill purple">IDL EXACT (doc_id, page)</span>'];
+  if (r.match_type === "idl_same_doc") return ["m-idl_same_doc", '<span class="pill purple">IDL SAME DOCUMENT</span>'];
   if (r.match_type === "dp0") return ["m-dp0", '<span class="pill orange">EXACT VISUAL (dH=0, pH=0)</span>'];
   return ["m-dp2", `<span class="pill amber">NEAR-DUP (dH=${r.dhash_dist}, pH=${r.phash_dist})</span>`];
 }
@@ -1228,8 +1192,8 @@ function renderPairPage() {
         </div>
         <div class="split-2">
           <div class="pane">
-            <div class="pane-hdr eval"><span>Eval Benchmark (${esc(r.eval_benchmark)})</span><span class="pane-meta">idx=${r.eval_idx} · ${eWh}</span></div>
-            <div class="thumb-wrap"><img class="thumb-img" loading="lazy" src="${esc(eSrc)}" onclick="openLightbox('${esc(eSrc)}')" alt="eval"></div>
+            <div class="pane-hdr eval"><span>Eval Benchmark (${esc(r.eval_benchmark)})</span><span class="pane-meta">${r.eval_idx != null ? `idx=${esc(r.eval_idx)} · ` : ""}${eWh}</span></div>
+            <div class="thumb-wrap">${r.eval_thumb ? `<img class="thumb-img" loading="lazy" src="${esc(eSrc)}" onclick="openLightbox('${esc(eSrc)}')" alt="eval">` : `<div class="no-eval">${r.match_type === "idl_same_doc" ? "Same DocVQA document, different page: no single eval image" : "Eval image not stored with this site (no local copy of this benchmark)"}${r.eval_sha256 ? `<br><code>sha256 ${esc(r.eval_sha256.slice(0, 16))}…</code>` : ""}</div>`}</div>
             <div class="io-lbl">Eval Question</div>
             <div class="io-box">${esc(r.eval_q || "(none)")}</div>
             <div class="io-lbl">Eval Ground-Truth Answer</div>
@@ -1266,7 +1230,6 @@ function bindSeg(id, key, onChange) {
   });
 }
 
-bindSeg("pool-seg", "poolScope", () => { if (ALL_PAIRS.length) rebuildPairPool(); });
 bindSeg("metric-seg", "metric");
 bindSeg("scope-seg", "scope");
 bindSeg("mode-seg", "mode");

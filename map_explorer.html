@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Map VLM — Task Explorer (Barcelona held-out, 1,099 samples)</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1c222b; --border: #2a313c;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --red: #f85149; --orange: #e06c3a; --amber: #d29922; --green: #3fb950;
+    --purple: #a371f7; --pink: #db61a2; --cyan: #39c5cf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.5; font-size: 14px;
+  }
+  header {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20;
+  }
+  header .title { font-weight: 700; font-size: 1.1rem; color: #fff; }
+  header .sub { font-size: 0.78rem; color: var(--muted); }
+  header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  header nav a {
+    padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--border); background: var(--surface2);
+  }
+  header nav a:hover { color: #fff; border-color: var(--accent); }
+  header nav a.active { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
+
+  main { max-width: 1560px; margin: 0 auto; padding: 20px 28px 60px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 0.95rem; margin: 0 0 8px; color: #fff; }
+  .card p { margin: 4px 0 10px; color: var(--muted); font-size: 0.82rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input[type="text"], button {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-family: inherit;
+  }
+  select { max-width: 260px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .stats-bar strong { color: #fff; }
+
+  table.tasks { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  table.tasks th, table.tasks td { border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+  table.tasks th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+  table.tasks td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.tasks tr.trow { cursor: pointer; }
+  table.tasks tr.trow:hover td { background: var(--surface2); }
+  table.tasks tr.sel td { background: rgba(31,111,235,0.18); }
+  .tbl-wrap { max-height: 420px; overflow: auto; }
+  details > summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; margin-bottom: 6px; }
+
+  .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .sample-grid { grid-template-columns: 1fr; } }
+  .sample-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .sample-card.user { border-left: 4px solid var(--cyan); }
+  .sample-card.helper { border-left: 4px solid var(--purple); }
+  .sample-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .sample-src { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+  .sample-meta { font-size: 0.74rem; color: var(--muted); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 3px; }
+  .pill {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text); margin: 1px 2px 1px 0;
+  }
+  .pill.red { background: rgba(248,81,73,0.16); border-color: rgba(248,81,73,0.45); color: #ff8b85; }
+  .pill.amber { background: rgba(210,153,34,0.16); border-color: rgba(210,153,34,0.45); color: #e3b341; }
+  .pill.green { background: rgba(63,185,80,0.16); border-color: rgba(63,185,80,0.45); color: #56d364; }
+  .pill.blue { background: rgba(88,166,255,0.16); border-color: rgba(88,166,255,0.45); color: #79c0ff; }
+  .pill.purple { background: rgba(163,113,247,0.16); border-color: rgba(163,113,247,0.45); color: #c297ff; }
+  .pill.cyan { background: rgba(57,197,207,0.16); border-color: rgba(57,197,207,0.45); color: #56d4dd; }
+
+  .body2 { display: grid; grid-template-columns: 210px 1fr; gap: 12px; }
+  @media (max-width: 640px) { .body2 { grid-template-columns: 1fr; } }
+  .io-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .io-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+  .io-box {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem;
+    white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto;
+    resize: vertical; color: #d1d9e0;
+  }
+  .io-box.gt { border-color: rgba(63,185,80,0.45); }
+  .out { border-left: 3px solid var(--border); padding-left: 8px; }
+  .out.ok { border-left-color: var(--green); }
+  .out.bad { border-left-color: var(--red); }
+  .out .io-box { max-height: 140px; }
+  .thumb-wrap {
+    background: #0d1117; border: 1px solid #21262d; border-radius: 6px; padding: 6px;
+    display: flex; justify-content: center; align-items: flex-start; max-height: 460px; overflow: hidden;
+  }
+  .thumb-img { max-width: 100%; max-height: 448px; object-fit: contain; border-radius: 4px; cursor: zoom-in; }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    z-index: 999; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.7); }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+  #loading { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.95rem; }
+  .muted { color: var(--muted); }
+  code { font-size: 0.8em; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="title">Map VLM — Task Explorer</div>
+    <div class="sub" id="hdr-sub">Loading 1,099 Barcelona held-out samples…</div>
+  </div>
+  <nav>
+    <a href="map_explorer.html" class="active">Map Task Explorer</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>How the tasks are built</h2>
+    <p>Every sample comes from a real walking route in Barcelona: two OpenStreetMap addresses, routed with Valhalla (pedestrian),
+      rendered by our own renderer in several styles (phone app, light/dark map, heading-up navigation, start and off-route views).
+      The renderer records where every marker, route point and street label lands, so each answer is exact and is only kept
+      if the streets it needs are labeled in that image. <b>User</b> tasks are questions people ask about a map screenshot;
+      <b>helper</b> tasks train the skills underneath. Held-out routes come from the eastern strip of the city (lon 2.180–2.200);
+      training routes from lon 2.125–2.168. Model outputs: thinking off; rule-scored tasks use exact checks, free-text ones are
+      graded by Qwen3.6-35B-A3B against the reference. Up to 10 samples per task were evaluated per model.
+      Map data © OpenStreetMap contributors (ODbL).</p>
+    <details open>
+      <summary>Task table (click a row to filter)</summary>
+      <div class="tbl-wrap"><table class="tasks" id="task-table"></table></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="controls">
+      <select id="f-kind"><option value="">User + helper</option><option value="user">User tasks</option><option value="helper">Helper tasks</option></select>
+      <select id="f-task"><option value="">All tasks</option></select>
+      <select id="f-view"><option value="">All views</option></select>
+      <select id="f-route"><option value="">All routes</option></select>
+      <select id="f-eval">
+        <option value="">Evaluated or not</option>
+        <option value="any">Evaluated only</option>
+      </select>
+      <select id="f-model"><option value="">Outcome: any model</option></select>
+      <select id="f-out">
+        <option value="">Any outcome</option>
+        <option value="ok">Correct</option>
+        <option value="bad">Wrong</option>
+      </select>
+      <select id="f-sort">
+        <option value="default">Sort: route order</option>
+        <option value="shuffle">Sort: random</option>
+      </select>
+      <input type="text" id="f-search" placeholder="Search prompt, answer, street, model output…" style="min-width:250px; flex:1;">
+      <button id="f-reset">Reset</button>
+    </div>
+    <div class="stats-bar" id="stats-bar">Waiting for data…</div>
+  </div>
+
+  <div id="loading">Downloading &amp; decompressing <code>map_samples.json.gz</code>…</div>
+  <div id="grid" class="sample-grid"></div>
+  <div class="pager" id="pager" style="display:none;">
+    <button id="btn-first">« First</button>
+    <button id="btn-prev">← Prev</button>
+    <span id="page-info"></span>
+    <button id="btn-next">Next →</button>
+    <button id="btn-last">Last »</button>
+  </div>
+</main>
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" alt=""></div>
+
+<script>
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let D = null, ALL = [], FILTERED = [], PAGE = 0;
+const PAGE_SIZE = 20;
+const $ = id => document.getElementById(id);
+const MNAME = {};
+
+function openLightbox(src){ $("lightbox-img").src = src; $("lightbox").classList.add("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("lightbox").classList.remove("open"); });
+
+function fillSel(id, vals, labels){
+  const el = $(id), first = el.options[0].outerHTML;
+  el.innerHTML = first + vals.map((v, i) => `<option value="${esc(v)}">${esc(labels ? labels[i] : v)}</option>`).join("");
+}
+const accPill = (a) => {
+  if (!a) return `<span class="muted">–</span>`;
+  const [v, n] = a, c = v >= 0.7 ? "green" : v >= 0.4 ? "amber" : "red";
+  return `<span class="pill ${c}" title="n=${n}">${v.toFixed(2)}</span>`;
+};
+
+function renderTaskTable(){
+  const models = D.models;
+  const head = `<tr><th>Task</th><th>Kind</th><th>What is asked</th><th>Ground truth from</th><th>Scoring</th><th class="num">n</th>${models.map(m => `<th class="num">${esc(m[1])}</th>`).join("")}</tr>`;
+  const body = Object.entries(D.tasks).map(([t, x]) => `<tr class="trow" data-t="${esc(t)}">
+      <td><code>${esc(t)}</code></td>
+      <td><span class="pill ${x.kind === "user" ? "cyan" : "purple"}">${x.kind}</span></td>
+      <td>${esc(x.desc)}</td><td class="muted">${esc(x.gt)}</td><td class="muted">${esc(x.score)}</td>
+      <td class="num">${x.n}</td>${models.map(m => `<td class="num">${accPill(x.acc[m[0]])}</td>`).join("")}</tr>`).join("");
+  $("task-table").innerHTML = head + body;
+  document.querySelectorAll("#task-table tr.trow").forEach(tr => tr.onclick = () => {
+    $("f-task").value = $("f-task").value === tr.dataset.t ? "" : tr.dataset.t; applyFilters(true);
+  });
+}
+
+function slotText(s){
+  if (typeof s === "string") return s;
+  return Object.entries(s).map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join("\n");
+}
+
+function renderCard(r){
+  const t = D.tasks[r.task] || {}, rt = D.routes[r.rid] || {};
+  const outs = D.models.filter(m => r.outs[m[0]]).map(m => {
+    const [o, s] = r.outs[m[0]], ok = s >= 0.5;
+    return `<div class="out ${ok ? "ok" : "bad"}"><div class="io-lbl">${esc(m[1])} · <span style="color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "correct" : "wrong"}</span></div><div class="io-box">${esc(o)}</div></div>`;
+  }).join("");
+  return `<div class="sample-card ${r.kind}">
+    <div class="sample-hdr">
+      <div class="sample-src">${esc(r.id)}</div>
+      <div class="sample-meta">${esc(rt.a)} → ${esc(rt.b)} · ${rt.m} m</div>
+    </div>
+    <div class="tag-row">
+      <span class="pill ${r.kind === "user" ? "cyan" : "purple"}">${r.kind}</span>
+      <span class="pill blue">${esc(r.task)}</span>
+      <span class="pill">view: ${esc(r.view)}</span>
+      <span class="pill">score: ${esc(t.score)}</span>
+      ${Object.keys(r.outs).length ? `<span class="pill">${Object.keys(r.outs).length} model outputs</span>` : ""}
+    </div>
+    <div class="body2">
+      <div class="thumb-wrap"><img class="thumb-img" src="map_imgs/thumb/${esc(r.img)}.webp" loading="lazy" alt="${esc(r.img)}" onclick="openLightbox('map_imgs/full/${esc(r.img)}.webp')"></div>
+      <div class="io-col">
+        <div><div class="io-lbl">Prompt</div><div class="io-box">${esc(r.p)}</div></div>
+        <div><div class="io-lbl">Reference answer</div><div class="io-box gt">${esc(r.a)}</div></div>
+        <details><summary>Ground-truth slots (what scoring checks)</summary><div class="io-box">${esc(slotText(r.slots))}</div></details>
+        ${outs ? `<details ${$("f-model").value || $("f-out").value ? "open" : ""}><summary>Model outputs</summary><div class="io-col">${outs}</div></details>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+function applyFilters(resetPage=true){
+  if (!ALL.length) return;
+  const fk = $("f-kind").value, ft = $("f-task").value, fv = $("f-view").value, fr = $("f-route").value;
+  const fe = $("f-eval").value, fm = $("f-model").value, fo = $("f-out").value, fs = $("f-sort").value;
+  const q = $("f-search").value.trim().toLowerCase();
+  const out = [];
+  let nU = 0, nE = 0;
+  for (const r of ALL) {
+    if (fk && r.kind !== fk) continue;
+    if (ft && r.task !== ft) continue;
+    if (fv && r.view !== fv) continue;
+    if (fr && r.rid !== fr) continue;
+    const ev = Object.keys(r.outs).length > 0;
+    if ((fe === "any" || fm || fo) && !ev) continue;
+    if (fm && !r.outs[fm]) continue;
+    if (fo) {
+      const tags = fm ? [fm] : Object.keys(r.outs);
+      const hit = tags.some(k => (r.outs[k][1] >= 0.5) === (fo === "ok"));
+      if (!hit) continue;
+    }
+    if (q) {
+      const hay = (r.p + "\n" + r.a + "\n" + slotText(r.slots) + "\n" + Object.values(r.outs).map(o => o[0]).join("\n")).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    out.push(r); if (r.kind === "user") nU++; if (ev) nE++;
+  }
+  if (fs === "shuffle") for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  FILTERED = out; if (resetPage) PAGE = 0;
+  document.querySelectorAll("#task-table tr.trow").forEach(tr => tr.classList.toggle("sel", tr.dataset.t === ft));
+  const n = out.length;
+  let accTxt = "";
+  if (fm && n) { const s = out.map(r => r.outs[fm][1]); accTxt = `<span>${esc(MNAME[fm])} acc on these: <strong>${(s.reduce((a, b) => a + (b >= 0.5), 0) / s.length).toFixed(2)}</strong></span>`; }
+  $("stats-bar").innerHTML = n ? `
+    <span>Matching: <strong>${n.toLocaleString()}</strong> / ${ALL.length.toLocaleString()} (${(100 * n / ALL.length).toFixed(1)}%)</span>
+    <span>User tasks: <strong>${(100 * nU / n).toFixed(0)}%</strong></span>
+    <span>With model outputs: <strong>${nE.toLocaleString()}</strong></span>
+    <span>Routes: <strong>${new Set(out.map(r => r.rid)).size}</strong></span>${accTxt}` : `<span><strong>0</strong> matching samples.</span>`;
+  renderPage();
+}
+
+function renderPage(){
+  const maxPage = Math.max(0, Math.ceil(FILTERED.length / PAGE_SIZE) - 1);
+  if (PAGE > maxPage) PAGE = maxPage;
+  const slice = FILTERED.slice(PAGE * PAGE_SIZE, (PAGE + 1) * PAGE_SIZE);
+  $("grid").innerHTML = slice.length ? slice.map(renderCard).join("") : `<div class="muted" style="padding:20px;">No samples match the current filters.</div>`;
+  $("pager").style.display = FILTERED.length ? "flex" : "none";
+  $("page-info").textContent = `Page ${PAGE + 1} / ${maxPage + 1} (${FILTERED.length.toLocaleString()} results)`;
+}
+
+async function init(){
+  try {
+    const resp = await fetch("map_samples.json.gz");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching map_samples.json.gz`);
+    const text = await new Response(resp.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    D = JSON.parse(text); ALL = D.rows;
+    D.models.forEach(m => MNAME[m[0]] = m[1]);
+    $("loading").style.display = "none";
+    $("hdr-sub").textContent = `${ALL.length.toLocaleString()} held-out samples · ${Object.keys(D.routes).length} Barcelona walking routes · ${Object.keys(D.tasks).length} tasks · 100% client-side`;
+    renderTaskTable();
+    fillSel("f-task", Object.keys(D.tasks));
+    fillSel("f-view", [...new Set(ALL.map(r => r.view))].sort());
+    const rids = Object.keys(D.routes).sort();
+    fillSel("f-route", rids, rids.map(k => `${k}: ${D.routes[k].a} → ${D.routes[k].b}`));
+    fillSel("f-model", D.models.map(m => m[0]), D.models.map(m => `Outcome of: ${m[1]}`));
+    const params = new URLSearchParams(window.location.search);
+    for (const [k, id] of [["task", "f-task"], ["kind", "f-kind"], ["view", "f-view"], ["route", "f-route"], ["model", "f-model"], ["out", "f-out"], ["q", "f-search"]])
+      if (params.get(k)) $(id).value = params.get(k);
+    applyFilters(true);
+  } catch (err) {
+    $("loading").innerHTML = `<span style="color:var(--red)">Failed to load map_samples.json.gz: ${esc(err.message)}</span><br><span class="muted">Open via GitHub Pages or a local HTTP server (e.g. <code>python3 -m http.server</code>).</span>`;
+  }
+}
+
+["f-kind","f-task","f-view","f-route","f-eval","f-model","f-out","f-sort"].forEach(id => $(id).onchange = () => applyFilters(true));
+let searchTimer = null;
+$("f-search").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => applyFilters(true), 180); };
+$("f-reset").onclick = () => {
+  ["f-kind","f-task","f-view","f-route","f-eval","f-model","f-out","f-search"].forEach(id => $(id).value = "");
+  $("f-sort").value = "default"; applyFilters(true);
+};
+const go = p => { PAGE = p; renderPage(); window.scrollTo({ top: $("grid").offsetTop - 80, behavior: "smooth" }); };
+$("btn-first").onclick = () => go(0);
+$("btn-prev").onclick = () => { if (PAGE > 0) go(PAGE - 1); };
+$("btn-next").onclick = () => go(Math.min(PAGE + 1, Math.max(0, Math.ceil(FILTERED.length / PAGE_SIZE) - 1)));
+$("btn-last").onclick = () => go(Math.max(0, Math.ceil(FILTERED.length / PAGE_SIZE) - 1));
+init();
+</script>
+</body>
+</html>

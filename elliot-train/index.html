@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Fri 25 Dec 20:05</span>
+    <span class="muted small">snapshot Fri 25 Dec 22:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -36,41 +36,11 @@
 <h2 id="runs">Runs <span class="count">2</span></h2>
 
 <div class="cards">
-  <div id="run-720">
-<article class="run st-running">
-  <div class="run-head">
-    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></span>
-    <span class="pill pill-running">Running · 316965</span>
-  </div>
-  <div class="nums">
-    <span class="mono big">4,400 <span class="muted">/ 25,000</span></span>
-    <span class="mono">17.6%</span>
-  </div>
-  
-  <div class="bar" role="img" aria-label="4,000 steps saved, at step 4,400 of 25,000">
-    <div class="kept" style="width: 17.6%"></div>
-    
-  </div>
-  
-  <div class="meta">
-    <div class="lines">
-      
-      
-        <span>done Sat 21:03 (in 1d 0h) · 4.4 s/step · loss 0.6011</span>
-        <span>ckpt 4,000 ·
-          next job #319271</span>
-      
-      <span>mean of 13 65.17 at step 3,000 <span class="src-tag">VLMEvalKit</span></span>
-      <span class="muted">from elliot_v12_repro_s2_64n_clean (final) · 1 job · leonardo</span>
-    </div>
-    
-    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.694 to 0.615"><polyline points="2.0,2.0 11.8,6.5 21.5,13.1 31.2,15.9 41.0,11.4 50.8,21.0 60.5,17.5 70.2,24.3 80.0,25.1 89.8,23.8 99.5,29.9 109.2,26.8 119.0,15.6 128.8,23.9 138.5,30.0 148.2,29.6 158.0,26.4"/></svg>
-  </div>
-</article></div><div id="run-330">
+  <div id="run-330">
 <article class="run st-queued">
   <div class="run-head">
     <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></span>
-    <span class="pill pill-queued">Resume queued · 349125</span>
+    <span class="pill pill-queued">Resume queued · 376324</span>
   </div>
   <div class="nums">
     <span class="mono big">17,500 <span class="muted">/ 25,000</span></span>
@@ -79,7 +49,7 @@
   
   <div class="bar" role="img" aria-label="17,500 steps saved of 25,000">
     <div class="kept" style="width: 70.0%"></div>
-      <div class="lost" style="left: 70.0%; width: 1.736%"></div>
+      <div class="lost" style="left: 70.0%; width: 0.6%"></div>
       <div class="todo" style="left: 70.0%"></div>
     
   </div>
@@ -88,32 +58,52 @@
     <div class="lines">
       
       
-        <span>from step 17,500 · est. start Fri 20:12</span>
+        <span>from step 17,500 · (Priority)</span>
       
       <span>mean of 13 67.77 at step 13,000 <span class="src-tag">VLMEvalKit</span></span>
-      <span class="muted">from elliot_v12_repro_s2_64n_rerun13k (final) · 3 jobs · 642 steps redone · leonardo</span>
+      <span class="muted">from elliot_v12_repro_s2_64n_rerun13k (final) · 4 jobs · 704 steps redone · leonardo</span>
     </div>
     
     <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.715 to 0.546"><polyline points="2.0,2.0 4.2,8.6 6.5,11.5 8.7,10.0 10.9,12.4 13.1,16.7 15.4,16.4 17.6,16.4 19.8,16.9 22.1,14.1 24.3,16.6 26.5,19.0 28.7,14.9 31.0,18.4 33.2,17.8 35.4,17.6 37.7,18.4 39.9,23.6 42.1,19.8 44.3,20.8 46.6,21.5 48.8,23.7 51.0,20.8 53.3,18.3 55.5,17.9 57.7,21.1 59.9,19.6 62.2,23.3 64.4,21.7 66.6,20.6 68.9,21.9 71.1,22.2 73.3,24.5 75.5,19.9 77.8,21.9 80.0,23.2 82.2,24.1 84.5,23.3 86.7,26.0 88.9,24.5 91.1,23.5 93.4,25.4 95.6,25.1 97.8,24.0 100.1,23.4 102.3,25.1 104.5,25.8 106.7,27.7 109.0,26.3 111.2,26.1 113.4,27.4 115.7,28.3 117.9,24.9 120.1,28.4 122.3,27.3 124.6,27.0 126.8,26.4 129.0,29.0 131.3,26.2 133.5,26.7 135.7,27.6 137.9,26.2 140.2,27.9 142.4,25.5 144.6,28.8 146.9,27.8 149.1,30.0 151.3,26.0 153.5,27.9 155.8,27.6 158.0,28.5"/></svg>
   </div>
+</article></div><div id="run-720">
+<article class="run st-queued">
+  <div class="run-head">
+    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></span>
+    <span class="pill pill-queued">Resume queued · 319271</span>
+  </div>
+  <div class="nums">
+    <span class="mono big">4,788 <span class="muted">/ 25,000</span></span>
+    <span class="mono">19.2%</span>
+  </div>
+  
+  <div class="bar" role="img" aria-label="4,788 steps saved of 25,000">
+    <div class="kept" style="width: 19.152%"></div>
+      
+      <div class="todo" style="left: 19.152%"></div>
+    
+  </div>
+  
+  <div class="meta">
+    <div class="lines">
+      
+      
+        <span>from step 4,788 · (Priority)</span>
+      
+      <span>mean of 13 65.17 at step 3,000 <span class="src-tag">VLMEvalKit</span></span>
+      <span class="muted">from elliot_v12_repro_s2_64n_clean (final) · 1 job · leonardo</span>
+    </div>
+    
+    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.694 to 0.583"><polyline points="2.0,2.0 10.7,5.7 19.3,11.1 28.0,13.4 36.7,9.7 45.3,17.6 54.0,14.7 62.7,20.3 71.3,21.0 80.0,19.9 88.7,24.9 97.3,22.4 106.0,13.2 114.7,20.0 123.3,25.0 132.0,24.7 140.7,22.1 149.3,23.7 158.0,30.0"/></svg>
+  </div>
 </article></div>
 </div>
 
-<h2 id="queue">Queue <span class="count">3</span></h2>
+<h2 id="queue">Queue <span class="count">2</span></h2>
 
 <div class="scroll"><table class="t">
   <thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">Run</th><th scope="col">State</th><th scope="col">Nodes</th><th scope="col">Start</th><th scope="col">Waits for / next</th></tr></thead>
   <tbody>
-  
-    <tr>
-      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/316965">316965</a></th>
-      <td>repro_clean</td>
-      <td class="mono"><a href="/elliot-train/runs/1">elliot_v12_repro_s2_64n_clean</a></td>
-      <td><span class="pill pill-running">running</span></td>
-      <td class="mono">65</td>
-      <td>Thu 20:41</td>
-      <td class="mono small">next: 319271</td>
-    </tr>
   
     <tr>
       <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/319271">319271</a></th>
@@ -122,17 +112,17 @@
       <td><span class="pill pill-queued">pending</span></td>
       <td class="mono">65</td>
       <td></td>
-      <td class="mono small">afterany:316965(unfulfilled)</td>
+      <td class="mono small">(Priority)</td>
     </tr>
   
     <tr>
-      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/349125">349125</a></th>
+      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/376324">376324</a></th>
       <td>repro_s3_64n</td>
       <td class="mono"><a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></td>
       <td><span class="pill pill-queued">pending</span></td>
       <td class="mono">65</td>
-      <td>est. Fri 20:12</td>
-      <td class="mono small">(QOSGrpNodeLimit)</td>
+      <td></td>
+      <td class="mono small">(Priority)</td>
     </tr>
   
   </tbody>
@@ -141,6 +131,14 @@
 
 <h2 id="events">Events</h2>
 <ul class="events">
+  
+  <li><span class="mono muted">Fri 25 Dec 20:53</span><span>Job cancelled on leonardo: repro_s3_64n (374792) — CANCELLED</span></li>
+  
+  <li><span class="mono muted">Fri 25 Dec 20:53</span><span>Job cancelled on leonardo: repro_s3_64n (349125) — CANCELLED</span></li>
+  
+  <li><span class="mono muted">Fri 25 Dec 20:33</span><span>Job failed on leonardo: repro_clean (316965) — FAILED</span></li>
+  
+  <li><span class="mono muted">Fri 25 Dec 20:33</span><span>Job started on leonardo: repro_s3_64n (349125) is now running</span></li>
   
   <li><span class="mono muted">Fri 25 Dec 14:34</span><span>Training error on leonardo: repro_clean (316965): DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::ch</span></li>
   

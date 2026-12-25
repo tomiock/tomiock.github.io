@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Fri 25 Dec 20:05</span>
+    <span class="muted small">snapshot Fri 25 Dec 22:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -40,7 +40,7 @@
 <header class="run-title">
   <div>
     <h1><span class="stage">S3</span><span class="mono">elliot_v12_repro_s3_64n_clean</span>
-      <span class="pill pill-running">Running · 316965</span></h1>
+      <span class="pill pill-queued">Resume queued · 319271</span></h1>
     <p class="muted mono small">leonardo:$SCRATCH/checkpoints/elliot_v12_repro_s3_64n_clean · <a href="/elliot-train/pedigree?family=$SCRATCH/checkpoints/elliot_v12_repro_s1&run=720#node-720">family tree</a></p>
   </div>
 </header>
@@ -48,12 +48,12 @@
 
 
 <section class="tiles" aria-label="Summary">
-  <div class="tile"><span class="muted">At step</span>
-    <b class="mono">4,400 <small class="muted">/ 25,000</small></b>
-    <span class="muted">17.6% · last checkpoint 4,000</span></div>
+  <div class="tile"><span class="muted">Saved</span>
+    <b class="mono">4,788 <small class="muted">/ 25,000</small></b>
+    <span class="muted">19.2% · last checkpoint 4,788</span></div>
   <div class="tile"><span class="muted">Remaining</span>
-    <b class="mono">~25.0 h</b>
-      <span class="muted">20,600 steps at 4.4 s/step · done Sat 21:03</span>
+    <b class="mono">~24.6 h</b>
+      <span class="muted">20,212 steps at 4.4 s/step</span>
     </div>
   <div class="tile"><span class="muted">Redone after failures</span>
     <b class="mono">0 <small class="muted">steps</small></b>
@@ -62,7 +62,7 @@
     <span class="eval-row"><b class="mono">65.17</b> <span class="src-tag">VLMEvalKit</span><span class="muted small eval-sub">mean of 13, step 3,000</span></span>
     </div>
   <div class="tile"><span class="muted">Loss</span>
-    <b class="mono">0.6011</b>
+    <b class="mono">0.6019</b>
     <span class="muted">0.694 at step 250</span></div>
 </section>
 
@@ -75,14 +75,14 @@
       <div class="lane-body">
         <div class="track">
           
-            <div class="kept j1" style="left: 0.0%; width: 16.0%"></div>
-            <div class="live j1" style="left: 16.0%; width: 1.6%"></div>
+            <div class="kept j1" style="left: 0.0%; width: 19.152%"></div>
+            
             
           
         </div>
         
         <div class="lane-note ">
-          1–4,400 · running · Thu 24 Dec 20:41
+          1–4,788 · failed · Thu 24 Dec 20:41 → Fri 20:32
         </div>
         
       </div>
@@ -92,10 +92,10 @@
       <span class="mono lane-id"><a href="/elliot-train/jobs/leonardo/319271">319271</a></span>
       <div class="lane-body">
         <div class="track">
-          <div class="todo" style="left: 16.0%"></div>
+          <div class="todo" style="left: 19.152%"></div>
         </div>
         
-        <div class="lane-note warn">from 4,000 · queued · afterany:316965(unfulfilled)</div>
+        <div class="lane-note warn">from 4,788 · queued · (Priority)</div>
         
       </div>
     </div>
@@ -111,15 +111,15 @@
   <h2 id="loss-h">Training loss <span class="muted small">every 250 steps · evals at their step:<svg class="legend-line" width="22" height="8" aria-hidden="true"><line class="legend-dot" x1="0" x2="22" y1="4" y2="4"/></svg>Mean of 13 (VLMEvalKit, label in italics)</span></h2>
   
   
-  <div class="chart-scroll"><div class="chart" data-points='[[65.3, 41.0, 250, 0.6935, "316965"], [74.6, 70.4, 500, 0.6788, "316965"], [83.8, 112.8, 750, 0.6576, "316965"], [93.1, 130.8, 1000, 0.6486, "316965"], [102.4, 101.8, 1250, 0.6631, "316965"], [111.7, 164.0, 1500, 0.632, "316965"], [121.0, 141.0, 1750, 0.6435, "316965"], [130.2, 185.0, 2000, 0.6215, "316965"], [139.5, 190.4, 2250, 0.6188, "316965"], [148.8, 181.8, 2500, 0.6231, "316965"], [158.1, 221.4, 2750, 0.6033, "316965"], [167.4, 201.2, 3000, 0.6134, "316965"], [176.6, 129.2, 3250, 0.6494, "316965"], [185.9, 182.6, 3500, 0.6227, "316965"], [195.2, 222.0, 3750, 0.603, "316965"], [204.5, 219.2, 4000, 0.6044, "316965"], [213.8, 198.8, 4250, 0.6146, "316965"]]' data-label="loss">
-  <svg viewBox="0 0 1000 260" role="img" aria-label="loss from 0.6935 at step 250 to 0.6146 at step 4250">
-    <rect class="todo-area" x="213.8" y="28" width="770.2" height="200"/>
-    <line class="grid" x1="56" x2="984" y1="228.0" y2="228.0"/><text class="tick" x="48" y="232.0" text-anchor="end">0.60</text><line class="grid" x1="56" x2="984" y1="178.0" y2="178.0"/><text class="tick" x="48" y="182.0" text-anchor="end">0.63</text><line class="grid" x1="56" x2="984" y1="128.0" y2="128.0"/><text class="tick" x="48" y="132.0" text-anchor="end">0.65</text><line class="grid" x1="56" x2="984" y1="78.0" y2="78.0"/><text class="tick" x="48" y="82.0" text-anchor="end">0.68</text><line class="grid" x1="56" x2="984" y1="28.0" y2="28.0"/><text class="tick" x="48" y="32.0" text-anchor="end">0.70</text>
+  <div class="chart-scroll"><div class="chart" data-points='[[65.3, 36.7, 250, 0.6935, "316965"], [74.6, 56.3, 500, 0.6788, "316965"], [83.8, 84.5, 750, 0.6576, "316965"], [93.1, 96.5, 1000, 0.6486, "316965"], [102.4, 77.2, 1250, 0.6631, "316965"], [111.7, 118.7, 1500, 0.632, "316965"], [121.0, 103.3, 1750, 0.6435, "316965"], [130.2, 132.7, 2000, 0.6215, "316965"], [139.5, 136.3, 2250, 0.6188, "316965"], [148.8, 130.5, 2500, 0.6231, "316965"], [158.1, 156.9, 2750, 0.6033, "316965"], [167.4, 143.5, 3000, 0.6134, "316965"], [176.6, 95.5, 3250, 0.6494, "316965"], [185.9, 131.1, 3500, 0.6227, "316965"], [195.2, 157.3, 3750, 0.603, "316965"], [204.5, 155.5, 4000, 0.6044, "316965"], [213.8, 141.9, 4250, 0.6146, "316965"], [223.0, 150.3, 4500, 0.6083, "316965"], [232.3, 183.5, 4750, 0.5834, "316965"]]' data-label="loss">
+  <svg viewBox="0 0 1000 260" role="img" aria-label="loss from 0.6935 at step 250 to 0.5834 at step 4750">
+    <rect class="todo-area" x="232.3" y="28" width="751.7" height="200"/>
+    <line class="grid" x1="56" x2="984" y1="228.0" y2="228.0"/><text class="tick" x="48" y="232.0" text-anchor="end">0.55</text><line class="grid" x1="56" x2="984" y1="161.3" y2="161.3"/><text class="tick" x="48" y="165.3" text-anchor="end">0.60</text><line class="grid" x1="56" x2="984" y1="94.7" y2="94.7"/><text class="tick" x="48" y="98.7" text-anchor="end">0.65</text><line class="grid" x1="56" x2="984" y1="28.0" y2="28.0"/><text class="tick" x="48" y="32.0" text-anchor="end">0.70</text>
     <text class="tick" x="56.0" y="248" text-anchor="middle">0</text><text class="tick" x="241.6" y="248" text-anchor="middle">5k</text><text class="tick" x="427.2" y="248" text-anchor="middle">10k</text><text class="tick" x="612.8" y="248" text-anchor="middle">15k</text><text class="tick" x="798.4" y="248" text-anchor="middle">20k</text><text class="tick" x="984.0" y="248" text-anchor="middle">25k</text>
     <line class="eval-line eval-vlmevalkit" x1="167.4" x2="167.4" y1="28" y2="228"/><text class="eval-label eval-vlmevalkit" x="171.4" y="42">65.17</text>
-    <polyline class="line j1" points="65.3,41.0 74.6,70.4 83.8,112.8 93.1,130.8 102.4,101.8 111.7,164.0 121.0,141.0 130.2,185.0 139.5,190.4 148.8,181.8 158.1,221.4 167.4,201.2 176.6,129.2 185.9,182.6 195.2,222.0 204.5,219.2 213.8,198.8"/>
+    <polyline class="line j1" points="65.3,36.7 74.6,56.3 83.8,84.5 93.1,96.5 102.4,77.2 111.7,118.7 121.0,103.3 130.2,132.7 139.5,136.3 148.8,130.5 158.1,156.9 167.4,143.5 176.6,95.5 185.9,131.1 195.2,157.3 204.5,155.5 213.8,141.9 223.0,150.3 232.3,183.5"/>
     
-    <circle class="dot j1" cx="213.8" cy="198.8" r="4"/>
+    <circle class="dot j1" cx="232.3" cy="183.5" r="4"/>
     <line class="cross" y1="28" y2="228" visibility="hidden"/>
     <circle class="dot hover-dot" r="4" visibility="hidden"/>
   </svg>
@@ -160,13 +160,13 @@
         <th scope="row" class="mono"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/316965">316965</a></th>
         <td>repro_clean</td>
         <td>Thu 24 Dec 20:41</td>
-        <td>running</td>
-        <td class="">running</td>
-        <td class="mono">1–4,400</td>
+        <td>Fri 25 Dec 20:32</td>
+        <td class="bad">failed</td>
+        <td class="mono">1–4,788</td>
         <td class="mono">—</td>
-        <td class="mono">4,000</td>
+        <td class="mono">4,788</td>
         <td class="mono">—</td>
-        <td class="cause small">—</td>
+        <td class="cause small"><span title="W1225 20:32:55.256000 2083175 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3022-net9-3.leonardo.local_2083175_0&#39; has failed to shutdown the rendezvous &#39;316965&#39; due to">error</span></td>
       </tr>
     
     </tbody>
@@ -177,7 +177,7 @@
   <h2 id="logs-h">Job logs <span class="muted small">as of the snapshot</span></h2>
   
   <details hx-get="/elliot-train/partials/joblog/leonardo/316965" hx-trigger="toggle once" hx-target="find .log-body">
-    <summary><i class="jsw j1"></i><span class="mono">316965</span> · running · steps 1–4,400 · <a href="/elliot-train/jobs/leonardo/316965">job page</a></summary>
+    <summary><i class="jsw j1"></i><span class="mono">316965</span> · failed · steps 1–4,788 · <a href="/elliot-train/jobs/leonardo/316965">job page</a></summary>
     <div class="log-body"><p class="muted small">loading…</p></div>
   </details>
   

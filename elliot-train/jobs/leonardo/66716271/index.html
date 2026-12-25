@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 66716271 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/323">elliot_v12_repro_s1_64n</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">66716271</span> <span class="mono muted">repro_s1_64n</span>
+      <span class="pill pill-done">completed</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 02:00:00 · $FAST/logs/%x_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0009,0077,0198,0208,0247,0418,0429,0460,0520,0580,0606,0629,0658,0671,0718,0758,0822,0858,0874,0908,0918,0994,1007,1064,1075,1079,1111,1121,1136,1162,1182,1209,1265,1278,1288,1299,1327,1347,1352,1362,1387,1390,1406,1433,1453,1498,1514,1517,1537,1548,1554,1573,1578,1600,1624,1637,1648,1735,1838,1841,1851,1872,1911,1939,1947]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">01:00:16</b>
+    <span class="muted">4.4 h in queue · first step after 6 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">261</b>
+    <span class="muted">Tue 08 Dec 21:22 → Tue 08 Dec 22:23</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><span class="stage">S1</span> <a href="/elliot-train/runs/323">elliot_v12_repro_s1_64n</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–2,445</b>
+      <span class="muted">5 checkpoints saved, last 2,445</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">1.12 <small>s/step</small></b>
+      <span class="muted">6,976 tok/s/GPU · MFU 44.8%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">13.9 <small>/ 17.5 GB</small></b>
+      <span class="muted">batch fill 95.9%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">5</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">2,445</td><td>Tue 08 Dec 22:22</td>
+      <td class="mono">10.9 GiB</td><td>16d 17h ago</td>
+      </tr><tr><td class="mono">2,000</td><td>Tue 08 Dec 22:14</td>
+      <td class="mono">10.9 GiB</td><td>16d 17h ago</td>
+      </tr><tr><td class="mono">1,500</td><td>Tue 08 Dec 22:04</td>
+      <td class="mono">10.9 GiB</td><td>16d 17h ago</td>
+      </tr><tr><td class="mono">1,000</td><td>Tue 08 Dec 21:54</td>
+      <td class="mono">10.9 GiB</td><td>16d 17h ago</td>
+      </tr><tr><td class="mono">500</td><td>Tue 08 Dec 21:42</td>
+      <td class="mono">10.9 GiB</td><td>16d 17h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>54.3 GiB</b></td>
+      <td class="muted small">5 of 5 kept · $SCRATCH/checkpoints/elliot_v12_repro_s1_64n</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">error · log lines 12,117–12,172 of 12,214</span></h2>
+  <pre class="log"><span class=""><span class="ln">12117</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">12118</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">12119</span>frame #26: __libc_start_main + 0xe5 (0x149742030d85 in /lib64/libc.so.6)</span><span class=""><span class="ln">12120</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12121</span></span><span class=""><span class="ln">12122</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">12123</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">12124</span>frame #26: __libc_start_main + 0xe5 (0x15496d5bdd85 in /lib64/libc.so.6)</span><span class=""><span class="ln">12125</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12126</span></span><span class=""><span class="ln">12127</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">12128</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">12129</span>frame #26: __libc_start_main + 0xe5 (0x145d2a424d85 in /lib64/libc.so.6)</span><span class=""><span class="ln">12130</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12131</span></span><span class="hit"><span class="ln">12132</span>W1208 22:22:56.487000 357694 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0874-net3-3.leonardo.local_357694_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12133</span>W1208 22:22:56.487000 4122153 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn1433.leonardo.local_4122153_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12134</span>W1208 22:22:56.488000 633256 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1007-net3-3.leonardo.local_633256_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12135</span>W1208 22:22:56.488000 222957 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0198-net1-3.leonardo.local_222957_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12136</span>W1208 22:22:56.488000 1867123 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1406.leonardo.local_1867123_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12137</span>W1208 22:22:56.488000 3573074 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0247.leonardo.local_3573074_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12138</span>W1208 22:22:56.488000 905399 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0460.leonardo.local_905399_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12139</span>W1208 22:22:56.488000 3130684 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1347-net4-3.leonardo.local_3130684_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12140</span>W1208 22:22:56.488000 514274 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1573.leonardo.local_514274_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12141</span>W1208 22:22:56.488000 645888 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0580.leonardo.local_645888_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12142</span>W1208 22:22:56.488000 3916 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0429-net2-3.leonardo.local_3916_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12143</span>W1208 22:22:56.488000 2289099 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0658-net2-3.leonardo.local_2289099_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12144</span>W1208 22:22:56.488000 3484612 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1517.leonardo.local_3484612_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12145</span>W1208 22:22:56.488000 3010886 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0671.leonardo.local_3010886_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12146</span>W1208 22:22:56.488000 3606438 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1075.leonardo.local_3606438_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12147</span>W1208 22:22:56.488000 1385297 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0520-net2-3.leonardo.local_1385297_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12148</span>W1208 22:22:56.488000 2947962 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0918-net3-3.leonardo.local_2947962_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12149</span>W1208 22:22:56.488000 392567 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1111.leonardo.local_392567_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12150</span>W1208 22:22:56.488000 676866 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1841.leonardo.local_676866_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12151</span>W1208 22:22:56.488000 2207047 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0758-net3-3.leonardo.local_2207047_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12152</span>W1208 22:22:56.488000 3357462 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1265-net4-3.leonardo.local_3357462_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12153</span>W1208 22:22:56.488000 800146 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1162-net4-3.leonardo.local_800146_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12154</span>W1208 22:22:56.488000 133689 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1600-net5-3.leonardo.local_133689_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12155</span>W1208 22:22:56.488000 516589 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1838-net6-3.leonardo.local_516589_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12156</span>W1208 22:22:56.488000 2993538 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1498-net5-3.leonardo.local_2993538_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12157</span>W1208 22:22:56.488000 345606 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0718.leonardo.local_345606_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12158</span>W1208 22:22:56.488000 1175908 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1911.leonardo.local_1175908_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12159</span>W1208 22:22:56.488000 406355 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1209.leonardo.local_406355_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12160</span>W1208 22:22:56.488000 4009841 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1182-net4-3.leonardo.local_4009841_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12161</span>W1208 22:22:56.488000 1527639 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1352.leonardo.local_1527639_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12162</span>W1208 22:22:56.488000 896711 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1064.leonardo.local_896711_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12163</span>W1208 22:22:56.488000 3922333 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1637-net5-3.leonardo.local_3922333_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12164</span>W1208 22:22:56.488000 457196 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1453.leonardo.local_457196_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12165</span>W1208 22:22:56.488000 2173242 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1288.leonardo.local_2173242_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12166</span>W1208 22:22:56.488000 497452 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0208.leonardo.local_497452_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12167</span>W1208 22:22:56.488000 1055964 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0629.leonardo.local_1055964_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12168</span>W1208 22:22:56.488000 317251 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1121.leonardo.local_317251_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12169</span>W1208 22:22:56.488000 649455 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1648-net5-3.leonardo.local_649455_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12170</span>W1208 22:22:56.488000 1051467 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0822-net3-3.leonardo.local_1051467_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12171</span>W1208 22:22:56.488000 1829617 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1514.leonardo.local_1829617_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12172</span>W1208 22:22:56.488000 1665168 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1278-net4-3.leonardo.local_1665168_0&#39; has failed to shutdown the rendezvous &#39;66716271&#39; due to an error of type RendezvousConnectionError.</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

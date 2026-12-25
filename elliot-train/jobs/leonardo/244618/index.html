@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 244618 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">244618</span> <span class="mono muted">repro_s3_64n</span>
+      <span class="pill pill-stopped">failed · exit 1:0</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 1-00:00:00 · $FAST/logs/%x_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0151,0197,0241,0305,0328,0344,0349,0430,0487,0516,0581,0583,0621,0667,0670,0762,0772,0795,0850,0888,0940,0955,0962,0970,1013,1027,1029,1068,1075,1199,1423,1460,1465,1508,1614,1690,1759,1781,1797,1898,1946,1985,1999,2070,2082,2084,2093,2117,2188,2190,2215,2255,2259,2297,2339,2346,2415,2470,2503,2558-2559,2586,2660,2727,2795]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">05:58:11</b>
+    <span class="muted">23.3 h in queue · first step after 13 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">1,552</b>
+    <span class="muted">Thu 24 Dec 19:02 → Fri 25 Dec 01:00</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><span class="stage">S3</span> <a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">14,501–17,934</b>
+      <span class="muted">6 checkpoints saved, last 17,500</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">5.24 <small>s/step</small></b>
+      <span class="muted">2,986 tok/s/GPU · MFU 20.2%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">30.4 <small>/ 34.5 GB</small></b>
+      <span class="muted">batch fill 95.5%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">6</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">17,500</td><td>Thu 24 Dec 23:50</td>
+      <td class="mono">21.9 GiB</td><td>15h 38m ago</td>
+      </tr><tr><td class="mono">17,000</td><td>Thu 24 Dec 23:04</td>
+      <td class="mono">21.9 GiB</td><td>16h 24m ago</td>
+      </tr><tr><td class="mono">16,500</td><td>Thu 24 Dec 22:19</td>
+      <td class="mono">21.9 GiB</td><td>17h 09m ago</td>
+      </tr><tr><td class="mono">16,000</td><td>Thu 24 Dec 21:32</td>
+      <td class="mono">21.9 GiB</td><td>17h 56m ago</td>
+      </tr><tr><td class="mono">15,500</td><td>Thu 24 Dec 20:47</td>
+      <td class="mono">21.9 GiB</td><td>18h 41m ago</td>
+      </tr><tr><td class="mono">15,000</td><td>Thu 24 Dec 20:01</td>
+      <td class="mono">21.9 GiB</td><td>19h 27m ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>131.2 GiB</b></td>
+      <td class="muted small">6 of 6 kept · $SCRATCH/checkpoints/elliot_v12_repro_s3_64n_rerun13k</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">lost the rendezvous heartbeat · log lines 20,780–20,835 of 67,257</span></h2>
+  <pre class="log"><span class=""><span class="ln">20780</span>  image_column: image_bytes</span><span class=""><span class="ln">20781</span>  max_raw_image_pixels: 50000000</span><span class=""><span class="ln">20782</span>  assistant_think_mode: empty_if_missing</span><span class=""><span class="ln">20783</span>__tags__:</span><span class=""><span class="ln">20784</span>  type_dataset: parquet_ref</span><span class=""><span class="ln">20785</span>  assistant_think_mode: empty_if_missing</span><span class=""><span class="ln">20786</span>__subflavors__:</span><span class=""><span class="ln">20787</span>  type_dataset: parquet_ref</span><span class=""><span class="ln">20788</span>  assistant_think_mode: empty_if_missing</span><span class=""><span class="ln">20789</span>----------</span><span class="step"><span class="ln">20790</span>2026-12-25 00:28:55 - 17934 - loss 0.5543 tps 798462 (3119/gpu) mfu 21.2% tflops 66.3 gnorm 0.467 time 4.992s mem 29.5/34.1G data_pct 0.01% nsamples 2706 batch_util 95.0% </span><span class=""><span class="ln">20791</span>W1225 00:28:56.038000 186546 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 186573 closing signal SIGTERM</span><span class=""><span class="ln">20792</span>W1225 00:28:56.040000 186546 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 186574 closing signal SIGTERM</span><span class=""><span class="ln">20793</span>W1225 00:28:56.040000 186546 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 186575 closing signal SIGTERM</span><span class=""><span class="ln">20794</span>W1225 00:28:56.040000 186546 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 186576 closing signal SIGTERM</span><span class="hit"><span class="ln">20795</span>W1225 00:29:31.783000 224744 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn1946-net6-3.leonardo.local_224744_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;244618&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">20796</span>W1225 00:29:32.120000 187995 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn2470.leonardo.local_187995_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;244618&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">20797</span>W1225 00:30:06.401000 137375 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 137402 closing signal SIGTERM</span><span class=""><span class="ln">20798</span>W1225 00:30:06.403000 137375 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 137403 closing signal SIGTERM</span><span class=""><span class="ln">20799</span>W1225 00:30:06.403000 137375 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 137404 closing signal SIGTERM</span><span class=""><span class="ln">20800</span>W1225 00:30:06.403000 137375 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 137405 closing signal SIGTERM</span><span class=""><span class="ln">20801</span>W1225 00:30:06.727000 186546 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0241.leonardo.local_186546_0&#39; has failed to shutdown the rendezvous &#39;244618&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">20802</span>Traceback (most recent call last):</span><span class=""><span class="ln">20803</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py&#34;, line 114, in _call_store</span><span class=""><span class="ln">20804</span>    return getattr(self._store, store_op)(*args, **kwargs)</span><span class=""><span class="ln">20805</span>           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^</span><span class=""><span class="ln">20806</span>torch.distributed.DistStoreError: wait timeout after 60000ms, keys: /torch.rendezvous.244618</span><span class=""><span class="ln">20807</span></span><span class=""><span class="ln">20808</span>The above exception was the direct cause of the following exception:</span><span class=""><span class="ln">20809</span></span><span class=""><span class="ln">20810</span>Traceback (most recent call last):</span><span class=""><span class="ln">20811</span>  File &#34;$FAST/envs/qwen4_leo/bin/torchrun&#34;, line 10, in &lt;module&gt;</span><span class=""><span class="ln">20812</span>    sys.exit(main())</span><span class=""><span class="ln">20813</span>             ~~~~^^</span><span class=""><span class="ln">20814</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py&#34;, line 380, in wrapper</span><span class=""><span class="ln">20815</span>    return f(*args, **kwargs)</span><span class=""><span class="ln">20816</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/run.py&#34;, line 1138, in main</span><span class=""><span class="ln">20817</span>    run(args)</span><span class=""><span class="ln">20818</span>    ~~~^^^^^^</span><span class=""><span class="ln">20819</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/run.py&#34;, line 1129, in run</span><span class=""><span class="ln">20820</span>    elastic_launch(</span><span class=""><span class="ln">20821</span>    ~~~~~~~~~~~~~~~</span><span class=""><span class="ln">20822</span>        config=config,</span><span class=""><span class="ln">20823</span>        ~~~~~~~~~~~~~~</span><span class=""><span class="ln">20824</span>        entrypoint=cmd,</span><span class=""><span class="ln">20825</span>        ~~~~~~~~~~~~~~~</span><span class=""><span class="ln">20826</span>    )(*cmd_args)</span><span class=""><span class="ln">20827</span>    ~^^^^^^^^^^^</span><span class=""><span class="ln">20828</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/launcher/api.py&#34;, line 197, in __call__</span><span class=""><span class="ln">20829</span>    return launch_agent(</span><span class=""><span class="ln">20830</span>        self._config,</span><span class=""><span class="ln">20831</span>    ...&lt;2 lines&gt;...</span><span class=""><span class="ln">20832</span>        health_check_server=self._health_check_server,</span><span class=""><span class="ln">20833</span>    )</span><span class=""><span class="ln">20834</span>  File &#34;$FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/distributed/launcher/api.py&#34;, line 377, in launch_agent</span><span class=""><span class="ln">20835</span>    result = agent.run()</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

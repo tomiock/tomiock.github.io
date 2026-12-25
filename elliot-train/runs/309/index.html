@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>s2_prelude_cradiov4h_full · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+
+<nav class="crumbs mono" aria-label="Lineage">
+  <a href="/elliot-train/">← Runs</a><span class="sep">|</span>
+  
+  
+  <a href="/elliot-train/runs/307">s0_prelude_cradiov4h_llava558k_1ep</a><span>›</span><a href="/elliot-train/runs/308">s1_prelude_cradiov4h_5b</a><span>›</span>
+  <span class="here">s2_prelude_cradiov4h_full</span>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">s2_prelude_cradiov4h_full</span>
+      <span class="pill pill-stopped">Stopped · timeout</span></h1>
+    <p class="muted mono small">leonardo:$SCRATCH/checkpoints/s2_prelude_cradiov4h_full · <a href="/elliot-train/pedigree?family=$SCRATCH/checkpoints/s0_prelude_cradiov4h_llava558k_1ep&run=309#node-309">family tree</a></p>
+  </div>
+</header>
+
+
+
+<section class="tiles" aria-label="Summary">
+  <div class="tile"><span class="muted">Saved</span>
+    <b class="mono">4,250 <small class="muted">/ 30,000</small></b>
+    <span class="muted">14.2% · last checkpoint 4,250</span></div>
+  <div class="tile"><span class="muted">Remaining</span>
+    <b class="mono">~150.5 h</b>
+      <span class="muted">25,750 steps at 21.0 s/step</span>
+    </div>
+  <div class="tile"><span class="muted">Redone after failures</span>
+    <b class="mono">140 <small class="muted">steps</small></b>
+    <span class="muted">89 + 51 over 3 restarts</span></div>
+  
+  <div class="tile"><span class="muted">Loss</span>
+    <b class="mono">0.5033</b>
+    <span class="muted">0.844 at step 250</span></div>
+</section>
+
+<section class="panel" aria-labelledby="lanes-h">
+  <h2 id="lanes-h">Jobs, by step</h2>
+  <div class="lanes">
+    
+    <div class="lane">
+      <span class="mono lane-id"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/65681013">65681013</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            <div class="kept j1" style="left: 0.0%; width: 0.833%"></div>
+            <div class="lost" style="left: 0.833%; width: 0.4%"></div>
+            
+          
+        </div>
+        
+        <div class="lane-note bad">
+          1–339 · failed · Mon 30 Nov 22:07 → Tue 00:55 · 89 lost
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane">
+      <span class="mono lane-id"><i class="jsw j2"></i><a href="/elliot-train/jobs/leonardo/65757899">65757899</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            
+            
+            <div class="tick" style="left: 0.0%"></div>
+          
+        </div>
+        
+        <div class="lane-note ">
+          0–0 · failed · Wed 02 Dec 01:58 → Wed 02:05
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane">
+      <span class="mono lane-id"><i class="jsw j3"></i><a href="/elliot-train/jobs/leonardo/65757902">65757902</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            
+            
+            <div class="tick" style="left: 0.0%"></div>
+          
+        </div>
+        
+        <div class="lane-note ">
+          0–0 · failed · Wed 02 Dec 03:21 → Wed 03:33
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane">
+      <span class="mono lane-id"><i class="jsw j4"></i><a href="/elliot-train/jobs/leonardo/65896557">65896557</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            <div class="kept j4" style="left: 0.833%; width: 13.333%"></div>
+            <div class="lost" style="left: 14.166%; width: 0.4%"></div>
+            
+          
+        </div>
+        
+        <div class="lane-note bad">
+          251–4,301 · timeout · Thu 03 Dec 11:44 → Fri 11:48 · 51 lost
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane"><span class="lane-id"></span><div class="lane-body axis mono"><span>0</span><span>15,000</span><span>30,000</span></div></div>
+  </div>
+  <p class="legend"><span><i class="sw kept j1"></i>kept (saved in a checkpoint), one colour per job</span><span><i class="sw lost"></i>trained, then lost</span><span><i class="sw live j1"></i>in progress</span><span><i class="sw todo"></i>queued</span></p>
+</section>
+
+
+
+<section class="panel" aria-labelledby="loss-h">
+  <h2 id="loss-h">Training loss <span class="muted small">every 250 steps</span></h2>
+  
+  <p class="legend"><span><i class="jsw j1"></i>job 65681013</span><span><i class="jsw j4"></i>job 65896557</span></p>
+  <div class="chart-scroll"><div class="chart" data-points='[[63.7, 56.1, 250, 0.8439, "65681013"], [71.5, 129.2, 500, 0.6976, "65896557"], [79.2, 152.8, 750, 0.6505, "65896557"], [86.9, 178.2, 1000, 0.5997, "65896557"], [94.7, 168.9, 1250, 0.6183, "65896557"], [102.4, 180.4, 1500, 0.5952, "65896557"], [110.1, 192.5, 1750, 0.571, "65896557"], [117.9, 191.3, 2000, 0.5734, "65896557"], [125.6, 202.1, 2250, 0.5518, "65896557"], [133.3, 192.5, 2500, 0.571, "65896557"], [141.1, 200.4, 2750, 0.5551, "65896557"], [148.8, 199.2, 3000, 0.5575, "65896557"], [156.5, 209.3, 3250, 0.5373, "65896557"], [164.3, 203.1, 3500, 0.5498, "65896557"], [172.0, 218.6, 3750, 0.5187, "65896557"], [179.7, 219.6, 4000, 0.5167, "65896557"], [187.5, 219.6, 4250, 0.5167, "65896557"]]' data-label="loss">
+  <svg viewBox="0 0 1000 260" role="img" aria-label="loss from 0.8439 at step 250 to 0.5167 at step 4250">
+    <rect class="todo-area" x="187.5" y="28" width="796.5" height="200"/>
+    <line class="grid" x1="56" x2="984" y1="228.0" y2="228.0"/><text class="tick" x="48" y="232.0" text-anchor="end">0.50</text><line class="grid" x1="56" x2="984" y1="178.0" y2="178.0"/><text class="tick" x="48" y="182.0" text-anchor="end">0.60</text><line class="grid" x1="56" x2="984" y1="128.0" y2="128.0"/><text class="tick" x="48" y="132.0" text-anchor="end">0.70</text><line class="grid" x1="56" x2="984" y1="78.0" y2="78.0"/><text class="tick" x="48" y="82.0" text-anchor="end">0.80</text><line class="grid" x1="56" x2="984" y1="28.0" y2="28.0"/><text class="tick" x="48" y="32.0" text-anchor="end">0.90</text>
+    <text class="tick" x="56.0" y="248" text-anchor="middle">0</text><text class="tick" x="365.3" y="248" text-anchor="middle">10k</text><text class="tick" x="674.7" y="248" text-anchor="middle">20k</text><text class="tick" x="984.0" y="248" text-anchor="middle">30k</text>
+    
+    <polyline class="line j1" points="63.7,56.1"/><polyline class="line j4" points="63.7,56.1 71.5,129.2 79.2,152.8 86.9,178.2 94.7,168.9 102.4,180.4 110.1,192.5 117.9,191.3 125.6,202.1 133.3,192.5 141.1,200.4 148.8,199.2 156.5,209.3 164.3,203.1 172.0,218.6 179.7,219.6 187.5,219.6"/>
+    
+    <circle class="dot j4" cx="187.5" cy="219.6" r="4"/>
+    <line class="cross" y1="28" y2="228" visibility="hidden"/>
+    <circle class="dot hover-dot" r="4" visibility="hidden"/>
+  </svg>
+  <div class="tip mono" hidden></div>
+</div></div>
+</section>
+
+
+
+
+
+<section aria-labelledby="jobs-h">
+  <h2 id="jobs-h">Jobs of this run <span class="count">4</span></h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">Started</th><th scope="col">Ended</th><th scope="col">State</th><th scope="col">Steps</th><th scope="col">From</th><th scope="col">Saved</th><th scope="col">Lost</th><th scope="col">Cause</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j4"></i><a href="/elliot-train/jobs/leonardo/65896557">65896557</a></th>
+        <td>s2_prelude_cradiov4h_full</td>
+        <td>Thu 03 Dec 11:44</td>
+        <td>Fri 04 Dec 11:48</td>
+        <td class="">timeout</td>
+        <td class="mono">251–4,301</td>
+        <td class="mono">250</td>
+        <td class="mono">4,250</td>
+        <td class="mono">51</td>
+        <td class="cause small">walltime</td>
+      </tr>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j3"></i><a href="/elliot-train/jobs/leonardo/65757902">65757902</a></th>
+        <td>s2_prelude_cradiov4h_full</td>
+        <td>Wed 02 Dec 03:21</td>
+        <td>Wed 02 Dec 03:33</td>
+        <td class="bad">failed</td>
+        <td class="mono">0–0</td>
+        <td class="mono">—</td>
+        <td class="mono">—</td>
+        <td class="mono">—</td>
+        <td class="cause small"><span title="W1202 03:33:54.004000 139340 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1375-net4-3.leonardo.local_139340_0&#39; has failed to shutdown the rendezvous &#39;65757902-1&#39; due ">error</span></td>
+      </tr>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j2"></i><a href="/elliot-train/jobs/leonardo/65757899">65757899</a></th>
+        <td>s2_prelude_cradiov4h_full</td>
+        <td>Wed 02 Dec 01:58</td>
+        <td>Wed 02 Dec 02:05</td>
+        <td class="bad">failed</td>
+        <td class="mono">0–0</td>
+        <td class="mono">—</td>
+        <td class="mono">—</td>
+        <td class="mono">—</td>
+        <td class="cause small"><span title="W1202 02:05:51.858000 710877 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn0762-net3-3.leonardo.local_710877_0&#39; has failed to shutdown the rendezvous &#39;65757899-1&#39; due ">error</span></td>
+      </tr>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/65681013">65681013</a></th>
+        <td>s2_prelude_cradiov4h_full</td>
+        <td>Mon 30 Nov 22:07</td>
+        <td>Tue 01 Dec 00:55</td>
+        <td class="bad">failed</td>
+        <td class="mono">1–339</td>
+        <td class="mono">—</td>
+        <td class="mono">250</td>
+        <td class="mono">89</td>
+        <td class="cause small"><span title="W1201 00:45:22.320000 2865978 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0461-net2-3.leonardo.local_2865978_0&#39; has failed to send a keep-alive heartbeat to the rend">lost the rendezvous heartbeat</span></td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel job-logs" aria-labelledby="logs-h">
+  <h2 id="logs-h">Job logs <span class="muted small">as of the snapshot</span></h2>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/65896557" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j4"></i><span class="mono">65896557</span> · timeout · steps 251–4,301 · <a href="/elliot-train/jobs/leonardo/65896557">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/65757902" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j3"></i><span class="mono">65757902</span> · failed · steps 0–0 · <a href="/elliot-train/jobs/leonardo/65757902">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/65757899" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j2"></i><span class="mono">65757899</span> · failed · steps 0–0 · <a href="/elliot-train/jobs/leonardo/65757899">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/65681013" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j1"></i><span class="mono">65681013</span> · failed · steps 1–339 · <a href="/elliot-train/jobs/leonardo/65681013">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
+  
+</section>
+
+
+<section aria-labelledby="kids-h">
+  <h2 id="kids-h">Started from this run <span class="count">1</span></h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Run</th><th scope="col">From</th><th scope="col">State</th><th scope="col">Saved</th><th scope="col">Last activity</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <th scope="row" class="mono"><a href="/elliot-train/runs/318">s2_prelude_cradiov4h_sft</a></th>
+        <td class="mono">step 4,250</td>
+        <td>stopped</td>
+        <td class="mono">8,750 / 30,000</td>
+        <td>Sun 06 Dec 22:49</td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

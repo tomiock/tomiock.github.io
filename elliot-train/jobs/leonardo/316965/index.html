@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 316965 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/1">elliot_v12_repro_s2_64n_clean</a><span class="sep">|</span><a href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">316965</span> <span class="mono muted">repro_clean</span>
+      <span class="pill pill-running">running</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 1-00:00:00 · $FAST/logs/%x_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0030,0214,0350,0355,0519,0630,0632,0649,0688,1318,1375,1701,1726,1989,2011,2018,2074,2277,2293,2348,2397,2576,2587,2640,2674,2696,2709,2718,2733,2747,2763,2775,2782,2794,2802,2806,2842,2870,2878,2894,2903,2917,2921,2927,2933,2945,2957,2965,2977,2979,2998,3002,3022,3035,3040,3056,3065,3084,3109,3121,3131,3153,3173,3189,3223]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">18:47:39</b>
+    <span class="muted">1.0 h in queue · first step after 14 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">4,887</b>
+    <span class="muted">Thu 24 Dec 20:41</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">2</b>
+    <span class="muted">runs trained back to back in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h">Part 1 of 2 · <span class="stage">S2</span> <a href="/elliot-train/runs/1">elliot_v12_repro_s2_64n_clean</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–15,000</b>
+      <span class="muted">15 checkpoints saved, last 15,000</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">4.14 <small>s/step</small></b>
+      <span class="muted">3,892 tok/s/GPU · MFU 31.5%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">32.0 <small>/ 40.6 GB</small></b>
+      <span class="muted">batch fill 98.3%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">15</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">15,000</td><td>Fri 25 Dec 14:30</td>
+      <td class="mono">12.8 GiB</td><td>58m ago</td>
+      </tr><tr><td class="mono">14,000</td><td>Fri 25 Dec 13:19</td>
+      <td class="mono">12.8 GiB</td><td>2h 09m ago</td>
+      </tr><tr><td class="mono">13,000</td><td>Fri 25 Dec 12:08</td>
+      <td class="mono">12.8 GiB</td><td>3h 20m ago</td>
+      </tr><tr><td class="mono">12,000</td><td>Fri 25 Dec 10:57</td>
+      <td class="mono">12.8 GiB</td><td>4h 31m ago</td>
+      </tr><tr><td class="mono">11,000</td><td>Fri 25 Dec 09:46</td>
+      <td class="mono">12.8 GiB</td><td>5h 42m ago</td>
+      </tr><tr><td class="mono">10,000</td><td>Fri 25 Dec 08:35</td>
+      <td class="mono">12.8 GiB</td><td>6h 53m ago</td>
+      </tr><tr><td class="mono">9,000</td><td>Fri 25 Dec 07:23</td>
+      <td class="mono">12.8 GiB</td><td>8h 05m ago</td>
+      </tr><tr><td class="mono">8,000</td><td>Fri 25 Dec 06:12</td>
+      <td class="mono">12.8 GiB</td><td>9h 16m ago</td>
+      </tr><tr><td class="mono">7,000</td><td>Fri 25 Dec 05:01</td>
+      <td class="mono">12.8 GiB</td><td>10h 27m ago</td>
+      </tr><tr><td class="mono">6,000</td><td>Fri 25 Dec 03:51</td>
+      <td class="mono">12.8 GiB</td><td>11h 37m ago</td>
+      </tr><tr><td class="mono">5,000</td><td>Fri 25 Dec 02:41</td>
+      <td class="mono">12.8 GiB</td><td>12h 47m ago</td>
+      </tr><tr><td class="mono">4,000</td><td>Fri 25 Dec 01:32</td>
+      <td class="mono">12.8 GiB</td><td>13h 56m ago</td>
+      </tr><tr><td class="mono">3,000</td><td>Fri 25 Dec 00:23</td>
+      <td class="mono">12.8 GiB</td><td>15h 05m ago</td>
+      </tr><tr><td class="mono">2,000</td><td>Thu 24 Dec 23:15</td>
+      <td class="mono">12.8 GiB</td><td>16h 13m ago</td>
+      </tr><tr><td class="mono">1,000</td><td>Thu 24 Dec 22:04</td>
+      <td class="mono">12.8 GiB</td><td>17h 25m ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>191.8 GiB</b></td>
+      <td class="muted small">15 of 15 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_clean</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+<section class="job-part" aria-labelledby="st2-h">
+  <h2 id="st2-h">Part 2 of 2 · <span class="stage">S3</span> <a href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–637</b>
+      <span class="muted">0 checkpoints saved</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">4.40 <small>s/step</small></b>
+      <span class="muted">3,556 tok/s/GPU · MFU 24.0%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">31.0 <small>/ 36.7 GB</small></b>
+      <span class="muted">batch fill 95.8%</span></div>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

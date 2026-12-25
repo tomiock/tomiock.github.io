@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 65954725 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/316">s2_prelude_siglip2so400m_full</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">65954725</span> <span class="mono muted">s2_pre_siglip_r1</span>
+      <span class="pill pill-stopped">timeout</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 32 nodes · limit 2-00:00:00 · $SCRATCH/logs/s2_prelude_siglip2so400m_full_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0023,0129,0155,0159,0186,0252,0273,0353,0488,0555,0681,0700,0706,0731,0757,0790,0828,0851,0888,0965,0997,1019,1145,1207,1220,1263,1272,1291,1347,1355,1401,1494]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">2-00:03:17</b>
+    <span class="muted">5.8 h in queue · first step after 19 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">6,151</b>
+    <span class="muted">Thu 03 Dec 01:01 → Sat 05 Dec 01:05</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><a href="/elliot-train/runs/316">s2_prelude_siglip2so400m_full</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1,126–5,792</b>
+      <span class="muted">37 checkpoints saved, last 5,750</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">36.59 <small>s/step</small></b>
+      <span class="muted">1,778 tok/s/GPU · MFU 37.3%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">45.6 <small>/ 49.3 GB</small></b>
+      <span class="muted">batch fill 99.3%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">37</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">5,750</td><td>Sat 05 Dec 00:38</td>
+      <td class="mono">36.2 GiB</td><td>20d 14h ago</td>
+      </tr><tr><td class="mono">5,625</td><td>Fri 04 Dec 23:21</td>
+      <td class="mono">36.2 GiB</td><td>20d 16h ago</td>
+      </tr><tr><td class="mono">5,500</td><td>Fri 04 Dec 22:06</td>
+      <td class="mono">36.2 GiB</td><td>20d 17h ago</td>
+      </tr><tr><td class="mono">5,375</td><td>Fri 04 Dec 20:50</td>
+      <td class="mono">36.2 GiB</td><td>20d 18h ago</td>
+      </tr><tr><td class="mono">5,250</td><td>Fri 04 Dec 19:34</td>
+      <td class="mono">36.2 GiB</td><td>20d 19h ago</td>
+      </tr><tr><td class="mono">5,125</td><td>Fri 04 Dec 18:18</td>
+      <td class="mono">36.2 GiB</td><td>20d 21h ago</td>
+      </tr><tr><td class="mono">5,000</td><td>Fri 04 Dec 17:03</td>
+      <td class="mono">36.2 GiB</td><td>20d 22h ago</td>
+      </tr><tr><td class="mono">4,875</td><td>Fri 04 Dec 15:46</td>
+      <td class="mono">36.2 GiB</td><td>20d 23h ago</td>
+      </tr><tr><td class="mono">4,750</td><td>Fri 04 Dec 14:31</td>
+      <td class="mono">36.2 GiB</td><td>21d 0h ago</td>
+      </tr><tr><td class="mono">4,625</td><td>Fri 04 Dec 13:14</td>
+      <td class="mono">36.2 GiB</td><td>21d 2h ago</td>
+      </tr><tr><td class="mono">4,500</td><td>Fri 04 Dec 11:57</td>
+      <td class="mono">36.2 GiB</td><td>21d 3h ago</td>
+      </tr><tr><td class="mono">4,375</td><td>Fri 04 Dec 10:38</td>
+      <td class="mono">36.2 GiB</td><td>21d 4h ago</td>
+      </tr><tr><td class="mono">4,250</td><td>Fri 04 Dec 09:19</td>
+      <td class="mono">36.2 GiB</td><td>21d 6h ago</td>
+      </tr><tr><td class="mono">4,125</td><td>Fri 04 Dec 08:00</td>
+      <td class="mono">36.2 GiB</td><td>21d 7h ago</td>
+      </tr><tr><td class="mono">4,000</td><td>Fri 04 Dec 06:38</td>
+      <td class="mono">36.2 GiB</td><td>21d 8h ago</td>
+      </tr><tr><td class="mono">3,875</td><td>Fri 04 Dec 05:20</td>
+      <td class="mono">36.2 GiB</td><td>21d 10h ago</td>
+      </tr><tr><td class="mono">3,750</td><td>Fri 04 Dec 04:03</td>
+      <td class="mono">36.2 GiB</td><td>21d 11h ago</td>
+      </tr><tr><td class="mono">3,625</td><td>Fri 04 Dec 02:46</td>
+      <td class="mono">36.2 GiB</td><td>21d 12h ago</td>
+      </tr><tr><td class="mono">3,500</td><td>Fri 04 Dec 01:29</td>
+      <td class="mono">36.2 GiB</td><td>21d 14h ago</td>
+      </tr><tr><td class="mono">3,375</td><td>Fri 04 Dec 00:10</td>
+      <td class="mono">36.2 GiB</td><td>21d 15h ago</td>
+      </tr><tr><td class="mono">3,250</td><td>Thu 03 Dec 22:52</td>
+      <td class="mono">36.2 GiB</td><td>21d 16h ago</td>
+      </tr><tr><td class="mono">3,125</td><td>Thu 03 Dec 21:34</td>
+      <td class="mono">36.2 GiB</td><td>21d 17h ago</td>
+      </tr><tr><td class="mono">3,000</td><td>Thu 03 Dec 20:16</td>
+      <td class="mono">36.2 GiB</td><td>21d 19h ago</td>
+      </tr><tr><td class="mono">2,875</td><td>Thu 03 Dec 18:58</td>
+      <td class="mono">36.2 GiB</td><td>21d 20h ago</td>
+      </tr><tr><td class="mono">2,750</td><td>Thu 03 Dec 17:40</td>
+      <td class="mono">36.2 GiB</td><td>21d 21h ago</td>
+      </tr><tr><td class="mono">2,625</td><td>Thu 03 Dec 16:22</td>
+      <td class="mono">36.2 GiB</td><td>21d 23h ago</td>
+      </tr><tr><td class="mono">2,500</td><td>Thu 03 Dec 15:04</td>
+      <td class="mono">36.2 GiB</td><td>22d 0h ago</td>
+      </tr><tr><td class="mono">2,375</td><td>Thu 03 Dec 13:47</td>
+      <td class="mono">36.2 GiB</td><td>22d 1h ago</td>
+      </tr><tr><td class="mono">2,250</td><td>Thu 03 Dec 12:32</td>
+      <td class="mono">36.2 GiB</td><td>22d 2h ago</td>
+      </tr><tr><td class="mono">2,125</td><td>Thu 03 Dec 11:17</td>
+      <td class="mono">36.2 GiB</td><td>22d 4h ago</td>
+      </tr><tr><td class="mono">2,000</td><td>Thu 03 Dec 10:02</td>
+      <td class="mono">36.2 GiB</td><td>22d 5h ago</td>
+      </tr><tr><td class="mono">1,875</td><td>Thu 03 Dec 08:47</td>
+      <td class="mono">36.2 GiB</td><td>22d 6h ago</td>
+      </tr><tr><td class="mono">1,750</td><td>Thu 03 Dec 07:32</td>
+      <td class="mono">36.2 GiB</td><td>22d 7h ago</td>
+      </tr><tr><td class="mono">1,625</td><td>Thu 03 Dec 06:18</td>
+      <td class="mono">36.2 GiB</td><td>22d 9h ago</td>
+      </tr><tr><td class="mono">1,500</td><td>Thu 03 Dec 05:03</td>
+      <td class="mono">36.2 GiB</td><td>22d 10h ago</td>
+      </tr><tr><td class="mono">1,375</td><td>Thu 03 Dec 03:49</td>
+      <td class="mono">36.2 GiB</td><td>22d 11h ago</td>
+      </tr><tr><td class="mono">1,250</td><td>Thu 03 Dec 02:35</td>
+      <td class="mono">36.2 GiB</td><td>22d 12h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>1339.1 GiB</b></td>
+      <td class="muted small">37 of 37 kept · $SCRATCH/checkpoints/s2_prelude_siglip2so400m_full</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

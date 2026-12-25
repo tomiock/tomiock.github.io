@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 238994 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">238994</span> <span class="mono muted">repro_s3_64n</span>
+      <span class="pill pill-stopped">failed · exit 1:0</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 1-00:00:00 · $FAST/logs/%x_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0105,0121,0129,0135,0151,0159,0165,0181,0189,0195,0211,0219,0241,0249,0255,0271,0279,0285,0301,0309,0315,0331,0339,0345,0369,0374-0375,0391,0399,0405,0421,0429,0435,0451,0459,0465,0481,0489,0495,0511,0519,0525,0541,0549,0555,0571,0579,0601,0615,0631,0639,0645,0673,0682,0703,1428,1445,1451,1461,1482,1484,1492,1503,1510,1521]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">00:46:47</b>
+    <span class="muted">0.1 h in queue · first step after 12 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">203</b>
+    <span class="muted">Wed 23 Dec 18:34 → Wed 23 Dec 19:21</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><span class="stage">S3</span> <a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">14,501–14,534</b>
+      <span class="muted">0 checkpoints saved</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">5.68 <small>s/step</small></b>
+      <span class="muted">2,761 tok/s/GPU · MFU 18.9%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">30.4 <small>/ 34.5 GB</small></b>
+      <span class="muted">batch fill 94.7%</span></div>
+  </div>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">network unreachable · log lines 3,972–4,027 of 60,515</span></h2>
+  <pre class="log"><span class=""><span class="ln">3972</span>[2026-12-23 18:49:18] lrdn0105:118696:118839 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.205&lt;42683&gt; failed : Network is unreachable</span><span class=""><span class="ln">3973</span>2026-12-23 18:49:22 - 14528 - loss 0.5630 tps 870396 (3400/gpu) mfu 22.4% tflops 69.9 gnorm 0.438 time 4.612s mem 28.7/34.5G data_pct 0.01% nsamples 2652 batch_util 95.7% </span><span class=""><span class="ln">3974</span></span><span class=""><span class="ln">3975</span>[2026-12-23 18:49:23] lrdn0105:118698:118842 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.8.245&lt;49991&gt; failed : Network is unreachable</span><span class=""><span class="ln">3976</span>2026-12-23 18:49:27 - 14529 - loss 0.5626 tps 738738 (2886/gpu) mfu 19.2% tflops 60.0 gnorm 0.626 time 5.470s mem 29.4/34.5G data_pct 0.01% nsamples 2863 batch_util 96.3% </span><span class=""><span class="ln">3977</span>2026-12-23 18:49:32 - 14530 - loss 0.5407 tps 764120 (2985/gpu) mfu 20.5% tflops 64.1 gnorm 0.475 time 5.139s mem 29.2/34.5G data_pct 0.01% nsamples 2833 batch_util 93.6% </span><span class=""><span class="ln">3978</span></span><span class=""><span class="ln">3979</span>[2026-12-23 18:49:33] lrdn0105:118698:118842 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.8.157&lt;47927&gt; failed : Network is unreachable</span><span class=""><span class="ln">3980</span>2026-12-23 18:49:38 - 14531 - loss 0.5577 tps 797939 (3117/gpu) mfu 21.3% tflops 66.3 gnorm 0.473 time 4.968s mem 29.1/34.5G data_pct 0.01% nsamples 2676 batch_util 94.5% </span><span class=""><span class="ln">3981</span></span><span class=""><span class="ln">3982</span>[2026-12-23 18:49:43] lrdn0105:118696:118839 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;52765&gt; failed : Network is unreachable</span><span class=""><span class="ln">3983</span>2026-12-23 18:49:43 - 14532 - loss 0.5485 tps 696869 (2722/gpu) mfu 18.6% tflops 58.2 gnorm 0.461 time 5.692s mem 29.7/34.5G data_pct 0.01% nsamples 2717 batch_util 94.6% </span><span class=""><span class="ln">3984</span>2026-12-23 18:49:49 - 14533 - loss 0.5527 tps 734116 (2868/gpu) mfu 19.5% tflops 60.9 gnorm 0.491 time 5.408s mem 29.5/34.5G data_pct 0.01% nsamples 2705 batch_util 94.7% </span><span class="step"><span class="ln">3985</span>2026-12-23 18:49:54 - 14534 - loss 0.5540 tps 706718 (2761/gpu) mfu 18.9% tflops 59.0 gnorm 0.484 time 5.676s mem 29.6/34.5G data_pct 0.02% nsamples 2803 batch_util 95.6% </span><span class=""><span class="ln">3986</span></span><span class="hit"><span class="ln">3987</span>[2026-12-23 18:41:58] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.181&lt;55855&gt; failed : Network is unreachable</span><span class=""><span class="ln">3988</span></span><span class=""><span class="ln">3989</span>[2026-12-23 18:41:58] lrdn1461:137069:137155 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.29.81&lt;35169&gt; failed : Network is unreachable</span><span class=""><span class="ln">3990</span></span><span class=""><span class="ln">3991</span>[2026-12-23 18:41:59] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;48469&gt; failed : Network is unreachable</span><span class=""><span class="ln">3992</span></span><span class=""><span class="ln">3993</span>[2026-12-23 18:41:59] lrdn1461:137067:137158 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;54613&gt; failed : Network is unreachable</span><span class=""><span class="ln">3994</span></span><span class=""><span class="ln">3995</span>[2026-12-23 18:41:59] lrdn1461:137069:137155 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.29.81&lt;35169&gt; failed : Network is unreachable</span><span class=""><span class="ln">3996</span></span><span class=""><span class="ln">3997</span>[2026-12-23 18:42:14] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;50301&gt; failed : Network is unreachable</span><span class=""><span class="ln">3998</span></span><span class=""><span class="ln">3999</span>[2026-12-23 18:42:23] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.205&lt;58673&gt; failed : Network is unreachable</span><span class=""><span class="ln">4000</span></span><span class=""><span class="ln">4001</span>[2026-12-23 18:42:26] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.205&lt;58673&gt; failed : Network is unreachable</span><span class=""><span class="ln">4002</span></span><span class=""><span class="ln">4003</span>[2026-12-23 18:42:29] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;50301&gt; failed : Network is unreachable</span><span class=""><span class="ln">4004</span></span><span class=""><span class="ln">4005</span>[2026-12-23 18:42:33] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.16.201&lt;55781&gt; failed : Network is unreachable</span><span class=""><span class="ln">4006</span></span><span class=""><span class="ln">4007</span>[2026-12-23 18:42:33] lrdn1461:137070:137156 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.16.165&lt;54749&gt; failed : Network is unreachable</span><span class=""><span class="ln">4008</span></span><span class=""><span class="ln">4009</span>[2026-12-23 18:42:38] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;50301&gt; failed : Network is unreachable</span><span class=""><span class="ln">4010</span></span><span class=""><span class="ln">4011</span>[2026-12-23 18:42:38] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.245&lt;50301&gt; failed : Network is unreachable</span><span class=""><span class="ln">4012</span></span><span class=""><span class="ln">4013</span>[2026-12-23 18:42:39] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.8.61&lt;36033&gt; failed : Network is unreachable</span><span class=""><span class="ln">4014</span></span><span class=""><span class="ln">4015</span>[2026-12-23 18:42:47] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.8.125&lt;34423&gt; failed : Network is unreachable</span><span class=""><span class="ln">4016</span></span><span class=""><span class="ln">4017</span>[2026-12-23 18:42:51] lrdn1461:137069:137155 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.29.157&lt;40017&gt; failed : Network is unreachable</span><span class=""><span class="ln">4018</span></span><span class=""><span class="ln">4019</span>[2026-12-23 18:42:54] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.113&lt;53531&gt; failed : Network is unreachable</span><span class=""><span class="ln">4020</span></span><span class=""><span class="ln">4021</span>[2026-12-23 18:42:58] lrdn1461:137068:137157 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.28.113&lt;53531&gt; failed : Network is unreachable</span><span class=""><span class="ln">4022</span></span><span class=""><span class="ln">4023</span>[2026-12-23 18:43:01] lrdn1461:137069:137155 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.7.197&lt;43799&gt; failed : Network is unreachable</span><span class=""><span class="ln">4024</span></span><span class=""><span class="ln">4025</span>[2026-12-23 18:43:01] lrdn1461:137067:137158 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.17.29&lt;56317&gt; failed : Network is unreachable</span><span class=""><span class="ln">4026</span></span><span class=""><span class="ln">4027</span>[2026-12-23 18:43:13] lrdn1461:137069:137155 [0] os/linux.cc:302 (socketConnectCheck) NCCL WARN ncclOsSocketPollConnect: connect to 10.128.8.61&lt;36033&gt; failed : Network is unreachable</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

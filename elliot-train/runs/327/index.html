@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>elliot_v12_repro_s2_64n_seed1 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+
+<nav class="crumbs mono" aria-label="Lineage">
+  <a href="/elliot-train/">← Runs</a><span class="sep">|</span>
+  <span>elliot_v12_repro_s1</span><span>›</span>
+  
+  <a href="/elliot-train/runs/324">elliot_v12_repro_s2_64n</a><span class="muted">@ 13,000</span><span>›</span>
+  <span class="here">elliot_v12_repro_s2_64n_seed1</span>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="stage">S2</span><span class="mono">elliot_v12_repro_s2_64n_seed1</span>
+      <span class="pill pill-done">Done</span></h1>
+    <p class="muted mono small">leonardo:$SCRATCH/checkpoints/elliot_v12_repro_s2_64n_seed1 · <a href="/elliot-train/pedigree?family=$SCRATCH/checkpoints/elliot_v12_repro_s1&run=327#node-327">family tree</a></p>
+  </div>
+</header>
+
+
+
+<section class="tiles" aria-label="Summary">
+  <div class="tile"><span class="muted">Saved</span>
+    <b class="mono">15,000 <small class="muted">/ 15,000</small></b>
+    <span class="muted">100.0% · last checkpoint 15,000</span></div>
+  <div class="tile"><span class="muted">Remaining</span>
+    <b>Done</b><span class="muted">finished Mon 14 Dec 07:52</span>
+    </div>
+  <div class="tile"><span class="muted">Redone after failures</span>
+    <b class="mono">0 <small class="muted">steps</small></b>
+    <span class="muted">1 job, nothing lost</span></div>
+  
+  <div class="tile"><span class="muted">Loss</span>
+    <b class="mono">0.5104</b>
+    <span class="muted">0.517 at step 13,250</span></div>
+</section>
+
+<section class="panel" aria-labelledby="lanes-h">
+  <h2 id="lanes-h">Jobs, by step</h2>
+  <div class="lanes">
+    
+    <div class="lane">
+      <span class="mono lane-id"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/66933786">66933786</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            <div class="kept j1" style="left: 86.667%; width: 13.333%"></div>
+            
+            
+          
+        </div>
+        
+        <div class="lane-note ">
+          13,001–15,000 · completed · Mon 14 Dec 04:45 → Mon 07:52
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane"><span class="lane-id"></span><div class="lane-body axis mono"><span>0</span><span>7,500</span><span>15,000</span></div></div>
+  </div>
+  <p class="legend"><span><i class="sw kept j1"></i>kept (saved in a checkpoint), one colour per job</span><span><i class="sw lost"></i>trained, then lost</span><span><i class="sw live j1"></i>in progress</span><span><i class="sw todo"></i>queued</span></p>
+</section>
+
+
+
+<section class="panel" aria-labelledby="loss-h">
+  <h2 id="loss-h">Training loss <span class="muted small">every 250 steps</span></h2>
+  
+  
+  <div class="chart-scroll"><div class="chart" data-points='[[875.7, 153.0, 13250, 0.5175, "66933786"], [891.2, 187.6, 13500, 0.5002, "66933786"], [906.7, 108.2, 13750, 0.5399, "66933786"], [922.1, 161.0, 14000, 0.5135, "66933786"], [937.6, 193.0, 14250, 0.4975, "66933786"], [953.1, 65.6, 14500, 0.5612, "66933786"], [968.5, 56.0, 14750, 0.566, "66933786"], [984.0, 167.2, 15000, 0.5104, "66933786"]]' data-label="loss">
+  <svg viewBox="0 0 1000 260" role="img" aria-label="loss from 0.5175 at step 13250 to 0.5104 at step 15000">
+    
+    <line class="grid" x1="56" x2="984" y1="228.0" y2="228.0"/><text class="tick" x="48" y="232.0" text-anchor="end">0.48</text><line class="grid" x1="56" x2="984" y1="188.0" y2="188.0"/><text class="tick" x="48" y="192.0" text-anchor="end">0.50</text><line class="grid" x1="56" x2="984" y1="148.0" y2="148.0"/><text class="tick" x="48" y="152.0" text-anchor="end">0.52</text><line class="grid" x1="56" x2="984" y1="108.0" y2="108.0"/><text class="tick" x="48" y="112.0" text-anchor="end">0.54</text><line class="grid" x1="56" x2="984" y1="68.0" y2="68.0"/><text class="tick" x="48" y="72.0" text-anchor="end">0.56</text><line class="grid" x1="56" x2="984" y1="28.0" y2="28.0"/><text class="tick" x="48" y="32.0" text-anchor="end">0.58</text>
+    <text class="tick" x="56.0" y="248" text-anchor="middle">0</text><text class="tick" x="365.3" y="248" text-anchor="middle">5k</text><text class="tick" x="674.7" y="248" text-anchor="middle">10k</text><text class="tick" x="984.0" y="248" text-anchor="middle">15k</text>
+    
+    <polyline class="line j1" points="875.7,153.0 891.2,187.6 906.7,108.2 922.1,161.0 937.6,193.0 953.1,65.6 968.5,56.0 984.0,167.2"/>
+    
+    <circle class="dot j1" cx="984.0" cy="167.2" r="4"/>
+    <line class="cross" y1="28" y2="228" visibility="hidden"/>
+    <circle class="dot hover-dot" r="4" visibility="hidden"/>
+  </svg>
+  <div class="tip mono" hidden></div>
+</div></div>
+</section>
+
+
+
+
+
+<section aria-labelledby="jobs-h">
+  <h2 id="jobs-h">Jobs of this run <span class="count">1</span></h2>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">Started</th><th scope="col">Ended</th><th scope="col">State</th><th scope="col">Steps</th><th scope="col">From</th><th scope="col">Saved</th><th scope="col">Lost</th><th scope="col">Cause</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/66933786">66933786</a></th>
+        <td>repro_s2_64n_seed1</td>
+        <td>Mon 14 Dec 04:45</td>
+        <td>Mon 14 Dec 07:52</td>
+        <td class="">completed</td>
+        <td class="mono">13,001–15,000</td>
+        <td class="mono">13,000</td>
+        <td class="mono">15,000</td>
+        <td class="mono">—</td>
+        <td class="cause small">—</td>
+      </tr>
+    
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel job-logs" aria-labelledby="logs-h">
+  <h2 id="logs-h">Job logs <span class="muted small">as of the snapshot</span></h2>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/66933786" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j1"></i><span class="mono">66933786</span> · completed · steps 13,001–15,000 · <a href="/elliot-train/jobs/leonardo/66933786">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
+  
+</section>
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

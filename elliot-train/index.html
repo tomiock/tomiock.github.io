@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Training · HPC Tracker</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<div id="dash">
+  
+
+
+
+<h2 id="runs">Runs <span class="count">2</span></h2>
+
+<div class="cards">
+  <div id="run-720">
+<article class="run st-running">
+  <div class="run-head">
+    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></span>
+    <span class="pill pill-running">Running · 316965</span>
+  </div>
+  <div class="nums">
+    <span class="mono big">511 <span class="muted">/ 25,000</span></span>
+    <span class="mono">2.0%</span>
+  </div>
+  
+  <div class="bar" role="img" aria-label="0 steps saved, at step 511 of 25,000">
+    <div class="kept" style="width: 2.044%"></div>
+    
+  </div>
+  
+  <div class="meta">
+    <div class="lines">
+      
+      
+        <span>done Sat 21:14 (in 1d 5h) · 4.4 s/step · loss 0.6754</span>
+        <span>ckpt — ·
+          next job #319271</span>
+      
+      
+      <span class="muted">from elliot_v12_repro_s2_64n_clean (final) · 1 job · leonardo</span>
+    </div>
+    
+    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.694 to 0.679"><polyline points="2.0,2.0 158.0,30.0"/></svg>
+  </div>
+</article></div><div id="run-330">
+<article class="run st-queued">
+  <div class="run-head">
+    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></span>
+    <span class="pill pill-queued">Resume queued · 349125</span>
+  </div>
+  <div class="nums">
+    <span class="mono big">17,500 <span class="muted">/ 25,000</span></span>
+    <span class="mono">70.0%</span>
+  </div>
+  
+  <div class="bar" role="img" aria-label="17,500 steps saved of 25,000">
+    <div class="kept" style="width: 70.0%"></div>
+      <div class="lost" style="left: 70.0%; width: 1.736%"></div>
+      <div class="todo" style="left: 70.0%"></div>
+    
+  </div>
+  
+  <div class="meta">
+    <div class="lines">
+      
+      
+        <span>from step 17,500 · est. start Fri 15:48</span>
+      
+      <span>mean of 13 67.77 at step 13,000 <span class="src-tag">VLMEvalKit</span></span>
+      <span class="muted">from elliot_v12_repro_s2_64n_rerun13k (final) · 3 jobs · 642 steps redone · leonardo</span>
+    </div>
+    
+    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.715 to 0.546"><polyline points="2.0,2.0 4.2,8.6 6.5,11.5 8.7,10.0 10.9,12.4 13.1,16.7 15.4,16.4 17.6,16.4 19.8,16.9 22.1,14.1 24.3,16.6 26.5,19.0 28.7,14.9 31.0,18.4 33.2,17.8 35.4,17.6 37.7,18.4 39.9,23.6 42.1,19.8 44.3,20.8 46.6,21.5 48.8,23.7 51.0,20.8 53.3,18.3 55.5,17.9 57.7,21.1 59.9,19.6 62.2,23.3 64.4,21.7 66.6,20.6 68.9,21.9 71.1,22.2 73.3,24.5 75.5,19.9 77.8,21.9 80.0,23.2 82.2,24.1 84.5,23.3 86.7,26.0 88.9,24.5 91.1,23.5 93.4,25.4 95.6,25.1 97.8,24.0 100.1,23.4 102.3,25.1 104.5,25.8 106.7,27.7 109.0,26.3 111.2,26.1 113.4,27.4 115.7,28.3 117.9,24.9 120.1,28.4 122.3,27.3 124.6,27.0 126.8,26.4 129.0,29.0 131.3,26.2 133.5,26.7 135.7,27.6 137.9,26.2 140.2,27.9 142.4,25.5 144.6,28.8 146.9,27.8 149.1,30.0 151.3,26.0 153.5,27.9 155.8,27.6 158.0,28.5"/></svg>
+  </div>
+</article></div>
+</div>
+
+<h2 id="queue">Queue <span class="count">3</span></h2>
+
+<div class="scroll"><table class="t">
+  <thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">Run</th><th scope="col">State</th><th scope="col">Nodes</th><th scope="col">Start</th><th scope="col">Waits for / next</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/316965">316965</a></th>
+      <td>repro_clean</td>
+      <td class="mono"><a href="/elliot-train/runs/1">elliot_v12_repro_s2_64n_clean</a></td>
+      <td><span class="pill pill-running">running</span></td>
+      <td class="mono">65</td>
+      <td>Thu 20:41</td>
+      <td class="mono small">next: 319271</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/319271">319271</a></th>
+      <td>repro_clean</td>
+      <td class="mono"><a href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></td>
+      <td><span class="pill pill-queued">pending</span></td>
+      <td class="mono">65</td>
+      <td></td>
+      <td class="mono small">afterany:316965(unfulfilled)</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/349125">349125</a></th>
+      <td>repro_s3_64n</td>
+      <td class="mono"><a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></td>
+      <td><span class="pill pill-queued">pending</span></td>
+      <td class="mono">65</td>
+      <td>est. Fri 15:48</td>
+      <td class="mono small">(QOSGrpNodeLimit)</td>
+    </tr>
+  
+  </tbody>
+</table></div>
+
+
+<h2 id="events">Events</h2>
+<ul class="events">
+  
+  <li><span class="mono muted">Fri 25 Dec 14:34</span><span>Training error on leonardo: repro_clean (316965): DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::ch</span></li>
+  
+</ul>
+
+
+<h2>Other runs <span class="count">21</span></h2>
+<div class="scroll"><table class="t">
+  <thead><tr><th scope="col">Run</th><th scope="col">State</th><th scope="col">Saved</th><th scope="col">From</th><th scope="col">Jobs</th><th scope="col">Last activity</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/326"><span class="stage">S2</span> elliot_v12_repro_s2_64n_fix</a></th>
+      <td>failed</td>
+      <td class="mono">— / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s2_64n @ 13,000</td>
+      <td class="mono">1</td>
+      <td>Sun 13 Dec 12:48</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/325"><span class="stage">S2</span> elliot_v12_repro_s2_64n_wsd</a></th>
+      <td>cancelled</td>
+      <td class="mono">— / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s1</td>
+      <td class="mono">1 <span class="muted">(352 redone)</span></td>
+      <td>Wed 09 Dec 18:54</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/322">s2_q35_9b_cradiov4h_sft</a></th>
+      <td>timeout</td>
+      <td class="mono">8,500 / 8,750</td>
+      <td class="mono small">s2_q35_9b_cradiov4h_full @ 3,875</td>
+      <td class="mono">1 <span class="muted">(96 redone)</span></td>
+      <td>Wed 09 Dec 07:30</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/320">s2_q35_9b_cradiov4h_full</a></th>
+      <td>timeout</td>
+      <td class="mono">3,875 / 30,000</td>
+      <td class="mono small">s1_q35_9b_cradiov4h_5b</td>
+      <td class="mono">1 <span class="muted">(102 redone)</span></td>
+      <td>Tue 08 Dec 07:25</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/318">s2_prelude_cradiov4h_sft</a></th>
+      <td>timeout</td>
+      <td class="mono">8,750 / 30,000</td>
+      <td class="mono small">s2_prelude_cradiov4h_full @ 4,250</td>
+      <td class="mono">1 <span class="muted">(100 redone)</span></td>
+      <td>Sun 06 Dec 22:49</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/309">s2_prelude_cradiov4h_full</a></th>
+      <td>timeout</td>
+      <td class="mono">4,250 / 30,000</td>
+      <td class="mono small">s1_prelude_cradiov4h_5b</td>
+      <td class="mono">4 <span class="muted">(140 redone)</span></td>
+      <td>Fri 04 Dec 11:48</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/316">s2_prelude_siglip2so400m_full</a></th>
+      <td>timeout</td>
+      <td class="mono">5,750 / 30,000</td>
+      <td class="mono small">s1_prelude_siglip2so400m_5b</td>
+      <td class="mono">3 <span class="muted">(68 redone)</span></td>
+      <td>Sat 05 Dec 01:05</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/313">s2_prelude_cradiov4h_full_from240</a></th>
+      <td>timeout</td>
+      <td class="mono">2,625 / 30,000</td>
+      <td class="mono small">s1_prelude_cradiov4h_5b @ 240</td>
+      <td class="mono">4 <span class="muted">(100 redone)</span></td>
+      <td>Fri 04 Dec 23:28</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/1"><span class="stage">S2</span> elliot_v12_repro_s2_64n_clean</a></th>
+      <td>done</td>
+      <td class="mono">15,000 / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s1</td>
+      <td class="mono">1</td>
+      <td>Fri 25 Dec 14:30</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/329">s0_q35_9b_siglip2so400m_llava558k_1ep</a></th>
+      <td>done</td>
+      <td class="mono">2,445 / 2,445</td>
+      <td class="mono small"></td>
+      <td class="mono">1</td>
+      <td>Fri 18 Dec 17:43</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/328"><span class="stage">S2</span> elliot_v12_repro_s2_64n_rerun13k</a></th>
+      <td>done</td>
+      <td class="mono">15,000 / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s2_64n @ 13,000</td>
+      <td class="mono">1</td>
+      <td>Tue 15 Dec 08:09</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/327"><span class="stage">S2</span> elliot_v12_repro_s2_64n_seed1</a></th>
+      <td>done</td>
+      <td class="mono">15,000 / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s2_64n @ 13,000</td>
+      <td class="mono">1</td>
+      <td>Mon 14 Dec 07:52</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/324"><span class="stage">S2</span> elliot_v12_repro_s2_64n</a></th>
+      <td>done</td>
+      <td class="mono">15,000 / 15,000</td>
+      <td class="mono small">elliot_v12_repro_s1</td>
+      <td class="mono">2 <span class="muted">(673 redone)</span></td>
+      <td>Fri 11 Dec 22:50</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/323"><span class="stage">S1</span> elliot_v12_repro_s1_64n</a></th>
+      <td>done</td>
+      <td class="mono">2,445 / 2,445</td>
+      <td class="mono small">elliot_v12_s0_step2444</td>
+      <td class="mono">1</td>
+      <td>Tue 08 Dec 22:23</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/321">s2_prelude_cradiov4h_sft_decay</a></th>
+      <td>done</td>
+      <td class="mono">9,750 / 9,750</td>
+      <td class="mono small">s2_prelude_cradiov4h_sft @ 8,750</td>
+      <td class="mono">1</td>
+      <td>Mon 07 Dec 12:23</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/319">s1_q35_9b_cradiov4h_5b</a></th>
+      <td>done</td>
+      <td class="mono">600 / 600</td>
+      <td class="mono small">s0_q35_9b_cradiov4h_llava558k_1ep</td>
+      <td class="mono">1</td>
+      <td>Sun 06 Dec 20:28</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/317">s0_q35_9b_cradiov4h_llava558k_1ep</a></th>
+      <td>done</td>
+      <td class="mono">2,445 / 2,445</td>
+      <td class="mono small"></td>
+      <td class="mono">1</td>
+      <td>Sat 05 Dec 23:20</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/315">s1_prelude_siglip2so400m_5b</a></th>
+      <td>done</td>
+      <td class="mono">600 / 600</td>
+      <td class="mono small">s0_prelude_siglip2so400m_llava558k_1ep</td>
+      <td class="mono">1</td>
+      <td>Tue 01 Dec 23:56</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/314">s0_prelude_siglip2so400m_llava558k_1ep</a></th>
+      <td>done</td>
+      <td class="mono">2,445 / 2,445</td>
+      <td class="mono small"></td>
+      <td class="mono">1</td>
+      <td>Tue 01 Dec 19:20</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/runs/308">s1_prelude_cradiov4h_5b</a></th>
+      <td>done</td>
+      <td class="mono">600 / 600</td>
+      <td class="mono small">s0_prelude_cradiov4h_llava558k_1ep</td>
+      <td class="mono">1</td>
+      <td>Mon 30 Nov 20:45</td>
+    </tr>
+  
+  </tbody>
+</table></div>
+<p class="muted small">1 older runs not shown.</p>
+
+</div>
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 66730259 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/324">elliot_v12_repro_s2_64n</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">66730259</span> <span class="mono muted">repro_s2_64n</span>
+      <span class="pill pill-stopped">timeout</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 1-00:00:00 · $FAST/logs/%x_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0034,0113,0210,0259,0346,0348,0402,0450,0476,0489,0621,0654,0738,0768,0775,0825,0844,0869,0872,0899,0948,0969,0973,0987,1004,1020,1033,1055,1093,1096,1124,1140,1147,1164,1207,1236,1247,1256,1304,1355,1402,1423,1452,1465,1532,1561,1588-1589,1603,1610,1612,1625,1632,1643,1664,1667,1671,1683,1697,1701,1736,1746,1800,1820,1826]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">1-00:03:21</b>
+    <span class="muted">2.9 h in queue · first step after 12 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">6,255</b>
+    <span class="muted">Tue 08 Dec 23:40 → Wed 09 Dec 23:44</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><span class="stage">S2</span> <a href="/elliot-train/runs/324">elliot_v12_repro_s2_64n</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–13,673</b>
+      <span class="muted">13 checkpoints saved, last 13,000</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">5.20 <small>s/step</small></b>
+      <span class="muted">3,101 tok/s/GPU · MFU 25.1%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">28.4 <small>/ 32.3 GB</small></b>
+      <span class="muted">batch fill 98.3%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">13</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">13,000</td><td>Wed 09 Dec 22:30</td>
+      <td class="mono">12.7 GiB</td><td>15d 17h ago</td>
+      </tr><tr><td class="mono">12,000</td><td>Wed 09 Dec 19:54</td>
+      <td class="mono">12.7 GiB</td><td>15d 19h ago</td>
+      </tr><tr><td class="mono">11,000</td><td>Wed 09 Dec 16:51</td>
+      <td class="mono">12.7 GiB</td><td>15d 22h ago</td>
+      </tr><tr><td class="mono">10,000</td><td>Wed 09 Dec 15:24</td>
+      <td class="mono">12.7 GiB</td><td>16d 0h ago</td>
+      </tr><tr><td class="mono">9,000</td><td>Wed 09 Dec 13:16</td>
+      <td class="mono">12.7 GiB</td><td>16d 2h ago</td>
+      </tr><tr><td class="mono">8,000</td><td>Wed 09 Dec 11:49</td>
+      <td class="mono">12.7 GiB</td><td>16d 3h ago</td>
+      </tr><tr><td class="mono">7,000</td><td>Wed 09 Dec 10:22</td>
+      <td class="mono">12.7 GiB</td><td>16d 5h ago</td>
+      </tr><tr><td class="mono">6,000</td><td>Wed 09 Dec 08:56</td>
+      <td class="mono">12.7 GiB</td><td>16d 6h ago</td>
+      </tr><tr><td class="mono">5,000</td><td>Wed 09 Dec 07:30</td>
+      <td class="mono">12.7 GiB</td><td>16d 8h ago</td>
+      </tr><tr><td class="mono">4,000</td><td>Wed 09 Dec 06:04</td>
+      <td class="mono">12.7 GiB</td><td>16d 9h ago</td>
+      </tr><tr><td class="mono">3,000</td><td>Wed 09 Dec 04:34</td>
+      <td class="mono">12.7 GiB</td><td>16d 10h ago</td>
+      </tr><tr><td class="mono">2,000</td><td>Wed 09 Dec 02:47</td>
+      <td class="mono">12.7 GiB</td><td>16d 12h ago</td>
+      </tr><tr><td class="mono">1,000</td><td>Wed 09 Dec 01:20</td>
+      <td class="mono">12.7 GiB</td><td>16d 14h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>164.8 GiB</b></td>
+      <td class="muted small">13 of 13 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

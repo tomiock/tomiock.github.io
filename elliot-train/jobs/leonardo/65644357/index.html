@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 65644357 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/308">s1_prelude_cradiov4h_5b</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">65644357</span> <span class="mono muted">s1_prelude_cradiov4h_5b</span>
+      <span class="pill pill-done">completed</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 64 nodes · limit 04:00:00 · $SCRATCH/logs/s1_prelude_cradiov4h_5b_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0023,0124,0186,0257,0287,0305,0344,0396,0422,0454,0472,0503,0539,0633,0681,0715,0728,0773,0781,0815,0819,0825,0843,0951,0980,1002,1004,1018,1040,1047,1054,1073,1083,1102,1106,1112,1119,1138,1168,1175,1307,1386,1463,1540,1595,1664,1799,1930,2061,2123,2157,2231,2242,2280,2305,2323,2456,2462,2478,2501,2503,2542,2605,2691]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">02:53:38</b>
+    <span class="muted">0.1 h in queue · first step after 21 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">741</b>
+    <span class="muted">Mon 30 Nov 17:51 → Mon 30 Nov 20:45</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><a href="/elliot-train/runs/308">s1_prelude_cradiov4h_5b</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–600</b>
+      <span class="muted">13 checkpoints saved, last 600</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">14.00 <small>s/step</small></b>
+      <span class="muted">2,270 tok/s/GPU · MFU 53.3%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">51.1 <small>/ 58.2 GB</small></b>
+      <span class="muted">batch fill 97.0%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">13</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">600</td><td>Mon 30 Nov 20:45</td>
+      <td class="mono">57.0 GiB</td><td>24d 18h ago</td>
+      </tr><tr><td class="mono">576</td><td>Mon 30 Nov 20:35</td>
+      <td class="mono">57.0 GiB</td><td>24d 18h ago</td>
+      </tr><tr><td class="mono">528</td><td>Mon 30 Nov 20:23</td>
+      <td class="mono">57.0 GiB</td><td>24d 19h ago</td>
+      </tr><tr><td class="mono">480</td><td>Mon 30 Nov 20:10</td>
+      <td class="mono">57.0 GiB</td><td>24d 19h ago</td>
+      </tr><tr><td class="mono">432</td><td>Mon 30 Nov 19:58</td>
+      <td class="mono">57.0 GiB</td><td>24d 19h ago</td>
+      </tr><tr><td class="mono">384</td><td>Mon 30 Nov 19:46</td>
+      <td class="mono">57.0 GiB</td><td>24d 19h ago</td>
+      </tr><tr><td class="mono">336</td><td>Mon 30 Nov 19:34</td>
+      <td class="mono">57.0 GiB</td><td>24d 19h ago</td>
+      </tr><tr><td class="mono">288</td><td>Mon 30 Nov 19:22</td>
+      <td class="mono">57.0 GiB</td><td>24d 20h ago</td>
+      </tr><tr><td class="mono">240</td><td>Mon 30 Nov 19:10</td>
+      <td class="mono">57.0 GiB</td><td>24d 20h ago</td>
+      </tr><tr><td class="mono">192</td><td>Mon 30 Nov 18:59</td>
+      <td class="mono">57.0 GiB</td><td>24d 20h ago</td>
+      </tr><tr><td class="mono">144</td><td>Mon 30 Nov 18:47</td>
+      <td class="mono">57.0 GiB</td><td>24d 20h ago</td>
+      </tr><tr><td class="mono">96</td><td>Mon 30 Nov 18:35</td>
+      <td class="mono">57.0 GiB</td><td>24d 20h ago</td>
+      </tr><tr><td class="mono">48</td><td>Mon 30 Nov 18:23</td>
+      <td class="mono">57.0 GiB</td><td>24d 21h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>741.5 GiB</b></td>
+      <td class="muted small">13 of 13 kept · $SCRATCH/checkpoints/s1_prelude_cradiov4h_5b</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">error · log lines 12,071–12,126 of 14,050</span></h2>
+  <pre class="log"><span class=""><span class="ln">12071</span>frame #14: _PyEval_EvalFrameDefault + 0x10d8a (0x16278ca in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12072</span>frame #15: PyEval_EvalCode + 0x94 (0x16aab14 in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12073</span>frame #16: $FAST/envs/qwen4_leo/bin/python() [0x16a586a]</span><span class=""><span class="ln">12074</span>frame #17: $FAST/envs/qwen4_leo/bin/python() [0x16c3f03]</span><span class=""><span class="ln">12075</span>frame #18: $FAST/envs/qwen4_leo/bin/python() [0x1804607]</span><span class=""><span class="ln">12076</span>frame #19: $FAST/envs/qwen4_leo/bin/python() [0x1803cb7]</span><span class=""><span class="ln">12077</span>frame #20: $FAST/envs/qwen4_leo/bin/python() [0x17d4958]</span><span class=""><span class="ln">12078</span>frame #21: $FAST/envs/qwen4_leo/bin/python() [0x17d48fe]</span><span class=""><span class="ln">12079</span>frame #22: $FAST/envs/qwen4_leo/bin/python() [0x17d47f8]</span><span class=""><span class="ln">12080</span>frame #23: Py_RunMain + 0x340 (0x17788d2 in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12081</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">12082</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">12083</span>frame #26: __libc_start_main + 0xe5 (0x14c7038c3d85 in /lib64/libc.so.6)</span><span class=""><span class="ln">12084</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12085</span></span><span class="hit"><span class="ln">12086</span>W1130 20:45:34.534000 364645 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2542.leonardo.local_364645_0&#39; has failed to shutdown the rendezvous &#39;65644357&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12087</span>W1130 20:45:34.534000 2402691 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1102-net4-3.leonardo.local_2402691_0&#39; has failed to shutdown the rendezvous &#39;65644357&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12088</span>[W1130 20:45:34.528957063 TCPStore.cpp:115] [c10d] recvVector failed on SocketImpl(fd=44, addr=[lrdn0186.leonardo.local]:59274, remote=[lrdn0023-net1-3.leonardo.local]:29500): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?</span><span class=""><span class="ln">12089</span>Exception raised from recvBytes at /__w/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:790 (most recent call first):</span><span class=""><span class="ln">12090</span>frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x9d (0x148bea86860d in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12091</span>frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x72 (0x148bea8695e2 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12092</span>frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x72 (0x148bea869aa2 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12093</span>frame #3: &lt;unknown function&gt; + 0x693fbcd (0x148c0b6c2bcd in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12094</span>frame #4: &lt;unknown function&gt; + 0x6941ea6 (0x148c0b6c4ea6 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12095</span>frame #5: c10d::TCPStore::compareSet(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, std::vector&lt;unsigned char, std::allocator&lt;unsigned char&gt; &gt; const&amp;, std::vector&lt;unsigned char, std::allocator&lt;unsigned char&gt; &gt; const&amp;) + 0x15f (0x148c0b6c08df in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12096</span>frame #6: &lt;unknown function&gt; + 0xf61c3d (0x148c1b0fdc3d in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12097</span>frame #7: &lt;unknown function&gt; + 0xf6786e (0x148c1b10386e in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12098</span>frame #8: &lt;unknown function&gt; + 0x407552 (0x148c1a5a3552 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12099</span>frame #9: $FAST/envs/qwen4_leo/bin/python() [0x160553f]</span><span class=""><span class="ln">12100</span>frame #10: $FAST/envs/qwen4_leo/bin/python() [0x19408c2]</span><span class=""><span class="ln">12101</span>frame #11: _PyEval_EvalFrameDefault + 0xf34f (0x1625e8f in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12102</span>frame #12: $FAST/envs/qwen4_leo/bin/python() [0x1615d50]</span><span class=""><span class="ln">12103</span>frame #13: $FAST/envs/qwen4_leo/bin/python() [0x176f990]</span><span class=""><span class="ln">12104</span>frame #14: $FAST/envs/qwen4_leo/bin/python() [0x176f8f5]</span><span class=""><span class="ln">12105</span>frame #15: &lt;unknown function&gt; + 0x81ca (0x148cb03721ca in /lib64/libpthread.so.0)</span><span class=""><span class="ln">12106</span>frame #16: clone + 0x43 (0x148caf64ce73 in /lib64/libc.so.6)</span><span class=""><span class="ln">12107</span></span><span class=""><span class="ln">12108</span>W1130 20:45:34.580000 3823748 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0186-net1-3.leonardo.local_3823748_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;65644357&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">12109</span>[W1130 20:45:34.535327987 TCPStore.cpp:115] [c10d] recvVector failed on SocketImpl(fd=44, addr=[lrdn0124-net1-3.leonardo.local]:36352, remote=[lrdn0023.leonardo.local]:29500): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?</span><span class=""><span class="ln">12110</span>Exception raised from recvBytes at /__w/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:790 (most recent call first):</span><span class=""><span class="ln">12111</span>frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x9d (0x14d8f312f60d in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12112</span>frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x72 (0x14d8f31305e2 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12113</span>frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;) + 0x72 (0x14d8f3130aa2 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libc10.so)</span><span class=""><span class="ln">12114</span>frame #3: &lt;unknown function&gt; + 0x693fbcd (0x14d913f89bcd in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12115</span>frame #4: &lt;unknown function&gt; + 0x6941ea6 (0x14d913f8bea6 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12116</span>frame #5: c10d::TCPStore::compareSet(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, std::vector&lt;unsigned char, std::allocator&lt;unsigned char&gt; &gt; const&amp;, std::vector&lt;unsigned char, std::allocator&lt;unsigned char&gt; &gt; const&amp;) + 0x15f (0x14d913f878df in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_cpu.so)</span><span class=""><span class="ln">12117</span>frame #6: &lt;unknown function&gt; + 0xf61c3d (0x14d9239c4c3d in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12118</span>frame #7: &lt;unknown function&gt; + 0xf6786e (0x14d9239ca86e in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12119</span>frame #8: &lt;unknown function&gt; + 0x407552 (0x14d922e6a552 in $FAST/envs/qwen4_leo/lib/python3.13/site-packages/torch/lib/libtorch_python.so)</span><span class=""><span class="ln">12120</span>frame #9: $FAST/envs/qwen4_leo/bin/python() [0x160553f]</span><span class=""><span class="ln">12121</span>frame #10: $FAST/envs/qwen4_leo/bin/python() [0x19408c2]</span><span class=""><span class="ln">12122</span>frame #11: _PyEval_EvalFrameDefault + 0xf34f (0x1625e8f in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12123</span>frame #12: $FAST/envs/qwen4_leo/bin/python() [0x16d52b2]</span><span class=""><span class="ln">12124</span>frame #13: $FAST/envs/qwen4_leo/bin/python() [0x16d51f7]</span><span class=""><span class="ln">12125</span>frame #14: _PyEval_EvalFrameDefault + 0x10d8a (0x16278ca in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">12126</span>frame #15: PyEval_EvalCode + 0x94 (0x16aab14 in $FAST/envs/qwen4_leo/bin/python)</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

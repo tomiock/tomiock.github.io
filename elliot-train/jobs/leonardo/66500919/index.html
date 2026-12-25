@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 66500919 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/321">s2_prelude_cradiov4h_sft_decay</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">66500919</span> <span class="mono muted">s2_prelude_sft_decay</span>
+      <span class="pill pill-done">completed</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 07:00:00 · $SCRATCH/logs/s2_prelude_cradiov4h_sft_decay_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[0009,0023,0032,0071,0101,0113,0125,0146,0163,0168,0176,0203,0251,0256,0282,0292,0308,0318,0324,0340,0355,0423,0442,0450,0456,0460,0476,0486,0489,0511,0535,0550,0561,0576,0581,0586,0621,0631,0640,0651,0668,0676-0677,0705,0710,0721,0732,0736,0759,0772,0782,0799,0803,0822,0825,0841,0866,0871,0886,0899,0907,0922,0931,0957,0971]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">05:01:23</b>
+    <span class="muted">10.2 h in queue · first step after 25 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">1,306</b>
+    <span class="muted">Mon 07 Dec 07:22 → Mon 07 Dec 12:23</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><a href="/elliot-train/runs/321">s2_prelude_cradiov4h_sft_decay</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">8,751–9,750</b>
+      <span class="muted">4 checkpoints saved, last 9,750</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">16.40 <small>s/step</small></b>
+      <span class="muted">1,986 tok/s/GPU · MFU 41.3%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">53.6 <small>/ 57.4 GB</small></b>
+      <span class="muted">batch fill 99.4%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">4</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">9,750</td><td>Mon 07 Dec 12:23</td>
+      <td class="mono">37.4 GiB</td><td>18d 3h ago</td>
+      </tr><tr><td class="mono">9,500</td><td>Mon 07 Dec 11:13</td>
+      <td class="mono">37.4 GiB</td><td>18d 4h ago</td>
+      </tr><tr><td class="mono">9,250</td><td>Mon 07 Dec 10:04</td>
+      <td class="mono">37.4 GiB</td><td>18d 5h ago</td>
+      </tr><tr><td class="mono">9,000</td><td>Mon 07 Dec 08:55</td>
+      <td class="mono">37.4 GiB</td><td>18d 6h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>149.4 GiB</b></td>
+      <td class="muted small">4 of 4 kept · $SCRATCH/checkpoints/s2_prelude_cradiov4h_sft_decay</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">lost the rendezvous heartbeat · log lines 36,197–36,235 of 36,235</span></h2>
+  <pre class="log"><span class=""><span class="ln">36197</span>I1207 12:23:25.732000 279512 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.743525743484497 seconds</span><span class=""><span class="ln">36198</span>I1207 12:23:25.732000 3702414 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 7.425717115402222 seconds</span><span class=""><span class="ln">36199</span>I1207 12:23:25.732000 3339074 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.871049404144287 seconds</span><span class=""><span class="ln">36200</span>I1207 12:23:25.732000 3477315 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.464524507522583 seconds</span><span class=""><span class="ln">36201</span>I1207 12:23:25.732000 1385049 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.313432216644287 seconds</span><span class=""><span class="ln">36202</span>I1207 12:23:25.732000 590775 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.024153232574463 seconds</span><span class=""><span class="ln">36203</span>I1207 12:23:25.732000 1406803 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 5.172631502151489 seconds</span><span class=""><span class="ln">36204</span>I1207 12:23:25.732000 810725 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.475947856903076 seconds</span><span class=""><span class="ln">36205</span>I1207 12:23:25.732000 334465 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 5.121642589569092 seconds</span><span class=""><span class="ln">36206</span>I1207 12:23:25.732000 2505896 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 3.9947962760925293 seconds</span><span class=""><span class="ln">36207</span>I1207 12:23:25.732000 420055 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 6.386638879776001 seconds</span><span class=""><span class="ln">36208</span>I1207 12:23:25.732000 2351279 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 4.249206304550171 seconds</span><span class=""><span class="ln">36209</span>I1207 12:23:25.732000 644862 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 1.2865674495697021 seconds</span><span class=""><span class="ln">36210</span>I1207 12:23:25.732000 2570032 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 1.0410234928131104 seconds</span><span class=""><span class="ln">36211</span>I1207 12:23:25.732000 1218486 torch/distributed/elastic/agent/server/api.py:1000] Done waiting for other agents. Elapsed: 3.9473750591278076 seconds</span><span class="hit"><span class="ln">36212</span>W1207 12:23:25.733000 349290 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0256-net1-3.leonardo.local_349290_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36213</span>W1207 12:23:25.733000 2291478 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0071.leonardo.local_2291478_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36214</span>W1207 12:23:25.734000 1385518 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0841.leonardo.local_1385518_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36215</span>W1207 12:23:25.734000 1326258 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0772-net3-3.leonardo.local_1326258_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36216</span>W1207 12:23:25.734000 2768441 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0125.leonardo.local_2768441_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36217</span>W1207 12:23:25.735000 1740140 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0023-net1-3.leonardo.local_1740140_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36218</span>W1207 12:23:25.734000 898501 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0676.leonardo.local_898501_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36219</span>W1207 12:23:25.735000 3702414 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0203.leonardo.local_3702414_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36220</span>W1207 12:23:25.735000 1902100 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0799.leonardo.local_1902100_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36221</span>W1207 12:23:25.737000 420055 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0677.leonardo.local_420055_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36222</span>W1207 12:23:25.742000 1159655 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0736.leonardo.local_1159655_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36223</span>W1207 12:23:25.756000 2145109 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0922.leonardo.local_2145109_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36224</span>W1207 12:23:25.760000 794967 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0705-net2-3.leonardo.local_794967_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36225</span>W1207 12:23:25.763000 1010887 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0822-net3-3.leonardo.local_1010887_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36226</span>W1207 12:23:25.777000 2339747 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0292-net1-3.leonardo.local_2339747_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36227</span>W1207 12:23:25.952000 2106819 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0101.leonardo.local_2106819_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36228</span>W1207 12:23:25.954000 2694045 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0732.leonardo.local_2694045_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36229</span>W1207 12:23:25.955000 1406803 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0163.leonardo.local_1406803_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36230</span>W1207 12:23:25.955000 334465 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0561-net2-3.leonardo.local_334465_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36231</span>W1207 12:23:25.961000 1199522 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0176.leonardo.local_1199522_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36232</span>W1207 12:23:25.966000 2389900 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0640.leonardo.local_2389900_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36233</span>W1207 12:23:25.995000 1470391 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0282.leonardo.local_1470391_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36234</span>W1207 12:23:26.000000 2410794 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0803-net3-3.leonardo.local_2410794_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span><span class=""><span class="ln">36235</span>W1207 12:23:26.013000 2327280 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1346] The node &#39;lrdn0032.leonardo.local_2327280_0&#39; has failed to send a keep-alive heartbeat to the rendezvous &#39;66500919-1&#39; due to an error of type RendezvousTimeoutError.</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

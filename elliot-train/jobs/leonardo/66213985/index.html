@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <title>Job 66213985 · Training</title>
+  <script>
+    // before first paint: saved choice, else the device's setting
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  </script>
+  <link rel="manifest" href="/elliot-train/static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="icon" href="/elliot-train/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/elliot-train/static/style.css?v=1798207518">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/elliot-train/">Training</a>
+    <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
+    <span class="grow"></span>
+    <span class="muted small">snapshot Fri 25 Dec 15:28</span>
+    <button class="btn" type="button" id="theme" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <main>
+<nav class="crumbs mono" aria-label="Back">
+  <a href="/elliot-train/">← Runs</a>
+  <span class="sep">|</span><a href="/elliot-train/runs/317">s0_q35_9b_cradiov4h_llava558k_1ep</a>
+</nav>
+
+<header class="run-title">
+  <div>
+    <h1><span class="mono">66213985</span> <span class="mono muted">s0_q35_9b_cradiov4h</span>
+      <span class="pill pill-done">completed</span></h1>
+    <p class="muted mono small">leonardo · boost_usr_prod · 6 nodes · limit 02:00:00 · $SCRATCH/logs/s0_q35_9b_cradiov4h_%j.out</p>
+  </div>
+</header>
+
+<details class="small muted nodes"><summary>Nodes</summary><p class="mono">lrdn[2529,2588,2591,2606,2636,2656]</p></details>
+
+
+
+
+<section class="tiles" aria-label="Job summary">
+  <div class="tile"><span class="muted">Time</span>
+    <b class="mono">00:48:04</b>
+    <span class="muted">27.1 h in queue · first step after 6 min</span></div>
+  <div class="tile"><span class="muted">GPU hours</span>
+    <b class="mono">19</b>
+    <span class="muted">Sat 05 Dec 22:32 → Sat 05 Dec 23:20</span></div>
+  <div class="tile"><span class="muted">Parts</span>
+    <b class="mono">1</b>
+    <span class="muted">run trained in this job</span></div>
+</section>
+
+
+
+
+
+<section class="job-part" aria-labelledby="st1-h">
+  <h2 id="st1-h"><a href="/elliot-train/runs/317">s0_q35_9b_cradiov4h_llava558k_1ep</a></h2>
+  <div class="tiles">
+    <div class="tile"><span class="muted">Steps</span>
+      <b class="mono">1–2,445</b>
+      <span class="muted">5 checkpoints saved, last 2,445</span></div>
+    <div class="tile"><span class="muted">Speed (median)</span>
+      <b class="mono">1.01 <small>s/step</small></b>
+      <span class="muted">1,972 tok/s/GPU · MFU 39.0%</span></div>
+    <div class="tile"><span class="muted">Memory peak</span>
+      <b class="mono">29.9 <small>/ 35.2 GB</small></b>
+      <span class="muted">batch fill 97.5%</span></div>
+  </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">5</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">2,445</td><td>Sat 05 Dec 23:20</td>
+      <td class="mono">38.0 GiB</td><td>19d 16h ago</td>
+      </tr><tr><td class="mono">2,000</td><td>Sat 05 Dec 23:13</td>
+      <td class="mono">38.0 GiB</td><td>19d 16h ago</td>
+      </tr><tr><td class="mono">1,500</td><td>Sat 05 Dec 23:04</td>
+      <td class="mono">38.0 GiB</td><td>19d 16h ago</td>
+      </tr><tr><td class="mono">1,000</td><td>Sat 05 Dec 22:55</td>
+      <td class="mono">38.0 GiB</td><td>19d 16h ago</td>
+      </tr><tr><td class="mono">500</td><td>Sat 05 Dec 22:47</td>
+      <td class="mono">38.0 GiB</td><td>19d 16h ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>189.8 GiB</b></td>
+      <td class="muted small">5 of 5 kept · $SCRATCH/checkpoints/s0_q35_9b_cradiov4h_llava558k_1ep</td></tr></tfoot>
+  </table></div></details>
+  
+</section>
+
+
+
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">error · log lines 3,362–3,379 of 3,379</span></h2>
+  <pre class="log"><span class=""><span class="ln">3362</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">3363</span>frame #26: __libc_start_main + 0xe5 (0x15269388cd85 in /lib64/libc.so.6)</span><span class=""><span class="ln">3364</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">3365</span></span><span class=""><span class="ln">3366</span>frame #18: $FAST/envs/qwen4_leo/bin/python() [0x1804607]</span><span class=""><span class="ln">3367</span>frame #19: $FAST/envs/qwen4_leo/bin/python() [0x1803cb7]</span><span class=""><span class="ln">3368</span>frame #20: $FAST/envs/qwen4_leo/bin/python() [0x17d4958]</span><span class=""><span class="ln">3369</span>frame #21: $FAST/envs/qwen4_leo/bin/python() [0x17d48fe]</span><span class=""><span class="ln">3370</span>frame #22: $FAST/envs/qwen4_leo/bin/python() [0x17d47f8]</span><span class=""><span class="ln">3371</span>frame #23: Py_RunMain + 0x340 (0x17788d2 in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">3372</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">3373</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">3374</span>frame #26: __libc_start_main + 0xe5 (0x148f75392d85 in /lib64/libc.so.6)</span><span class=""><span class="ln">3375</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">3376</span></span><span class="hit"><span class="ln">3377</span>W1205 23:20:53.074000 2122242 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2591-net8-3.leonardo.local_2122242_0&#39; has failed to shutdown the rendezvous &#39;66213985-1&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">3378</span>W1205 23:20:53.074000 1454795 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2656-net8-3.leonardo.local_1454795_0&#39; has failed to shutdown the rendezvous &#39;66213985-1&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">3379</span>W1205 23:20:53.075000 1072941 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2636-net8-3.leonardo.local_1072941_0&#39; has failed to shutdown the rendezvous &#39;66213985-1&#39; due to an error of type RendezvousConnectionError.</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
+
+
+
+
+</main>
+  <script>
+    const btn = document.getElementById('theme'), root = document.documentElement;
+    const label = () => btn.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+    btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                          localStorage.setItem('theme', root.dataset.theme); label(); };
+    label();
+    if (false && 'serviceWorker' in navigator) navigator.serviceWorker.register('/elliot-train/sw.js');
+  </script>
+  <script src="/elliot-train/static/chart.js?v=1798207518" defer></script>
+</body>
+</html>

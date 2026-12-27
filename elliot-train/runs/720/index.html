@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Sun 27 Dec 06:05</span>
+    <span class="muted small">snapshot Sun 27 Dec 08:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -31,17 +31,17 @@
 
 <nav class="crumbs mono" aria-label="Lineage">
   <a href="/elliot-train/">← Runs</a><span class="sep">|</span>
-  <span>elliot_v12_repro_s1</span><span>›</span>
+  <span>NULL</span><span>›</span>
   
-  <a href="/elliot-train/runs/1">elliot_v12_repro_s2_64n_clean</a><span>›</span>
+  
   <span class="here">elliot_v12_repro_s3_64n_clean</span>
 </nav>
 
 <header class="run-title">
   <div>
     <h1><span class="stage">S3</span><span class="mono">elliot_v12_repro_s3_64n_clean</span>
-      <span class="pill pill-queued">Resume queued · 319271</span></h1>
-    <p class="muted mono small">leonardo:$SCRATCH/checkpoints/elliot_v12_repro_s3_64n_clean · <a href="/elliot-train/pedigree?family=$SCRATCH/checkpoints/elliot_v12_repro_s1&run=720#node-720">family tree</a></p>
+      <span class="pill pill-queued">Resume queued · 439574</span></h1>
+    <p class="muted mono small">leonardo:$SCRATCH/checkpoints/elliot_v12_repro_s3_64n_clean · <a href="/elliot-train/pedigree?family=NULL&run=720#node-720">family tree</a></p>
   </div>
 </header>
 
@@ -57,12 +57,12 @@
     </div>
   <div class="tile"><span class="muted">Redone after failures</span>
     <b class="mono">0 <small class="muted">steps</small></b>
-    <span class="muted">1 job, nothing lost</span></div>
+    <span class="muted">2 jobs, nothing lost</span></div>
   <div class="tile"><span class="muted">Latest evals</span>
     <span class="eval-row"><b class="mono">65.17</b> <span class="src-tag">VLMEvalKit</span><span class="muted small eval-sub">mean of 13, step 3,000</span></span>
     </div>
   <div class="tile"><span class="muted">Loss</span>
-    <b class="mono">0.6019</b>
+    <b class="mono">—</b>
     <span class="muted">0.694 at step 250</span></div>
 </section>
 
@@ -89,13 +89,31 @@
     </div>
     
     <div class="lane">
-      <span class="mono lane-id"><a href="/elliot-train/jobs/leonardo/319271">319271</a></span>
+      <span class="mono lane-id"><i class="jsw j2"></i><a href="/elliot-train/jobs/leonardo/319271">319271</a></span>
+      <div class="lane-body">
+        <div class="track">
+          
+            
+            
+            <div class="tick" style="left: 0.0%"></div>
+          
+        </div>
+        
+        <div class="lane-note ">
+          0–0 · failed · Sun 27 Dec 06:27 → Sun 06:33
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="lane">
+      <span class="mono lane-id"><a href="/elliot-train/jobs/leonardo/439574">439574</a></span>
       <div class="lane-body">
         <div class="track">
           <div class="todo" style="left: 19.152%"></div>
         </div>
         
-        <div class="lane-note warn">from 4,788 · queued · est. Sun 06:32 · (QOSGrpNodeLimit)</div>
+        <div class="lane-note warn">from 4,788 · queued · est. Sun 09:58 · (QOSGrpNodeLimit)</div>
         
       </div>
     </div>
@@ -151,10 +169,23 @@
 
 
 <section aria-labelledby="jobs-h">
-  <h2 id="jobs-h">Jobs of this run <span class="count">1</span></h2>
+  <h2 id="jobs-h">Jobs of this run <span class="count">2</span></h2>
   <div class="scroll"><table class="t">
     <thead><tr><th scope="col">Job</th><th scope="col">Name</th><th scope="col">Started</th><th scope="col">Ended</th><th scope="col">State</th><th scope="col">Steps</th><th scope="col">From</th><th scope="col">Saved</th><th scope="col">Lost</th><th scope="col">Cause</th></tr></thead>
     <tbody>
+    
+      <tr>
+        <th scope="row" class="mono"><i class="jsw j2"></i><a href="/elliot-train/jobs/leonardo/319271">319271</a></th>
+        <td>repro_clean</td>
+        <td>Sun 27 Dec 06:27</td>
+        <td>Sun 27 Dec 06:33</td>
+        <td class="bad">failed</td>
+        <td class="mono">0–0</td>
+        <td class="mono">4,788</td>
+        <td class="mono">—</td>
+        <td class="mono">—</td>
+        <td class="cause small"><span title="W1227 06:33:36.988000 108435 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1550.leonardo.local_108435_0&#39; has failed to shutdown the rendezvous &#39;319271&#39; due to an error">error</span></td>
+      </tr>
     
       <tr>
         <th scope="row" class="mono"><i class="jsw j1"></i><a href="/elliot-train/jobs/leonardo/316965">316965</a></th>
@@ -175,6 +206,11 @@
 
 <section class="panel job-logs" aria-labelledby="logs-h">
   <h2 id="logs-h">Job logs <span class="muted small">as of the snapshot</span></h2>
+  
+  <details hx-get="/elliot-train/partials/joblog/leonardo/319271" hx-trigger="toggle once" hx-target="find .log-body">
+    <summary><i class="jsw j2"></i><span class="mono">319271</span> · failed · steps 0–0 · <a href="/elliot-train/jobs/leonardo/319271">job page</a></summary>
+    <div class="log-body"><p class="muted small">loading…</p></div>
+  </details>
   
   <details hx-get="/elliot-train/partials/joblog/leonardo/316965" hx-trigger="toggle once" hx-target="find .log-body">
     <summary><i class="jsw j1"></i><span class="mono">316965</span> · failed · steps 1–4,788 · <a href="/elliot-train/jobs/leonardo/316965">job page</a></summary>

@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Sun 27 Dec 06:05</span>
+    <span class="muted small">snapshot Sun 27 Dec 08:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -36,7 +36,37 @@
 <h2 id="runs">Runs <span class="count">2</span></h2>
 
 <div class="cards">
-  <div id="run-330">
+  <div id="run-720">
+<article class="run st-queued">
+  <div class="run-head">
+    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></span>
+    <span class="pill pill-queued">Queued · 439574</span>
+  </div>
+  <div class="nums">
+    <span class="mono big">4,788 <span class="muted">/ 25,000</span></span>
+    <span class="mono">19.2%</span>
+  </div>
+  
+  <div class="bar" role="img" aria-label="4,788 steps saved of 25,000">
+    <div class="kept" style="width: 19.152%"></div>
+      
+      <div class="todo" style="left: 19.152%"></div>
+    
+  </div>
+  
+  <div class="meta">
+    <div class="lines">
+      
+      
+        <span>from step 4,788 · est. start Sun 09:58</span>
+      
+      <span>mean of 13 65.17 at step 3,000 <span class="src-tag">VLMEvalKit</span></span>
+      <span class="muted">from NULL @ step 4,788 · 2 jobs · leonardo</span>
+    </div>
+    
+    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.694 to 0.583"><polyline points="2.0,2.0 10.7,5.7 19.3,11.1 28.0,13.4 36.7,9.7 45.3,17.6 54.0,14.7 62.7,20.3 71.3,21.0 80.0,19.9 88.7,24.9 97.3,22.4 106.0,13.2 114.7,20.0 123.3,25.0 132.0,24.7 140.7,22.1 149.3,23.7 158.0,30.0"/></svg>
+  </div>
+</article></div><div id="run-330">
 <article class="run st-queued">
   <div class="run-head">
     <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></span>
@@ -58,43 +88,13 @@
     <div class="lines">
       
       
-        <span>from step 17,500 · est. start Sun 06:31</span>
+        <span>from step 17,500 · est. start Sun 08:18</span>
       
       <span>mean of 13 67.77 at step 13,000 <span class="src-tag">VLMEvalKit</span></span>
       <span class="muted">from elliot_v12_repro_s2_64n_rerun13k (final) · 4 jobs · 704 steps redone · leonardo</span>
     </div>
     
     <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.715 to 0.546"><polyline points="2.0,2.0 4.2,8.6 6.5,11.5 8.7,10.0 10.9,12.4 13.1,16.7 15.4,16.4 17.6,16.4 19.8,16.9 22.1,14.1 24.3,16.6 26.5,19.0 28.7,14.9 31.0,18.4 33.2,17.8 35.4,17.6 37.7,18.4 39.9,23.6 42.1,19.8 44.3,20.8 46.6,21.5 48.8,23.7 51.0,20.8 53.3,18.3 55.5,17.9 57.7,21.1 59.9,19.6 62.2,23.3 64.4,21.7 66.6,20.6 68.9,21.9 71.1,22.2 73.3,24.5 75.5,19.9 77.8,21.9 80.0,23.2 82.2,24.1 84.5,23.3 86.7,26.0 88.9,24.5 91.1,23.5 93.4,25.4 95.6,25.1 97.8,24.0 100.1,23.4 102.3,25.1 104.5,25.8 106.7,27.7 109.0,26.3 111.2,26.1 113.4,27.4 115.7,28.3 117.9,24.9 120.1,28.4 122.3,27.3 124.6,27.0 126.8,26.4 129.0,29.0 131.3,26.2 133.5,26.7 135.7,27.6 137.9,26.2 140.2,27.9 142.4,25.5 144.6,28.8 146.9,27.8 149.1,30.0 151.3,26.0 153.5,27.9 155.8,27.6 158.0,28.5"/></svg>
-  </div>
-</article></div><div id="run-720">
-<article class="run st-queued">
-  <div class="run-head">
-    <span class="title"><span class="stage">S3</span><a class="mono name" href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></span>
-    <span class="pill pill-queued">Resume queued · 319271</span>
-  </div>
-  <div class="nums">
-    <span class="mono big">4,788 <span class="muted">/ 25,000</span></span>
-    <span class="mono">19.2%</span>
-  </div>
-  
-  <div class="bar" role="img" aria-label="4,788 steps saved of 25,000">
-    <div class="kept" style="width: 19.152%"></div>
-      
-      <div class="todo" style="left: 19.152%"></div>
-    
-  </div>
-  
-  <div class="meta">
-    <div class="lines">
-      
-      
-        <span>from step 4,788 · est. start Sun 06:32</span>
-      
-      <span>mean of 13 65.17 at step 3,000 <span class="src-tag">VLMEvalKit</span></span>
-      <span class="muted">from elliot_v12_repro_s2_64n_clean (final) · 1 job · leonardo</span>
-    </div>
-    
-    <svg class="spark" width="160" height="32" viewBox="0 0 160 32" role="img" aria-label="loss every 250 steps, 0.694 to 0.583"><polyline points="2.0,2.0 10.7,5.7 19.3,11.1 28.0,13.4 36.7,9.7 45.3,17.6 54.0,14.7 62.7,20.3 71.3,21.0 80.0,19.9 88.7,24.9 97.3,22.4 106.0,13.2 114.7,20.0 123.3,25.0 132.0,24.7 140.7,22.1 149.3,23.7 158.0,30.0"/></svg>
   </div>
 </article></div>
 </div>
@@ -106,22 +106,22 @@
   <tbody>
   
     <tr>
-      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/319271">319271</a></th>
-      <td>repro_clean</td>
-      <td class="mono"><a href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></td>
-      <td><span class="pill pill-queued">pending</span></td>
-      <td class="mono">65</td>
-      <td>est. Sun 06:32</td>
-      <td class="mono small">(QOSGrpNodeLimit)</td>
-    </tr>
-  
-    <tr>
       <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/376324">376324</a></th>
       <td>repro_s3_64n</td>
       <td class="mono"><a href="/elliot-train/runs/330">elliot_v12_repro_s3_64n_rerun13k</a></td>
       <td><span class="pill pill-queued">pending</span></td>
       <td class="mono">65</td>
-      <td>est. Sun 06:31</td>
+      <td>est. Sun 08:18</td>
+      <td class="mono small">(QOSGrpNodeLimit)</td>
+    </tr>
+  
+    <tr>
+      <th scope="row" class="mono"><a href="/elliot-train/jobs/leonardo/439574">439574</a></th>
+      <td>repro_clean</td>
+      <td class="mono"><a href="/elliot-train/runs/720">elliot_v12_repro_s3_64n_clean</a></td>
+      <td><span class="pill pill-queued">pending</span></td>
+      <td class="mono">65</td>
+      <td>est. Sun 09:58</td>
       <td class="mono small">(QOSGrpNodeLimit)</td>
     </tr>
   
@@ -131,6 +131,10 @@
 
 <h2 id="events">Events</h2>
 <ul class="events">
+  
+  <li><span class="mono muted">Sun 27 Dec 06:38</span><span>Job failed on leonardo: repro_clean (319271) — FAILED</span></li>
+  
+  <li><span class="mono muted">Sun 27 Dec 06:28</span><span>Job started on leonardo: repro_clean (319271) is now running</span></li>
   
   <li><span class="mono muted">Fri 25 Dec 20:53</span><span>Job cancelled on leonardo: repro_s3_64n (374792) — CANCELLED</span></li>
   

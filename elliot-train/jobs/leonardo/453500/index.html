@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Mon 28 Dec 12:05</span>
+    <span class="muted small">snapshot Mon 28 Dec 14:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -48,10 +48,10 @@
 
 <section class="tiles" aria-label="Job summary">
   <div class="tile"><span class="muted">Time</span>
-    <b class="mono">10:26:47</b>
+    <b class="mono">12:26:29</b>
     <span class="muted">11.9 h in queue · first step after 13 min</span></div>
   <div class="tile"><span class="muted">GPU hours</span>
-    <b class="mono">2,716</b>
+    <b class="mono">3,235</b>
     <span class="muted">Mon 28 Dec 01:40</span></div>
   <div class="tile"><span class="muted">Parts</span>
     <b class="mono">1</b>
@@ -66,38 +66,42 @@
   <h2 id="st1-h"><span class="stage">S2</span> <a href="/elliot-train/runs/325">elliot_v12_repro_s2_64n_wsd</a></h2>
   <div class="tiles">
     <div class="tile"><span class="muted">Steps</span>
-      <b class="mono">1–8,635</b>
-      <span class="muted">8 checkpoints saved, last 8,000</span></div>
+      <b class="mono">1–10,332</b>
+      <span class="muted">10 checkpoints saved, last 10,000</span></div>
     <div class="tile"><span class="muted">Speed (median)</span>
       <b class="mono">4.10 <small>s/step</small></b>
-      <span class="muted">3,918 tok/s/GPU · MFU 31.7%</span></div>
+      <span class="muted">3,921 tok/s/GPU · MFU 31.7%</span></div>
     <div class="tile"><span class="muted">Memory peak</span>
       <b class="mono">32.0 <small>/ 40.6 GB</small></b>
       <span class="muted">batch fill 98.3%</span></div>
   </div>
   
-  <details class="ckpts"><summary class="small">Checkpoints <span class="count">8</span></summary>
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">10</span></summary>
   <div class="scroll"><table class="t">
     <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
-    <tbody><tr><td class="mono">8,000</td><td>Mon 28 Dec 11:23</td>
-      <td class="mono">12.8 GiB</td><td>43m ago</td>
+    <tbody><tr><td class="mono">10,000</td><td>Mon 28 Dec 13:43</td>
+      <td class="mono">12.8 GiB</td><td>23m ago</td>
+      </tr><tr><td class="mono">9,000</td><td>Mon 28 Dec 12:33</td>
+      <td class="mono">12.8 GiB</td><td>1h 33m ago</td>
+      </tr><tr><td class="mono">8,000</td><td>Mon 28 Dec 11:23</td>
+      <td class="mono">12.8 GiB</td><td>2h 43m ago</td>
       </tr><tr><td class="mono">7,000</td><td>Mon 28 Dec 10:12</td>
-      <td class="mono">12.8 GiB</td><td>1h 54m ago</td>
+      <td class="mono">12.8 GiB</td><td>3h 54m ago</td>
       </tr><tr><td class="mono">6,000</td><td>Mon 28 Dec 08:56</td>
-      <td class="mono">12.8 GiB</td><td>3h 10m ago</td>
+      <td class="mono">12.8 GiB</td><td>5h 10m ago</td>
       </tr><tr><td class="mono">5,000</td><td>Mon 28 Dec 07:46</td>
-      <td class="mono">12.8 GiB</td><td>4h 20m ago</td>
+      <td class="mono">12.8 GiB</td><td>6h 20m ago</td>
       </tr><tr><td class="mono">4,000</td><td>Mon 28 Dec 06:35</td>
-      <td class="mono">12.8 GiB</td><td>5h 31m ago</td>
+      <td class="mono">12.8 GiB</td><td>7h 30m ago</td>
       </tr><tr><td class="mono">3,000</td><td>Mon 28 Dec 05:25</td>
-      <td class="mono">12.8 GiB</td><td>6h 41m ago</td>
+      <td class="mono">12.8 GiB</td><td>8h 41m ago</td>
       </tr><tr><td class="mono">2,000</td><td>Mon 28 Dec 04:14</td>
-      <td class="mono">12.8 GiB</td><td>7h 52m ago</td>
+      <td class="mono">12.8 GiB</td><td>9h 52m ago</td>
       </tr><tr><td class="mono">1,000</td><td>Mon 28 Dec 03:03</td>
-      <td class="mono">12.8 GiB</td><td>9h 03m ago</td>
+      <td class="mono">12.8 GiB</td><td>11h 03m ago</td>
       </tr></tbody>
-    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>102.3 GiB</b></td>
-      <td class="muted small">8 of 8 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd</td></tr></tfoot>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>127.9 GiB</b></td>
+      <td class="muted small">10 of 10 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd</td></tr></tfoot>
   </table></div></details>
   
 </section>

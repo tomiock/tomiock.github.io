@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Mon 28 Dec 00:05</span>
+    <span class="muted small">snapshot Mon 28 Dec 02:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -34,62 +34,8 @@
   All families.</p>
 
 
-<section class="family" aria-label="Family of NULL">
-  <h2 class="fam-h"><span class="mono">NULL</span> <span class="muted">2 runs · last activity Sun 27 Dec 09:08</span></h2>
-  <div class="tree-scroll">
-    <div class="tree" style="width: 588px; height: 190px">
-      <svg class="edges" width="588" height="190" aria-hidden="true">
-        
-        <path d="M236,44.0 H294.0 V44.0 H346"/>
-        <circle cx="346" cy="44.0" r="3"/>
-        <text x="342" y="38.0" text-anchor="end">@ 4,788</text>
-        
-        <path d="M236,44.0 H294.0 V146.0 H346"/>
-        <circle cx="346" cy="146.0" r="3"/>
-        <text x="342" y="140.0" text-anchor="end">@ 17,500</text>
-        
-      </svg>
-      
-      <div class="node model" style="left: 0px; top: 0px; width: 236px; height: 88px" title="NULL">
-        <span class="muted small">starting model</span>
-        <b class="mono">NULL</b>
-      </div>
-      
-      
-      <a id="node-720" class="node st-queued" href="/elliot-train/runs/720"
-         style="left: 352px; top: 0px; width: 236px; height: 88px">
-        <span class="node-head"><span class="stage">S3</span><b class="mono" title="elliot_v12_repro_s3_64n_clean">clean</b></span>
-        <span class="node-meta"><span class="dot dot-queued"></span>queued · 4,788 / 25,000</span>
-        <span class="node-meta muted">2 jobs · <span title="Mean of 13 (VLMEvalKit) 65.17 at step 3000">mean of 13 65.17</span></span>
-      </a>
-      
-      <a id="node-330" class="node st-queued" href="/elliot-train/runs/330"
-         style="left: 352px; top: 102px; width: 236px; height: 88px">
-        <span class="node-head"><span class="stage">S3</span><b class="mono" title="elliot_v12_repro_s3_64n_rerun13k">rerun13k</b></span>
-        <span class="node-meta"><span class="dot dot-queued"></span>queued · 17,500 / 25,000</span>
-        <span class="node-meta muted">5 jobs · <span title="Mean of 13 (VLMEvalKit) 67.77 at step 13000">mean of 13 67.77</span></span>
-      </a>
-      
-    </div>
-  </div>
-  <ol class="outline">
-    <li class="muted mono small" style="padding-left: 0">NULL <span class="muted">(starting model)</span></li>
-    
-    <li style="padding-left: 14px">
-      <a class="mono" href="/elliot-train/runs/720" title="elliot_v12_repro_s3_64n_clean"><span class="stage">S3</span> clean</a>
-      <span class="small muted"><span class="dot dot-queued"></span> queued · 4,788/25,000 · from @ 4,788</span>
-    </li>
-    
-    <li style="padding-left: 14px">
-      <a class="mono" href="/elliot-train/runs/330" title="elliot_v12_repro_s3_64n_rerun13k"><span class="stage">S3</span> rerun13k</a>
-      <span class="small muted"><span class="dot dot-queued"></span> queued · 17,500/25,000 · from @ 17,500</span>
-    </li>
-    
-  </ol>
-</section>
-
 <section class="family" aria-label="Family of elliot_v12_repro_s1">
-  <h2 class="fam-h"><span class="mono">elliot_v12_repro_s1</span> <span class="muted">6 runs · last activity Fri 25 Dec 14:30</span></h2>
+  <h2 class="fam-h"><span class="mono">elliot_v12_repro_s1</span> <span class="muted">6 runs · last activity Mon 28 Dec 02:03</span></h2>
   <div class="tree-scroll">
     <div class="tree" style="width: 940px; height: 496px">
       <svg class="edges" width="940" height="496" aria-hidden="true">
@@ -154,11 +100,11 @@
         <span class="node-meta muted">2 jobs · 673 redone · loss 0.519</span>
       </a>
       
-      <a id="node-325" class="node st-stopped" href="/elliot-train/runs/325"
+      <a id="node-325" class="node st-running" href="/elliot-train/runs/325"
          style="left: 352px; top: 306px; width: 236px; height: 88px">
         <span class="node-head"><span class="stage">S2</span><b class="mono" title="elliot_v12_repro_s2_64n_wsd">64n_wsd</b></span>
-        <span class="node-meta"><span class="dot dot-stopped"></span>stopped · 0 / 15,000</span>
-        <span class="node-meta muted">1 job · 352 redone · loss 0.935</span>
+        <span class="node-meta"><span class="dot dot-running"></span>running · 0 / 15,000</span>
+        <span class="node-meta muted">2 jobs · 352 redone · loss 1.617</span>
       </a>
       
       <a id="node-1" class="node st-done" href="/elliot-train/runs/1"
@@ -195,12 +141,66 @@
     
     <li style="padding-left: 14px">
       <a class="mono" href="/elliot-train/runs/325" title="elliot_v12_repro_s2_64n_wsd"><span class="stage">S2</span> 64n_wsd</a>
-      <span class="small muted"><span class="dot dot-stopped"></span> stopped · 0/15,000</span>
+      <span class="small muted"><span class="dot dot-running"></span> running · 0/15,000</span>
     </li>
     
     <li style="padding-left: 14px">
       <a class="mono" href="/elliot-train/runs/1" title="elliot_v12_repro_s2_64n_clean"><span class="stage">S2</span> 64n_clean</a>
       <span class="small muted"><span class="dot dot-done"></span> done · 15,000/15,000</span>
+    </li>
+    
+  </ol>
+</section>
+
+<section class="family" aria-label="Family of NULL">
+  <h2 class="fam-h"><span class="mono">NULL</span> <span class="muted">2 runs · last activity Sun 27 Dec 09:08</span></h2>
+  <div class="tree-scroll">
+    <div class="tree" style="width: 588px; height: 190px">
+      <svg class="edges" width="588" height="190" aria-hidden="true">
+        
+        <path d="M236,44.0 H294.0 V44.0 H346"/>
+        <circle cx="346" cy="44.0" r="3"/>
+        <text x="342" y="38.0" text-anchor="end">@ 4,788</text>
+        
+        <path d="M236,44.0 H294.0 V146.0 H346"/>
+        <circle cx="346" cy="146.0" r="3"/>
+        <text x="342" y="140.0" text-anchor="end">@ 17,500</text>
+        
+      </svg>
+      
+      <div class="node model" style="left: 0px; top: 0px; width: 236px; height: 88px" title="NULL">
+        <span class="muted small">starting model</span>
+        <b class="mono">NULL</b>
+      </div>
+      
+      
+      <a id="node-720" class="node st-queued" href="/elliot-train/runs/720"
+         style="left: 352px; top: 0px; width: 236px; height: 88px">
+        <span class="node-head"><span class="stage">S3</span><b class="mono" title="elliot_v12_repro_s3_64n_clean">clean</b></span>
+        <span class="node-meta"><span class="dot dot-queued"></span>queued · 4,788 / 25,000</span>
+        <span class="node-meta muted">2 jobs · <span title="Mean of 13 (VLMEvalKit) 65.17 at step 3000">mean of 13 65.17</span></span>
+      </a>
+      
+      <a id="node-330" class="node st-queued" href="/elliot-train/runs/330"
+         style="left: 352px; top: 102px; width: 236px; height: 88px">
+        <span class="node-head"><span class="stage">S3</span><b class="mono" title="elliot_v12_repro_s3_64n_rerun13k">rerun13k</b></span>
+        <span class="node-meta"><span class="dot dot-queued"></span>queued · 17,500 / 25,000</span>
+        <span class="node-meta muted">5 jobs · <span title="Mean of 13 (VLMEvalKit) 67.77 at step 13000">mean of 13 67.77</span></span>
+      </a>
+      
+    </div>
+  </div>
+  <ol class="outline">
+    <li class="muted mono small" style="padding-left: 0">NULL <span class="muted">(starting model)</span></li>
+    
+    <li style="padding-left: 14px">
+      <a class="mono" href="/elliot-train/runs/720" title="elliot_v12_repro_s3_64n_clean"><span class="stage">S3</span> clean</a>
+      <span class="small muted"><span class="dot dot-queued"></span> queued · 4,788/25,000 · from @ 4,788</span>
+    </li>
+    
+    <li style="padding-left: 14px">
+      <a class="mono" href="/elliot-train/runs/330" title="elliot_v12_repro_s3_64n_rerun13k"><span class="stage">S3</span> rerun13k</a>
+      <span class="small muted"><span class="dot dot-queued"></span> queued · 17,500/25,000 · from @ 17,500</span>
     </li>
     
   </ol>

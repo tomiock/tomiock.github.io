@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Mon 28 Dec 18:05</span>
+    <span class="muted small">snapshot Mon 28 Dec 20:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -36,7 +36,7 @@
 <header class="run-title">
   <div>
     <h1><span class="mono">453500</span> <span class="mono muted">repro_s2_wsd</span>
-      <span class="pill pill-running">running</span></h1>
+      <span class="pill pill-done">completed</span></h1>
     <p class="muted mono small">leonardo · boost_usr_prod · 65 nodes · limit 1-00:00:00 · $FAST/logs/%x_%j.out</p>
   </div>
 </header>
@@ -48,11 +48,11 @@
 
 <section class="tiles" aria-label="Job summary">
   <div class="tile"><span class="muted">Time</span>
-    <b class="mono">16:26:35</b>
+    <b class="mono">17:56:40</b>
     <span class="muted">11.9 h in queue · first step after 13 min</span></div>
   <div class="tile"><span class="muted">GPU hours</span>
-    <b class="mono">4,276</b>
-    <span class="muted">Mon 28 Dec 01:40</span></div>
+    <b class="mono">4,666</b>
+    <span class="muted">Mon 28 Dec 01:40 → Mon 28 Dec 19:37</span></div>
   <div class="tile"><span class="muted">Parts</span>
     <b class="mono">1</b>
     <span class="muted">run trained in this job</span></div>
@@ -66,54 +66,64 @@
   <h2 id="st1-h"><span class="stage">S2</span> <a href="/elliot-train/runs/325">elliot_v12_repro_s2_64n_wsd</a></h2>
   <div class="tiles">
     <div class="tile"><span class="muted">Steps</span>
-      <b class="mono">1–13,730</b>
-      <span class="muted">13 checkpoints saved, last 13,000</span></div>
+      <b class="mono">1–15,000</b>
+      <span class="muted">15 checkpoints saved, last 15,000</span></div>
     <div class="tile"><span class="muted">Speed (median)</span>
-      <b class="mono">4.12 <small>s/step</small></b>
-      <span class="muted">3,904 tok/s/GPU · MFU 31.6%</span></div>
+      <b class="mono">4.13 <small>s/step</small></b>
+      <span class="muted">3,898 tok/s/GPU · MFU 31.6%</span></div>
     <div class="tile"><span class="muted">Memory peak</span>
       <b class="mono">32.0 <small>/ 40.6 GB</small></b>
       <span class="muted">batch fill 98.3%</span></div>
   </div>
   
-  <details class="ckpts"><summary class="small">Checkpoints <span class="count">13</span></summary>
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">15</span></summary>
   <div class="scroll"><table class="t">
     <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
-    <tbody><tr><td class="mono">13,000</td><td>Mon 28 Dec 17:15</td>
-      <td class="mono">12.8 GiB</td><td>51m ago</td>
+    <tbody><tr><td class="mono">15,000</td><td>Mon 28 Dec 19:36</td>
+      <td class="mono">12.8 GiB</td><td>30m ago</td>
+      </tr><tr><td class="mono">14,000</td><td>Mon 28 Dec 18:26</td>
+      <td class="mono">12.8 GiB</td><td>1h 40m ago</td>
+      </tr><tr><td class="mono">13,000</td><td>Mon 28 Dec 17:15</td>
+      <td class="mono">12.8 GiB</td><td>2h 51m ago</td>
       </tr><tr><td class="mono">12,000</td><td>Mon 28 Dec 16:05</td>
-      <td class="mono">12.8 GiB</td><td>2h 01m ago</td>
+      <td class="mono">12.8 GiB</td><td>4h 01m ago</td>
       </tr><tr><td class="mono">11,000</td><td>Mon 28 Dec 14:53</td>
-      <td class="mono">12.8 GiB</td><td>3h 13m ago</td>
+      <td class="mono">12.8 GiB</td><td>5h 13m ago</td>
       </tr><tr><td class="mono">10,000</td><td>Mon 28 Dec 13:43</td>
-      <td class="mono">12.8 GiB</td><td>4h 23m ago</td>
+      <td class="mono">12.8 GiB</td><td>6h 23m ago</td>
       </tr><tr><td class="mono">9,000</td><td>Mon 28 Dec 12:33</td>
-      <td class="mono">12.8 GiB</td><td>5h 33m ago</td>
+      <td class="mono">12.8 GiB</td><td>7h 33m ago</td>
       </tr><tr><td class="mono">8,000</td><td>Mon 28 Dec 11:23</td>
-      <td class="mono">12.8 GiB</td><td>6h 43m ago</td>
+      <td class="mono">12.8 GiB</td><td>8h 43m ago</td>
       </tr><tr><td class="mono">7,000</td><td>Mon 28 Dec 10:12</td>
-      <td class="mono">12.8 GiB</td><td>7h 54m ago</td>
+      <td class="mono">12.8 GiB</td><td>9h 54m ago</td>
       </tr><tr><td class="mono">6,000</td><td>Mon 28 Dec 08:56</td>
-      <td class="mono">12.8 GiB</td><td>9h 10m ago</td>
+      <td class="mono">12.8 GiB</td><td>11h 10m ago</td>
       </tr><tr><td class="mono">5,000</td><td>Mon 28 Dec 07:46</td>
-      <td class="mono">12.8 GiB</td><td>10h 20m ago</td>
+      <td class="mono">12.8 GiB</td><td>12h 20m ago</td>
       </tr><tr><td class="mono">4,000</td><td>Mon 28 Dec 06:35</td>
-      <td class="mono">12.8 GiB</td><td>11h 30m ago</td>
+      <td class="mono">12.8 GiB</td><td>13h 30m ago</td>
       </tr><tr><td class="mono">3,000</td><td>Mon 28 Dec 05:25</td>
-      <td class="mono">12.8 GiB</td><td>12h 41m ago</td>
+      <td class="mono">12.8 GiB</td><td>14h 41m ago</td>
       </tr><tr><td class="mono">2,000</td><td>Mon 28 Dec 04:14</td>
-      <td class="mono">12.8 GiB</td><td>13h 52m ago</td>
+      <td class="mono">12.8 GiB</td><td>15h 52m ago</td>
       </tr><tr><td class="mono">1,000</td><td>Mon 28 Dec 03:03</td>
-      <td class="mono">12.8 GiB</td><td>15h 03m ago</td>
+      <td class="mono">12.8 GiB</td><td>17h 03m ago</td>
       </tr></tbody>
-    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>166.2 GiB</b></td>
-      <td class="muted small">13 of 13 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd</td></tr></tfoot>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>191.8 GiB</b></td>
+      <td class="muted small">15 of 15 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd</td></tr></tfoot>
   </table></div></details>
   
 </section>
 
 
 
+
+<section class="panel" aria-labelledby="why-h">
+  <h2 id="why-h">Why it stopped · <span class="muted small">error · log lines 25,515–25,570 of 25,572</span></h2>
+  <pre class="log"><span class=""><span class="ln">25515</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">25516</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">25517</span>frame #26: __libc_start_main + 0xe5 (0x147a825715c5 in /lib64/libc.so.6)</span><span class=""><span class="ln">25518</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">25519</span></span><span class=""><span class="ln">25520</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">25521</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">25522</span>frame #26: __libc_start_main + 0xe5 (0x14fbfa3b45c5 in /lib64/libc.so.6)</span><span class=""><span class="ln">25523</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">25524</span></span><span class=""><span class="ln">25525</span>frame #24: $FAST/envs/qwen4_leo/bin/python() [0x1778585]</span><span class=""><span class="ln">25526</span>frame #25: $FAST/envs/qwen4_leo/bin/python() [0x177836d]</span><span class=""><span class="ln">25527</span>frame #26: __libc_start_main + 0xe5 (0x145d821c65c5 in /lib64/libc.so.6)</span><span class=""><span class="ln">25528</span>frame #27: _start + 0x29 (0x17e9e7b in $FAST/envs/qwen4_leo/bin/python)</span><span class=""><span class="ln">25529</span></span><span class="hit"><span class="ln">25530</span>W1228 19:36:58.668000 459622 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1853-net6-3.leonardo.local_459622_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25531</span>W1228 19:36:58.668000 2800458 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2583-net8-3.leonardo.local_2800458_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25532</span>W1228 19:36:58.668000 1993081 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1974-net6-3.leonardo.local_1993081_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25533</span>W1228 19:36:58.668000 352605 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3038-net9-3.leonardo.local_352605_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25534</span>W1228 19:36:58.669000 2394205 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3022.leonardo.local_2394205_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25535</span>W1228 19:36:58.669000 180217 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2670-net8-3.leonardo.local_180217_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25536</span>W1228 19:36:58.669000 407474 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2766-net8-3.leonardo.local_407474_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25537</span>W1228 19:36:58.669000 1735131 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2467.leonardo.local_1735131_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25538</span>W1228 19:36:58.669000 767065 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3116.leonardo.local_767065_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25539</span>W1228 19:36:58.669000 187458 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2684-net8-3.leonardo.local_187458_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25540</span>W1228 19:36:58.669000 651699 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2493.leonardo.local_651699_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25541</span>W1228 19:36:58.669000 246872 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2783.leonardo.local_246872_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25542</span>W1228 19:36:58.669000 374461 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2802.leonardo.local_374461_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25543</span>W1228 19:36:58.669000 410343 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2019-net6-3.leonardo.local_410343_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25544</span>W1228 19:36:58.670000 1000903 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2576.leonardo.local_1000903_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25545</span>W1228 19:36:58.670000 1828659 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2751-net8-3.leonardo.local_1828659_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25546</span>W1228 19:36:58.669000 252805 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2239-net7-3.leonardo.local_252805_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25547</span>W1228 19:36:58.669000 1061692 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2096-net6-3.leonardo.local_1061692_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25548</span>W1228 19:36:58.668000 1921846 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3237.leonardo.local_1921846_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25549</span>W1228 19:36:58.669000 2154924 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2497-net7-3.leonardo.local_2154924_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25550</span>W1228 19:36:58.669000 1908023 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2895-net9-3.leonardo.local_1908023_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25551</span>W1228 19:36:58.668000 1334884 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1982-net6-3.leonardo.local_1334884_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25552</span>W1228 19:36:58.668000 2658851 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1916.leonardo.local_2658851_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25553</span>W1228 19:36:58.668000 1701376 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1922-net6-3.leonardo.local_1701376_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25554</span>W1228 19:36:58.668000 466661 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3020-net9-3.leonardo.local_466661_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25555</span>W1228 19:36:58.669000 1016747 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3014-net9-3.leonardo.local_1016747_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25556</span>W1228 19:36:58.668000 1173075 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2975.leonardo.local_1173075_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25557</span>W1228 19:36:58.669000 625805 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1867-net6-3.leonardo.local_625805_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25558</span>W1228 19:36:58.668000 80681 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1890.leonardo.local_80681_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25559</span>W1228 19:36:58.669000 1403568 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2992-net9-3.leonardo.local_1403568_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25560</span>W1228 19:36:58.669000 1678738 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2737.leonardo.local_1678738_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25561</span>W1228 19:36:58.669000 2267532 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3267.leonardo.local_2267532_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25562</span>W1228 19:36:58.669000 859964 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn2060.leonardo.local_859964_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25563</span>W1228 19:36:58.669000 1791398 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1930-net6-3.leonardo.local_1791398_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25564</span>W1228 19:36:58.669000 1432816 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1832-net6-3.leonardo.local_1432816_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25565</span>W1228 19:36:58.669000 3209115 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1817.leonardo.local_3209115_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25566</span>W1228 19:36:58.670000 476710 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1998-net6-3.leonardo.local_476710_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25567</span>W1228 19:36:58.671000 708725 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn1964-net6-3.leonardo.local_708725_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25568</span>W1228 19:36:58.673000 3196791 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node &#39;lrdn3061-net9-3.leonardo.local_3196791_0&#39; has failed to shutdown the rendezvous &#39;453500&#39; due to an error of type RendezvousConnectionError.</span><span class=""><span class="ln">25569</span>part 1/1 done in 1075 min</span><span class=""><span class="ln">25570</span>part 1/1: HF export job 549067 -&gt; $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd/models/final</span></pre>
+  <p class="muted small">Highlighted: the last training step and the first error after it.</p>
+</section>
 
 
 

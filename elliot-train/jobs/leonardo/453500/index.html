@@ -21,7 +21,7 @@
     <a class="brand" href="/elliot-train/">Training</a>
     <nav aria-label="Sections"><a href="/elliot-train/#runs">Runs</a><a href="/elliot-train/pedigree">Pedigree</a><a href="/elliot-train/delays">Delays</a><a href="/elliot-train/#queue">Queue</a><a href="/elliot-train/#events">Events</a></nav>
     <span class="grow"></span>
-    <span class="muted small">snapshot Mon 28 Dec 02:05</span>
+    <span class="muted small">snapshot Mon 28 Dec 04:05</span>
     <button class="btn" type="button" id="theme" aria-label="Switch theme">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
       <span></span>
@@ -48,10 +48,10 @@
 
 <section class="tiles" aria-label="Job summary">
   <div class="tile"><span class="muted">Time</span>
-    <b class="mono">00:26:28</b>
+    <b class="mono">02:26:32</b>
     <span class="muted">11.9 h in queue · first step after 13 min</span></div>
   <div class="tile"><span class="muted">GPU hours</span>
-    <b class="mono">115</b>
+    <b class="mono">635</b>
     <span class="muted">Mon 28 Dec 01:40</span></div>
   <div class="tile"><span class="muted">Parts</span>
     <b class="mono">1</b>
@@ -66,15 +66,25 @@
   <h2 id="st1-h"><span class="stage">S2</span> <a href="/elliot-train/runs/325">elliot_v12_repro_s2_64n_wsd</a></h2>
   <div class="tiles">
     <div class="tile"><span class="muted">Steps</span>
-      <b class="mono">1–195</b>
-      <span class="muted">0 checkpoints saved</span></div>
+      <b class="mono">1–1,903</b>
+      <span class="muted">1 checkpoint saved, last 1,000</span></div>
     <div class="tile"><span class="muted">Speed (median)</span>
-      <b class="mono">4.05 <small>s/step</small></b>
-      <span class="muted">3,988 tok/s/GPU · MFU 32.1%</span></div>
+      <b class="mono">4.10 <small>s/step</small></b>
+      <span class="muted">3,919 tok/s/GPU · MFU 31.7%</span></div>
     <div class="tile"><span class="muted">Memory peak</span>
-      <b class="mono">30.3 <small>/ 36.6 GB</small></b>
-      <span class="muted">batch fill 98.5%</span></div>
+      <b class="mono">31.3 <small>/ 37.5 GB</small></b>
+      <span class="muted">batch fill 98.1%</span></div>
   </div>
+  
+  <details class="ckpts"><summary class="small">Checkpoints <span class="count">1</span></summary>
+  <div class="scroll"><table class="t">
+    <thead><tr><th scope="col">Step</th><th scope="col">Saved</th><th scope="col">On disk</th><th scope="col">Files age</th></tr></thead>
+    <tbody><tr><td class="mono">1,000</td><td>Mon 28 Dec 03:03</td>
+      <td class="mono">12.8 GiB</td><td>1h 03m ago</td>
+      </tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">On disk now</th><td class="mono"><b>12.8 GiB</b></td>
+      <td class="muted small">1 of 1 kept · $SCRATCH/checkpoints/elliot_v12_repro_s2_64n_wsd</td></tr></tfoot>
+  </table></div></details>
   
 </section>
 

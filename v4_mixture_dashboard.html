@@ -474,6 +474,8 @@
     color: #334155;
   }
   .note-box.amber { border-left-color: #d97706; background: #fffbeb; }
+  .note-box.red { border-left-color: #dc2626; background: #fef2f2; }
+  .note-box.green { border-left-color: #059669; background: #ecfdf5; }
   .mini-thumbs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -837,6 +839,15 @@
         <option value="strictly_disjoint">Strictly Disjoint</option>
         <option value="upsampled_shared">Upsampled Shared</option>
       </select>
+      <select id="f-qa">
+        <option value="">All Quality Verdicts</option>
+        <option value="bad">BROKEN + POOR (&le;2/5)</option>
+        <option value="BROKEN">BROKEN (1/5)</option>
+        <option value="POOR">POOR (2/5)</option>
+        <option value="MIXED">MIXED (3/5)</option>
+        <option value="GOOD">GOOD (4/5)</option>
+        <option value="EXCELLENT">EXCELLENT (5/5)</option>
+      </select>
       <select id="f-cached">
         <option value="">All Sample States</option>
         <option value="yes">Has Cached Samples</option>
@@ -862,11 +873,12 @@
             <th data-sort="s3_pct_cat">S3 % Cat</th>
             <th data-sort="s3_ep">S3 Ep</th>
             <th data-sort="loss_dens">Loss %</th>
+            <th data-sort="qa">Quality</th>
             <th class="left" data-sort="tranche">Tranche</th>
             <th data-sort="samples">Samples</th>
           </tr>
         </thead>
-        <tbody id="mix-tbody"><tr><td colspan="11" style="padding:24px;text-align:center;color:#64748b;">Loading mixture table…</td></tr></tbody>
+        <tbody id="mix-tbody"><tr><td colspan="12" style="padding:24px;text-align:center;color:#64748b;">Loading mixture table…</td></tr></tbody>
       </table>
     </div>
 
@@ -1241,6 +1253,7 @@ function renderMixTable(){
   const modF = document.getElementById("f-mod").value;
   const cotF = document.getElementById("f-cot").value;
   const trF  = document.getElementById("f-tranche").value;
+  const qaF  = document.getElementById("f-qa").value;
   const cacF = document.getElementById("f-cached").value;
   const q    = document.getElementById("f-search").value.trim().toLowerCase();
   const useQ = ui.subTok === "q35";
@@ -1255,11 +1268,14 @@ function renderMixTable(){
     if (cotF === "cot" && !p.has_cot) return false;
     if (cotF === "direct" && p.has_cot) return false;
     if (trF && p.tranche.mode !== trF) return false;
+    if (qaF === "bad" && (!p.qa || p.qa.s > 2)) return false;
+    if (qaF && qaF !== "bad" && (!p.qa || p.qa.v !== qaF)) return false;
     if (cacF === "yes" && !p.sample_src) return false;
     if (cacF === "v4_new" && (!p.sample_src || p.sample_src.kind !== "v4_new")) return false;
     if (cacF === "legacy" && (!p.sample_src || p.sample_src.kind !== "legacy")) return false;
     if (q) {
-      const hay = (p.id + " " + p.name + " " + p.cat + " " + p.desc + " " + p.hygiene).toLowerCase();
+      const qaTxt = p.qa ? (p.qa.v + " " + p.qa.a + " " + (p.qa.t||[]).join(" ") + " " + p.qa.f) : "";
+      const hay = (p.id + " " + p.name + " " + p.cat + " " + p.desc + " " + p.hygiene + " " + qaTxt).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1280,6 +1296,7 @@ function renderMixTable(){
     if (k === "s3_pct_cat") return p.s3 ? p.s3.pct_cat : -1;
     if (k === "s3_ep") return p.s3 ? p.s3.ep : -1;
     if (k === "loss_dens") return p.loss_dens;
+    if (k === "qa") return p.qa ? p.qa.s : -1;
     if (k === "tranche") return p.tranche.mode;
     if (k === "samples") return p.sample_src ? p.sample_src.n : 0;
     return p.comb_eff_B;
@@ -1294,9 +1311,16 @@ function renderMixTable(){
 
   const tbody = document.getElementById("mix-tbody");
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="11" style="padding:24px;text-align:center;color:#64748b;">No subsets match the current filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="12" style="padding:24px;text-align:center;color:#64748b;">No subsets match the current filters.</td></tr>`;
     return;
   }
+
+  const qaPill = q => {
+    if (!q) return `<span class="zero-txt">—</span>`;
+    const cls = q.s >= 5 ? "green" : (q.s === 4 ? "cyan" : (q.s === 3 ? "amber" : "red"));
+    const lbl = q.s === 1 ? "1 BROKEN" : (q.s === 2 ? "2 POOR" : (q.s === 3 ? "3 MIXED" : (q.s === 4 ? "4 GOOD" : "5 EXC")));
+    return `<span class="pill ${cls}" style="font-size:9.3px;" title="${esc(q.a + ': ' + q.f)}">${lbl}</span>`;
+  };
 
   tbody.innerHTML = rows.map(p => {
     const c = CAT_MAP[p.cat] || {color: "#2563eb"};
@@ -1328,6 +1352,7 @@ function renderMixTable(){
         <td class="heat-cell">${s3pc ? heatBg(s3pc, "#059669") + `<span class="heat-val">${s3pc.toFixed(1)}%</span>` : `<span class="zero-txt">—</span>`}</td>
         <td>${p.s3 ? p.s3.ep.toFixed(2)+"×" : `<span class="zero-txt">—</span>`}</td>
         <td>${p.loss_dens.toFixed(0)}%</td>
+        <td>${qaPill(p.qa)}</td>
         <td class="left">${trBadge}</td>
         <td>${smpBadge}</td>
       </tr>`;
@@ -1414,6 +1439,20 @@ function selectPool(pid){
       <span class="dot" style="background:#e2e8f0;width:7px;height:7px;margin-left:6px;"></span>Unseen
     </div>
 
+    ${p.qa ? (() => {
+      const q = p.qa;
+      const boxCls = q.s <= 2 ? "red" : (q.s === 3 ? "amber" : "green");
+      const pilCls = q.s <= 2 ? "red" : (q.s === 3 ? "amber" : (q.s === 4 ? "cyan" : "green"));
+      const tags = (q.t || []).map(t => `<span class="pill slate" style="font-size:9px;margin:2px 2px 0 0;">${esc(t)}</span>`).join("");
+      return `<div class="note-box ${boxCls}" style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          <strong>Gemini Helium Audit:</strong>
+          <span><span class="pill ${pilCls}">${q.s}/5 ${esc(q.v)}</span> <span class="pill slate">${esc(q.a)}</span> ${q.vis ? `<span class="pill cyan" title="Cached WebP thumbnails visually inspected">Visual &#10003;</span>` : ""}</span>
+        </div>
+        <div style="font-size:11.3px;line-height:1.45;">${esc(q.f)}</div>
+        ${tags ? `<div style="margin-top:4px;">${tags}</div>` : ""}
+      </div>`;
+    })() : ""}
     ${p.hygiene ? `<div class="note-box amber"><strong>Hygiene / Audit Note:</strong> ${esc(p.hygiene)}</div>` : ""}
     ${thumbsHtml}
     ${jumpBtn}
@@ -1740,7 +1779,7 @@ bindSeg("iss-status-seg", "issStatus", renderIssues);
 let issTimer = null;
 document.getElementById("iss-q").oninput = () => { clearTimeout(issTimer); issTimer = setTimeout(renderIssues, 140); };
 
-["f-cat","f-mod","f-cot","f-tranche","f-cached"].forEach(id => {
+["f-cat","f-mod","f-cot","f-tranche","f-qa","f-cached"].forEach(id => {
   document.getElementById(id).onchange = () => {
     if (id === "f-cat") { ui.activeCat = document.getElementById("f-cat").value; renderCategorySection(); }
     renderMixTable();
@@ -1751,7 +1790,7 @@ document.getElementById("f-search").oninput = () => { clearTimeout(subTimer); su
 document.getElementById("btn-sub-reset").onclick = () => {
   ui.activeCat = ""; ui.sortKey = "cat_default"; ui.subStage = "all";
   document.querySelectorAll("#sub-stage-seg button").forEach((b,i) => b.classList.toggle("active", i===0));
-  ["f-cat","f-mod","f-cot","f-tranche","f-cached","f-search"].forEach(id => document.getElementById(id).value = "");
+  ["f-cat","f-mod","f-cot","f-tranche","f-qa","f-cached","f-search"].forEach(id => document.getElementById(id).value = "");
   renderCategorySection(); renderMixTable();
 };
 

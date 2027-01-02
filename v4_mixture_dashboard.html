@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ELLIOT v4 Option A — Data Mixture &amp; Sample Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --emerald: #059669;
+    --warn: #dc2626;
+    --amber: #d97706;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    --chip-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 18px 28px 16px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .hdr-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13px;
+    max-width: 1080px;
+  }
+  header nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  header nav a {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    font-weight: 500;
+  }
+  header nav a:hover { color: #fff; border-color: #60a5fa; }
+  header nav a.active { background: #2563eb; border-color: #3b82f6; color: #fff; font-weight: 600; }
+  .meta-line {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .meta-line code {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+  }
+  .wrap {
+    padding: 18px 24px 56px;
+    max-width: 1680px;
+    margin: 0 auto;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .kpi .lbl {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi .val {
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 3px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .val.blue { color: #1d4ed8; }
+  .kpi .val.ok { color: #047857; }
+  .kpi .val.purple { color: #6d28d9; }
+  .kpi .sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .section-hdr {
+    margin: 24px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 7px;
+  }
+  .section-hdr h2 { margin: 0; font-size: 16.5px; color: #0f172a; }
+  .section-hdr .sub { font-size: 12px; color: var(--muted); }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    font-size: 12.5px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ctrl-group label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .seg {
+    display: inline-flex;
+    background: #f1f5f9;
+    border-radius: 7px;
+    padding: 2px;
+    border: 1px solid #e2e8f0;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11.8px;
+    color: #475569;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: inherit;
+  }
+  .seg button.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+  select, input[type="text"], button.btn {
+    padding: 5px 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12.2px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  button.btn { cursor: pointer; font-weight: 500; }
+  button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  button.btn-primary {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #fff;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  button.btn-primary:hover { background: #1d4ed8; }
+
+  /* Modality split ribbon */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 960px) { .mod-grid { grid-template-columns: 1fr; } }
+  .ribbon-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+  }
+  .ribbon-hdr strong { color: #0f172a; }
+  .ribbon-hdr span { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .ribbon-track {
+    height: 24px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+  }
+  .ribbon-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: width 0.25s;
+  }
+  .ribbon-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 7px;
+    font-size: 11.5px;
+    color: #334155;
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+  /* Category chart + scorecard 2-col */
+  .cat-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1240px) { .cat-overview-grid { grid-template-columns: 1fr; } }
+  .cat-row {
+    display: grid;
+    grid-template-columns: 230px 1fr 122px;
+    gap: 10px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.1s;
+    border: 1px solid transparent;
+  }
+  .cat-row:hover { background: #f1f5f9; }
+  .cat-row.active-cat { background: #eff6ff; border-color: #93c5fd; }
+  .cat-lbl { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .cat-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 34px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .cat-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dual-bars { display: flex; flex-direction: column; gap: 3px; }
+  .bar-line { display: flex; align-items: center; gap: 6px; }
+  .bar-bg { flex: 1; height: 10px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s; }
+  .bar-fill.s2 { background: #2563eb; }
+  .bar-fill.s3 { background: #059669; }
+  .bar-fill.comb { background: #4f46e5; }
+  .bar-nums {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: #334155;
+    line-height: 1.25;
+  }
+  .bar-nums .s2-t { color: #1d4ed8; font-weight: 700; }
+  .bar-nums .s3-t { color: #047857; font-weight: 700; }
+
+  /* Compact scorecard table */
+  table.sc {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.sc th, table.sc td {
+    padding: 5px 7px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.sc th:first-child, table.sc td:first-child,
+  table.sc th.left, table.sc td.left { text-align: left; }
+  table.sc th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+  }
+  table.sc tbody tr { cursor: pointer; }
+  table.sc tbody tr:hover td { background: #f1f5f9; }
+  table.sc tbody tr.active-cat td { background: #eff6ff; }
+  .top1-cell { max-width: 165px; overflow: hidden; text-overflow: ellipsis; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #334155; }
+
+  /* Main 243-subset table + right-side inspector (eval_leak_explorer signature) */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 365px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1280px) { .main-grid { grid-template-columns: 1fr; } }
+  .table-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: auto;
+    max-height: 74vh;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  table.mix {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 11.8px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.mix th, table.mix td {
+    border-right: 1px solid #eef2f6;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  table.mix thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 10.2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: right;
+    cursor: pointer;
+    user-select: none;
+    padding: 8px 8px;
+  }
+  table.mix thead th:hover { background: #334155; }
+  table.mix thead th.left { text-align: left; }
+  table.mix thead th.sticky-left { left: 0; z-index: 8; min-width: 265px; border-right: 2px solid #475569; }
+  table.mix tbody td { text-align: right; background: #fff; }
+  table.mix tbody td.left { text-align: left; }
+  table.mix tbody td.sticky-left {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #ffffff;
+    border-right: 2px solid #cbd5e1;
+    max-width: 310px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  table.mix tbody tr { cursor: pointer; }
+  table.mix tbody tr:hover td { background: #f8fafc; }
+  table.mix tbody tr:hover td.sticky-left { background: #f1f5f9; }
+  table.mix tbody tr.selected td { background: #eff6ff !important; }
+  table.mix tbody tr.selected td.sticky-left { background: #dbeafe !important; }
+  .ds-name { font-weight: 600; color: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.2px; }
+  .heat-cell {
+    position: relative;
+    min-width: 72px;
+    font-weight: 600;
+  }
+  .heat-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .heat-val { position: relative; z-index: 1; }
+  .zero-txt { color: #cbd5e1; }
+
+  /* Right-side Inspector */
+  .inspector {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+    position: sticky;
+    top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .inspector h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    word-break: break-word;
+  }
+  .inspector .empty { font-size: 12.2px; color: var(--muted); }
+  .stat-pair {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+  }
+  .stat-pair span:first-child { color: var(--muted); }
+  .stat-pair span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .note-box {
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: #334155;
+  }
+  .note-box.amber { border-left-color: #d97706; background: #fffbeb; }
+  .mini-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .mini-thumbs img {
+    width: 100%;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    background: #f1f5f9;
+  }
+  .tranche-bar {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2px;
+    margin-top: 6px;
+  }
+  .tr-cell {
+    height: 12px;
+    border-radius: 2px;
+    background: #e2e8f0;
+    font-size: 8px;
+  }
+  .tr-cell.s2 { background: #3b82f6; }
+  .tr-cell.ext { background: #93c5fd; }
+  .tr-cell.s3 { background: #059669; }
+  .tr-cell.shared { background: #f59e0b; }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 1.5px 6.5px;
+    border-radius: 999px;
+    font-size: 10.2px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+    margin: 1px 3px 1px 0;
+  }
+  .pill.red { background: #fee2e2; color: #991b1b; }
+  .pill.amber { background: #fef3c7; color: #92400e; }
+  .pill.green { background: #dcfce7; color: #166534; }
+  .pill.purple { background: #f3e8ff; color: #6b21a8; }
+  .pill.pink { background: #fce7f3; color: #9d174d; }
+  .pill.slate { background: #f1f5f9; color: #475569; }
+  .pill.cyan { background: #cffafe; color: #155e75; }
+
+  /* Section 3: Sample Explorer Cards (light theme) */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11.8px;
+    color: var(--muted);
+    width: 100%;
+  }
+  .stats-bar strong { color: #0f172a; }
+  .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 640px) { .sample-grid { grid-template-columns: 1fr; } }
+  .sample-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .sample-card.mod-image { border-left: 4px solid #2563eb; }
+  .sample-card.mod-video { border-left: 4px solid #db2777; }
+  .sample-card.mod-text  { border-left: 4px solid #059669; }
+  .sample-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .sample-src { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.8px; color: #1d4ed8; font-weight: 700; word-break: break-all; }
+  .sample-meta { font-size: 11px; color: var(--muted); }
+  .thumb-wrap {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-height: 255px;
+    overflow: hidden;
+  }
+  .thumb-img {
+    max-width: 100%;
+    max-height: 226px;
+    object-fit: contain;
+    border-radius: 4px;
+    cursor: zoom-in;
+  }
+  .thumb-cap { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .io-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  .io-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.3px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 210px;
+    overflow-y: auto;
+    resize: vertical;
+    color: #1e293b;
+  }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+
+  /* Section 4: Collapsible Excluded Pools */
+  details.excl-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 22px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  details.excl-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #0f172a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+  details.excl-box summary::-webkit-details-marker { display: none; }
+  details.excl-box summary::before {
+    content: "▸";
+    display: inline-block;
+    transition: transform 0.15s;
+    color: var(--accent);
+    font-size: 15px;
+  }
+  details.excl-box[open] summary::before { transform: rotate(90deg); }
+
+  /* Lightbox */
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.9);
+    z-index: 999; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.6); background: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-top">
+    <div>
+      <h1>ELLIOT v4 Option A — Data Mixture &amp; Sample Explorer</h1>
+      <p>Interactive mixture visualizer across all <strong>243 active Commercial-Clean subsets</strong> (13 categories <code>M1–M12</code>, 100% Energon-staged) spanning <strong>Stage 2 (250B @ 32k, Constant Stable LR)</strong> and <strong>Stage 3 (70B @ 128k, Unified Decay)</strong>, plus 20-tranche disjointness tracking, within-category skew diagnostics, cached sample previews, and a collapsible registry of 80 excluded/deferred pools.</p>
+    </div>
+    <nav>
+      <a href="v4_mixture_dashboard.html" class="active">v4 Data Mixture</a>
+      <a href="eval_leak_explorer.html">Contamination Heatmap</a>
+      <a href="llm_audit_report.html">LLM Audit Report</a>
+      <a href="sample_explorer.html">Sample Explorer</a>
+      <a href="data_dashboard.html">10-Seed Dashboard</a>
+      <a href="prelude8b_stage_design.html">Stage Design</a>
+    </nav>
+  </div>
+  <div class="meta-line" id="hdr-meta">Loading mixture data…</div>
+</header>
+
+<div class="wrap">
+  <div class="kpi-row" id="kpi-row"></div>
+
+  <!-- SECTION 1: CATEGORY COMPOSITION & MODALITY SPLIT -->
+  <div class="section-hdr" id="sec-cats">
+    <div>
+      <h2>1. Category Percentages &amp; Stage 2 &rarr; Stage 3 Shift (M1–M12)</h2>
+      <div class="sub">Click any category bar or scorecard row to filter the 243-subset table below. Click again to clear.</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Chart Metric</label>
+      <div class="seg" id="cat-metric-seg">
+        <button data-val="pct" class="active">% of Stage</button>
+        <button data-val="eff_B">Effective Tokens (B)</button>
+        <button data-val="loss_B">Loss Tokens (B)</button>
+        <button data-val="q35_B">Qwen3.5 Est (B)</button>
+        <button data-val="raw_B">Raw Pool Size (B)</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <label>Stage Mode</label>
+      <div class="seg" id="cat-stage-seg">
+        <button data-val="both" class="active">S2 vs S3 Side-by-Side</button>
+        <button data-val="s2">Stage 2 Only (250B)</button>
+        <button data-val="s3">Stage 3 Only (70B)</button>
+        <button data-val="comb">Combined (320B)</button>
+      </div>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:12px; font-size:11.5px; color:var(--muted);">
+      <span><span class="dot" style="background:#2563eb;"></span>Stage 2 (250B @ 32k Stable)</span>
+      <span><span class="dot" style="background:#059669;"></span>Stage 3 (70B @ 128k Decay)</span>
+    </div>
+  </div>
+
+  <div class="mod-grid" id="mod-ribbons"></div>
+
+  <div class="cat-overview-grid">
+    <div class="panel">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;">
+        <span>Category Allocation Breakdown (M1 &rarr; M12)</span>
+        <span id="cat-chart-unit" style="font-size:11px;color:var(--muted);font-weight:500;">% of stage budget</span>
+      </div>
+      <div id="cat-bars"></div>
+    </div>
+
+    <div class="panel" style="overflow-x:auto;">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;">
+        <span>Within-Category Skew &amp; Diversity Scorecard</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:500;">N<sub>eff</sub> = 1 / &Sigma;p<sub>i</sub>&sup2;</span>
+      </div>
+      <table class="sc" id="skew-table"></table>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 243-SUBSET TABLE + RIGHT-SIDE INSPECTOR -->
+  <div class="section-hdr" id="sec-subsets">
+    <div>
+      <h2>2. All 243 Active Subsets — Interactive Allocation &amp; Tranche Explorer</h2>
+      <div class="sub">Click any row to open full token, epoch, 20-tranche ledger, hygiene notes, and cached sample previews in the Inspector.</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Stage</label>
+      <div class="seg" id="sub-stage-seg">
+        <button data-val="all" class="active">All (243)</button>
+        <button data-val="s2">Stage 2</button>
+        <button data-val="s3">Stage 3</button>
+        <button data-val="s2_only">S2 Only</button>
+        <button data-val="s3_only">S3 Only</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <label>Tokenizer</label>
+      <div class="seg" id="sub-tok-seg">
+        <button data-val="p8" class="active">Prelude-8B</button>
+        <button data-val="q35">Qwen3.5 Est</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <select id="f-cat"><option value="">All 13 Categories</option></select>
+      <select id="f-mod">
+        <option value="">All Modalities</option>
+        <option value="image">Image / Doc</option>
+        <option value="video">Video</option>
+        <option value="text">Pure Text</option>
+      </select>
+      <select id="f-cot">
+        <option value="">All CoT / Direct</option>
+        <option value="cot">CoT / &lt;think&gt; Only</option>
+        <option value="direct">Direct-Answer Only</option>
+      </select>
+      <select id="f-tranche">
+        <option value="">All Tranche Modes</option>
+        <option value="strictly_disjoint">Strictly Disjoint</option>
+        <option value="upsampled_shared">Upsampled Shared</option>
+      </select>
+      <select id="f-cached">
+        <option value="">All Sample States</option>
+        <option value="yes">Has Cached Samples</option>
+        <option value="v4_new">New v4 Samples</option>
+        <option value="legacy">Legacy/Nemotron Cache</option>
+      </select>
+      <input type="text" id="f-search" placeholder="Filter subset or description…" style="width:190px;" />
+      <button class="btn" id="btn-sub-reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="table-shell">
+      <table class="mix" id="mix-table">
+        <thead>
+          <tr>
+            <th class="sticky-left left" data-sort="id">Subset (Category · Name)</th>
+            <th data-sort="raw_B">Raw (B)</th>
+            <th data-sort="s2_eff">S2 Eff (B)</th>
+            <th data-sort="s2_pct_cat">S2 % Cat</th>
+            <th data-sort="s2_ep">S2 Ep</th>
+            <th data-sort="s3_eff">S3 Eff (B)</th>
+            <th data-sort="s3_pct_cat">S3 % Cat</th>
+            <th data-sort="s3_ep">S3 Ep</th>
+            <th data-sort="loss_dens">Loss %</th>
+            <th class="left" data-sort="tranche">Tranche</th>
+            <th data-sort="samples">Samples</th>
+          </tr>
+        </thead>
+        <tbody id="mix-tbody"><tr><td colspan="11" style="padding:24px;text-align:center;color:#64748b;">Loading mixture table…</td></tr></tbody>
+      </table>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <h3>Subset Inspector</h3>
+      <div class="empty">Click any subset row on the left to inspect its exact Stage 2 &amp; Stage 3 allocation, 20-tranche split, hygiene audit notes, and inline cached image/video thumbnails.</div>
+    </aside>
+  </div>
+
+  <!-- SECTION 3: INLINE CACHED SAMPLE EXPLORER -->
+  <div class="section-hdr" id="sec-samples">
+    <div>
+      <h2>3. Interactive Mixture Sample Explorer</h2>
+      <div class="sub" id="sample-sub">Loading cached samples from top new v4 pools (<code>v4_new_samples.json.gz</code>) + existing legacy/Nemotron cache…</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <select id="s-cat"><option value="">All Categories (M1–M12)</option></select>
+    <select id="s-pool" style="max-width:300px;"><option value="">All Cached Subsets</option></select>
+    <select id="s-src">
+      <option value="all">All Cached (v4 New + Legacy)</option>
+      <option value="v4_new">New v4 Top Pools Only</option>
+      <option value="legacy">Legacy &amp; Nemotron Cache</option>
+    </select>
+    <select id="s-mod">
+      <option value="">All Modalities</option>
+      <option value="image">Image</option>
+      <option value="video">Video (3-Frame Strip)</option>
+      <option value="text">Text-Only</option>
+    </select>
+    <select id="s-think">
+      <option value="">All Answers</option>
+      <option value="yes">With &lt;think&gt; CoT</option>
+      <option value="no">Direct Answer</option>
+    </select>
+    <input type="text" id="s-q" placeholder="Search prompt, answer, subset…" style="min-width:210px;flex:1;" />
+    <button class="btn" id="s-shuffle">Shuffle</button>
+    <button class="btn" id="s-reset">Reset</button>
+    <div class="stats-bar" id="s-stats">Loading samples…</div>
+  </div>
+
+  <div class="sample-grid" id="sample-grid"></div>
+  <div class="pager" id="s-pager" style="display:none;">
+    <button class="btn" id="s-first">&laquo; First</button>
+    <button class="btn" id="s-prev">&larr; Prev</button>
+    <span id="s-page-info"></span>
+    <button class="btn" id="s-next">Next &rarr;</button>
+    <button class="btn" id="s-last">Last &raquo;</button>
+  </div>
+
+  <!-- SECTION 4: COLLAPSIBLE EXCLUDED / DEFERRED POOLS -->
+  <details class="excl-box" id="sec-excluded">
+    <summary>
+      <span>4. Excluded, Deduplicated &amp; Deferred Pools (<span id="excl-total-n">80</span> Registry Pools Not in Option A S2/S3)</span>
+      <span id="excl-badges" style="display:inline-flex;flex-wrap:wrap;gap:4px;"></span>
+    </summary>
+    <div style="margin-top:12px;">
+      <div class="controls" style="margin-bottom:10px;padding:9px 12px;">
+        <div class="ctrl-group">
+          <label>Reason</label>
+          <select id="ex-reason"><option value="">All Exclusion Reasons</option></select>
+        </div>
+        <div class="ctrl-group">
+          <label>Category</label>
+          <select id="ex-cat"><option value="">All Categories</option></select>
+        </div>
+        <input type="text" id="ex-q" placeholder="Filter excluded pool or reason…" style="min-width:220px;flex:1;" />
+      </div>
+      <div class="table-shell" style="max-height:52vh;">
+        <table class="sc" id="excl-table"></table>
+      </div>
+    </div>
+  </details>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="zoom"></div>
+
+<script>
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmtB = n => (n === null || n === undefined || n === 0) ? "—" : (n >= 10 ? n.toFixed(1) : n >= 1 ? n.toFixed(2) : n.toFixed(3));
+const fmtNum = n => {
+  if (!n) return "0";
+  if (n >= 1e9) return (n/1e9).toFixed(2) + "B";
+  if (n >= 1e6) return (n/1e6).toFixed(2) + "M";
+  if (n >= 1e4) return (n/1e3).toFixed(1) + "k";
+  return Math.round(n).toLocaleString();
+};
+function openLightbox(src){
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open"); });
+
+let MIX = null;
+let CAT_MAP = {};
+let POOL_MAP = {};
+let LEGACY_TO_POOL = {}; // "group|||subset" -> pool obj
+
+// Sample store
+let V4_SAMPLES = [];      // normalized objects
+let LEGACY_SAMPLES = [];  // normalized objects (loaded asynchronously after initial paint)
+let LEGACY_LOADED = false;
+let LEGACY_LOADING = false;
+let FILTERED_SAMPLES = [];
+let S_PAGE = 0;
+const S_PAGE_SIZE = 12;
+
+const ui = {
+  catMetric: "pct",    // pct | eff_B | loss_B | q35_B | raw_B
+  catStage: "both",    // both | s2 | s3 | comb
+  activeCat: "",
+  subStage: "all",     // all | s2 | s3 | s2_only | s3_only
+  subTok: "p8",        // p8 | q35
+  sortKey: "cat_default",
+  sortDir: -1,
+  selectedId: null,
+};
+
+function renderHeaderAndKPIs(){
+  const m = MIX.meta;
+  const s2 = m.s2, s3 = m.s3, tr = m.tranched;
+  document.getElementById("hdr-meta").innerHTML = `
+    <span>Generated: <strong>${esc(m.generated_at)}</strong></span>
+    <span>Recipes: <code>${esc(m.recipe_s2)}</code> + <code>${esc(m.recipe_s3)}</code></span>
+    <span>Active: <strong>${m.n_active_pools}</strong> pools (100% Commercial-Clean &amp; Energon-staged)</span>
+    <span>Excluded/Deferred: <strong>${m.n_excluded_pools}</strong> pools</span>
+    <span>Cached Samples: <strong>${m.n_cached_pools} / ${m.n_active_pools}</strong> pools (${m.cached_token_coverage_pct}% of effective tokens)</span>
+  `;
+
+  const ms = m.modality_split;
+  const s2v = (100*ms.s2.vision/s2.total_B).toFixed(1), s2t = (100*ms.s2.text/s2.total_B).toFixed(1), s2vid = (100*ms.s2.video/s2.total_B).toFixed(1);
+  const s3v = (100*ms.s3.vision/s3.total_B).toFixed(1), s3t = (100*ms.s3.text/s3.total_B).toFixed(1), s3vid = (100*ms.s3.video/s3.total_B).toFixed(1);
+
+  document.getElementById("kpi-row").innerHTML = `
+    <div class="kpi">
+      <div class="lbl">Total Option A Budget</div>
+      <div class="val blue">${(s2.total_B + s3.total_B).toFixed(0)}B <span style="font-size:13px;font-weight:500;color:var(--muted)">(250B + 70B)</span></div>
+      <div class="sub">Qwen3.5 est: <strong>${(s2.qwen35_B + s3.qwen35_B).toFixed(1)}B</strong> (${s2.qwen35_B}B S2 · ${s3.qwen35_B}B S3)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Supervised Loss Tokens</div>
+      <div class="val ok">${(s2.loss_B + s3.loss_B).toFixed(1)}B</div>
+      <div class="sub">S2: <strong>${s2.loss_B}B</strong> (${s2.loss_pct}%) &rarr; S3: <strong>${s3.loss_B}B</strong> (${s3.loss_pct}%)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Active Commercial Subsets</div>
+      <div class="val">${m.n_active_pools} <span style="font-size:13px;font-weight:500;color:var(--muted)">/ 13 cats</span></div>
+      <div class="sub">S2: <strong>${s2.n_pools}</strong> pools · S3: <strong>${s3.n_pools}</strong> pools · 0 warnings</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">20-Tranche Disjointness</div>
+      <div class="val purple">${(100*tr.strictly_disjoint_s2_B/250).toFixed(1)}% <span style="font-size:13px;font-weight:500;color:var(--muted)">S2</span> / ${(100*tr.strictly_disjoint_s3_B/70).toFixed(1)}% <span style="font-size:13px;font-weight:500;color:var(--muted)">S3</span></div>
+      <div class="sub">${tr.strictly_disjoint_pools} disjoint · ${tr.upsampled_shared_pools} upsampled · +50B ext ${(100*tr.ext_strictly_unseen_B/50).toFixed(1)}% unseen</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Modality Shift (S2 &rarr; S3)</div>
+      <div class="val" style="font-size:17px;">Img ${s2v}% &rarr; ${s3v}%</div>
+      <div class="sub">Text ${s2t}% &rarr; <strong>${s3t}%</strong> · Video ${s2vid}% &rarr; <strong>${s3vid}%</strong></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Cached Sample Coverage</div>
+      <div class="val ok">${m.cached_token_coverage_pct}% <span style="font-size:13px;font-weight:500;color:var(--muted)">of tokens</span></div>
+      <div class="sub">${m.n_v4_new_cached} top new v4 pools + ${m.n_legacy_cached} legacy/Nemotron pools</div>
+    </div>
+  `;
+}
+
+function renderModalityRibbons(){
+  const ms = MIX.meta.modality_split;
+  const isQ = ui.catMetric === "q35_B";
+  const isL = ui.catMetric === "loss_B";
+  const k2 = isQ ? "s2_q35" : (isL ? "s2_loss" : "s2");
+  const k3 = isQ ? "s3_q35" : (isL ? "s3_loss" : "s3");
+  const lblSuffix = isQ ? "Qwen3.5 est" : (isL ? "Loss Tokens" : "Prelude-8B @ 6MP");
+
+  function ribbonCard(title, sub, obj){
+    const tot = obj.vision + obj.text + obj.video || 1;
+    const pv = 100 * obj.vision / tot;
+    const pt = 100 * obj.text / tot;
+    const pvid = 100 * obj.video / tot;
+    return `
+      <div class="panel" style="margin-bottom:0;">
+        <div class="ribbon-hdr"><strong>${title}</strong><span>${tot.toFixed(1)}B (${sub})</span></div>
+        <div class="ribbon-track">
+          <div class="ribbon-seg" style="width:${pv}%;background:#2563eb;" title="Image/Doc M1-M7: ${obj.vision}B (${pv.toFixed(1)}%)">${pv >= 12 ? `Img/Doc ${pv.toFixed(1)}%` : ""}</div>
+          <div class="ribbon-seg" style="width:${pt}%;background:#059669;" title="Pure Text M9-M12: ${obj.text}B (${pt.toFixed(1)}%)">${pt >= 10 ? `Text ${pt.toFixed(1)}%` : ""}</div>
+          <div class="ribbon-seg" style="width:${pvid}%;background:#db2777;" title="Video M8: ${obj.video}B (${pvid.toFixed(1)}%)">${pvid >= 6 ? `${pvid.toFixed(1)}%` : ""}</div>
+        </div>
+        <div class="ribbon-legend">
+          <span><span class="dot" style="background:#2563eb;"></span>Image/Doc (M1–M7): <strong>${obj.vision.toFixed(1)}B</strong> (${pv.toFixed(1)}%)</span>
+          <span><span class="dot" style="background:#059669;"></span>Pure Text (M9–M12): <strong>${obj.text.toFixed(1)}B</strong> (${pt.toFixed(1)}%)</span>
+          <span><span class="dot" style="background:#db2777;"></span>Video (M8): <strong>${obj.video.toFixed(1)}B</strong> (${pvid.toFixed(1)}%)</span>
+        </div>
+      </div>`;
+  }
+  document.getElementById("mod-ribbons").innerHTML =
+    ribbonCard("Stage 2 — 250B @ 32k (Constant Stable LR)", lblSuffix, ms[k2]) +
+    ribbonCard("Stage 3 — 70B @ 128k (Unified Decay)", lblSuffix, ms[k3]);
+}
+
+function getCatVal(c, stage){
+  const m = ui.catMetric;
+  if (stage === "s2") {
+    if (m === "pct") return c.s2_pct;
+    if (m === "eff_B") return c.s2_eff_B;
+    if (m === "loss_B") return c.s2_loss_B;
+    if (m === "q35_B") return c.s2_q35_B;
+    return c.s2_raw_B;
+  } else if (stage === "s3") {
+    if (m === "pct") return c.s3_pct;
+    if (m === "eff_B") return c.s3_eff_B;
+    if (m === "loss_B") return c.s3_loss_B;
+    if (m === "q35_B") return c.s3_q35_B;
+    return c.s3_raw_B;
+  } else {
+    if (m === "pct") return (100 * (c.s2_eff_B + c.s3_eff_B) / (MIX.meta.s2.total_B + MIX.meta.s3.total_B));
+    if (m === "eff_B") return c.s2_eff_B + c.s3_eff_B;
+    if (m === "loss_B") return c.s2_loss_B + c.s3_loss_B;
+    if (m === "q35_B") return c.s2_q35_B + c.s3_q35_B;
+    return c.raw_uniq_B;
+  }
+}
+
+function renderCategorySection(){
+  renderModalityRibbons();
+  const unitLabels = {
+    pct: "% of stage token budget",
+    eff_B: "Effective Tokens (B, Prelude-8B @ 6MP)",
+    loss_B: "Supervised Loss Tokens (B)",
+    q35_B: "Qwen3.5 Estimated Effective Tokens (B)",
+    raw_B: "Raw Available Pool Tokens (B)",
+  };
+  document.getElementById("cat-chart-unit").textContent = unitLabels[ui.catMetric];
+
+  const cats = MIX.categories;
+  let maxV = 0.01;
+  for (const c of cats) {
+    if (ui.catStage === "both") maxV = Math.max(maxV, getCatVal(c, "s2"), getCatVal(c, "s3"));
+    else maxV = Math.max(maxV, getCatVal(c, ui.catStage));
+  }
+  const fmtV = v => ui.catMetric === "pct" ? `${v.toFixed(1)}%` : `${v.toFixed(1)}B`;
+
+  document.getElementById("cat-bars").innerHTML = cats.map(c => {
+    const v2 = getCatVal(c, "s2"), v3 = getCatVal(c, "s3"), vc = getCatVal(c, "comb");
+    const active = ui.activeCat === c.id ? "active-cat" : "";
+    let barsHtml = "", numsHtml = "";
+    if (ui.catStage === "both") {
+      barsHtml = `
+        <div class="bar-line"><div class="bar-bg"><div class="bar-fill s2" style="width:${(100*v2/maxV).toFixed(1)}%"></div></div></div>
+        <div class="bar-line"><div class="bar-bg"><div class="bar-fill s3" style="width:${(100*v3/maxV).toFixed(1)}%"></div></div></div>`;
+      numsHtml = `<div class="s2-t">S2: ${fmtV(v2)}</div><div class="s3-t">S3: ${fmtV(v3)}</div>`;
+    } else if (ui.catStage === "s2") {
+      barsHtml = `<div class="bar-line"><div class="bar-bg" style="height:14px;"><div class="bar-fill s2" style="width:${(100*v2/maxV).toFixed(1)}%"></div></div></div>`;
+      numsHtml = `<div class="s2-t">${fmtV(v2)}</div>`;
+    } else if (ui.catStage === "s3") {
+      barsHtml = `<div class="bar-line"><div class="bar-bg" style="height:14px;"><div class="bar-fill s3" style="width:${(100*v3/maxV).toFixed(1)}%"></div></div></div>`;
+      numsHtml = `<div class="s3-t">${fmtV(v3)}</div>`;
+    } else {
+      barsHtml = `<div class="bar-line"><div class="bar-bg" style="height:14px;"><div class="bar-fill comb" style="width:${(100*vc/maxV).toFixed(1)}%"></div></div></div>`;
+      numsHtml = `<div style="font-weight:700;color:#4338ca;">${fmtV(vc)}</div>`;
+    }
+    return `
+      <div class="cat-row ${active}" onclick="toggleCat('${c.id}')">
+        <div class="cat-lbl">
+          <span class="cat-badge" style="background:${c.color}">${c.id}</span>
+          <span class="cat-name" title="${esc(c.name)} (${c.n_unique} subsets)">${esc(c.name)}</span>
+        </div>
+        <div class="dual-bars">${barsHtml}</div>
+        <div class="bar-nums">${numsHtml}</div>
+      </div>`;
+  }).join("");
+
+  // Skew scorecard table
+  const skewPill = sk => {
+    if (!sk || sk.skew === "NONE") return `<span class="pill slate">—</span>`;
+    if (sk.skew === "HIGH") return `<span class="pill red">HIGH ${sk.top1_pct}%</span>`;
+    if (sk.skew === "MODERATE") return `<span class="pill amber">MOD ${sk.top1_pct}%</span>`;
+    return `<span class="pill green">BAL ${sk.top1_pct}%</span>`;
+  };
+  const showS3 = ui.catStage === "s3";
+  const rowsHtml = cats.map(c => {
+    const active = ui.activeCat === c.id ? "active-cat" : "";
+    const sk = showS3 ? c.s3_skew : (c.s2_n_pools ? c.s2_skew : c.s3_skew);
+    const skLabel = showS3 ? "S3" : (c.s2_n_pools ? "S2" : "S3");
+    const topName = (sk.top1_name || "—").split("/").pop();
+    return `
+      <tr class="${active}" onclick="toggleCat('${c.id}')">
+        <td><span class="cat-badge" style="background:${c.color};font-size:9.5px;min-width:29px;">${c.id}</span></td>
+        <td>${c.n_unique}</td>
+        <td style="color:#1d4ed8;font-weight:600;">${c.s2_pct ? c.s2_pct.toFixed(1)+"%" : "—"}</td>
+        <td style="color:#047857;font-weight:600;">${c.s3_pct ? c.s3_pct.toFixed(1)+"%" : "—"}</td>
+        <td>${sk.neff ? sk.neff.toFixed(1) : "—"}</td>
+        <td class="left top1-cell" title="${esc(sk.top1_name)} (${skLabel})">${esc(topName)}</td>
+        <td>${skewPill(sk)}</td>
+      </tr>`;
+  }).join("");
+  document.getElementById("skew-table").innerHTML = `
+    <thead>
+      <tr>
+        <th>Cat</th><th>Pools</th><th>S2 %</th><th>S3 %</th><th>N<sub>eff</sub></th><th class="left">Top-1 Driver (${showS3 ? "S3" : "S2/S3"})</th><th>Skew</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>`;
+}
+
+function toggleCat(cid){
+  ui.activeCat = (ui.activeCat === cid) ? "" : cid;
+  document.getElementById("f-cat").value = ui.activeCat;
+  renderCategorySection();
+  renderMixTable();
+}
+
+function heatBg(pct, color){
+  if (!pct || pct <= 0) return "";
+  const w = Math.min(100, pct);
+  const bg = pct >= 50 ? "#ef4444" : (pct >= 35 ? "#f59e0b" : color);
+  return `<div class="heat-bar" style="width:${w}%;background:${bg};"></div>`;
+}
+
+function renderMixTable(){
+  const catF = document.getElementById("f-cat").value;
+  const modF = document.getElementById("f-mod").value;
+  const cotF = document.getElementById("f-cot").value;
+  const trF  = document.getElementById("f-tranche").value;
+  const cacF = document.getElementById("f-cached").value;
+  const q    = document.getElementById("f-search").value.trim().toLowerCase();
+  const useQ = ui.subTok === "q35";
+
+  let rows = MIX.pools.filter(p => {
+    if (ui.subStage === "s2" && !p.s2) return false;
+    if (ui.subStage === "s3" && !p.s3) return false;
+    if (ui.subStage === "s2_only" && p.stage !== "s2_only") return false;
+    if (ui.subStage === "s3_only" && p.stage !== "s3_only") return false;
+    if (catF && p.cat !== catF) return false;
+    if (modF && p.mod !== modF) return false;
+    if (cotF === "cot" && !p.has_cot) return false;
+    if (cotF === "direct" && p.has_cot) return false;
+    if (trF && p.tranche.mode !== trF) return false;
+    if (cacF === "yes" && !p.sample_src) return false;
+    if (cacF === "v4_new" && (!p.sample_src || p.sample_src.kind !== "v4_new")) return false;
+    if (cacF === "legacy" && (!p.sample_src || p.sample_src.kind !== "legacy")) return false;
+    if (q) {
+      const hay = (p.id + " " + p.name + " " + p.cat + " " + p.desc + " " + p.hygiene).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const getEff = (p, st) => {
+    const o = p[st];
+    if (!o) return 0;
+    return useQ ? o.q35_B : o.eff_B;
+  };
+  const sortVal = (p, k) => {
+    if (k === "id") return p.id;
+    if (k === "raw_B") return useQ ? p.raw_q35_B : p.raw_B;
+    if (k === "s2_eff") return getEff(p, "s2");
+    if (k === "s2_pct_cat") return p.s2 ? p.s2.pct_cat : -1;
+    if (k === "s2_ep") return p.s2 ? p.s2.ep : -1;
+    if (k === "s3_eff") return getEff(p, "s3");
+    if (k === "s3_pct_cat") return p.s3 ? p.s3.pct_cat : -1;
+    if (k === "s3_ep") return p.s3 ? p.s3.ep : -1;
+    if (k === "loss_dens") return p.loss_dens;
+    if (k === "tranche") return p.tranche.mode;
+    if (k === "samples") return p.sample_src ? p.sample_src.n : 0;
+    return p.comb_eff_B;
+  };
+  if (ui.sortKey !== "cat_default") {
+    rows = rows.slice().sort((a, b) => {
+      const va = sortVal(a, ui.sortKey), vb = sortVal(b, ui.sortKey);
+      if (typeof va === "string") return ui.sortDir * va.localeCompare(vb);
+      return ui.sortDir * (va - vb);
+    });
+  }
+
+  const tbody = document.getElementById("mix-tbody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="11" style="padding:24px;text-align:center;color:#64748b;">No subsets match the current filters.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(p => {
+    const c = CAT_MAP[p.cat] || {color: "#2563eb"};
+    const sel = ui.selectedId === p.id ? "selected" : "";
+    const rawV = useQ ? p.raw_q35_B : p.raw_B;
+    const s2E = getEff(p, "s2"), s3E = getEff(p, "s3");
+    const s2pc = p.s2 ? p.s2.pct_cat : 0, s3pc = p.s3 ? p.s3.pct_cat : 0;
+    const cotTag = p.has_cot ? `<span class="pill purple" style="font-size:9px;padding:0 4px;">CoT</span>` : "";
+    const trBadge = p.tranche.mode === "strictly_disjoint"
+      ? `<span class="pill green" style="font-size:9.5px;">Disjoint</span>`
+      : `<span class="pill amber" style="font-size:9.5px;">Upsampled</span>`;
+    const smpBadge = p.sample_src
+      ? (p.sample_src.kind === "v4_new"
+          ? `<span class="pill cyan" style="font-size:9.5px;">${p.sample_src.n} new</span>`
+          : `<span class="pill slate" style="font-size:9.5px;">${p.sample_src.n}</span>`)
+      : `<span class="zero-txt">—</span>`;
+
+    return `
+      <tr class="${sel}" onclick="selectPool('${esc(p.id).replace(/'/g,"\\'")}')">
+        <td class="sticky-left left" title="${esc(p.id)}">
+          <span class="cat-badge" style="background:${c.color};font-size:9.2px;min-width:28px;margin-right:5px;">${p.cat}</span>
+          <span class="ds-name">${esc(p.name)}</span> ${cotTag}
+        </td>
+        <td>${fmtB(rawV)}</td>
+        <td style="font-weight:${s2E?600:400};color:${s2E?'#1d4ed8':'#cbd5e1'}">${fmtB(s2E)}</td>
+        <td class="heat-cell">${s2pc ? heatBg(s2pc, "#2563eb") + `<span class="heat-val">${s2pc.toFixed(1)}%</span>` : `<span class="zero-txt">—</span>`}</td>
+        <td>${p.s2 ? p.s2.ep.toFixed(2)+"×" : `<span class="zero-txt">—</span>`}</td>
+        <td style="font-weight:${s3E?600:400};color:${s3E?'#047857':'#cbd5e1'}">${fmtB(s3E)}</td>
+        <td class="heat-cell">${s3pc ? heatBg(s3pc, "#059669") + `<span class="heat-val">${s3pc.toFixed(1)}%</span>` : `<span class="zero-txt">—</span>`}</td>
+        <td>${p.s3 ? p.s3.ep.toFixed(2)+"×" : `<span class="zero-txt">—</span>`}</td>
+        <td>${p.loss_dens.toFixed(0)}%</td>
+        <td class="left">${trBadge}</td>
+        <td>${smpBadge}</td>
+      </tr>`;
+  }).join("");
+}
+
+function selectPool(pid){
+  ui.selectedId = pid;
+  renderMixTable();
+  const p = POOL_MAP[pid];
+  if (!p) return;
+  const c = CAT_MAP[p.cat] || {color:"#2563eb", name:p.cat};
+
+  // Build 20-tranche mini strip
+  const s3Set = new Set(p.tranche.s3_tranches || []);
+  const s2BaseSet = new Set();
+  const extSet = new Set();
+  for (const [bk, bv] of Object.entries(p.tranche.s2_blocks || {})) {
+    for (const t of (bv.t || [])) {
+      if (bk.includes("block6")) extSet.add(t);
+      else s2BaseSet.add(t);
+    }
+  }
+  let trCells = "";
+  for (let i = 0; i < 20; i++) {
+    let cls = "";
+    let tip = `Tranche ${i}: reserve/unseen`;
+    if (p.tranche.mode !== "strictly_disjoint") {
+      cls = "shared"; tip = `Tranche ${i}: upsampled shared across stages`;
+    } else if (s3Set.has(i)) {
+      cls = "s3"; tip = `Tranche ${i}: reserved strictly for Stage 3`;
+    } else if (s2BaseSet.has(i)) {
+      cls = "s2"; tip = `Tranche ${i}: Stage 2 (0–250B)`;
+    } else if (extSet.has(i)) {
+      cls = "ext"; tip = `Tranche ${i}: Stage 2 +50B extension`;
+    }
+    trCells += `<div class="tr-cell ${cls}" title="${tip}"></div>`;
+  }
+
+  // Inline thumbnails
+  let thumbsHtml = "";
+  if (p.sample_src && p.sample_src.previews && p.sample_src.previews.length) {
+    const imgs = p.sample_src.previews.map(t => {
+      const src = p.sample_src.kind === "v4_new" ? `v4_thumbs/${t}` : `thumbs/${t}.webp`;
+      return `<img src="${src}" loading="lazy" alt="preview" onclick="openLightbox('${src}')" onerror="this.style.display='none'">`;
+    }).join("");
+    thumbsHtml = `
+      <div style="margin-top:10px;font-size:11px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:0.04em;">
+        Cached Previews (${p.sample_src.n} samples · ${p.sample_src.th} thumbs)
+      </div>
+      <div class="mini-thumbs">${imgs}</div>`;
+  }
+
+  const jumpBtn = p.sample_src
+    ? `<button class="btn-primary" onclick="jumpToSamples('${esc(p.id).replace(/'/g,"\\'")}')">Inspect ${p.sample_src.n} Cached Samples in Explorer &darr;</button>`
+    : `<button class="btn-primary" style="background:#475569;border-color:#475569;" onclick="jumpToCategorySamples('${p.cat}')">Browse ${p.cat} Samples in Explorer &darr;</button>`;
+
+  document.getElementById("inspector").innerHTML = `
+    <div style="margin-bottom:6px;">
+      <span class="cat-badge" style="background:${c.color}">${p.cat}</span>
+      <span class="pill slate">${esc(p.mod)}</span>
+      <span class="pill green">${esc(p.compliance)}</span>
+      ${p.has_cot ? `<span class="pill purple">CoT / &lt;think&gt;</span>` : `<span class="pill">Direct-Answer</span>`}
+      ${p.stage === "s3_only" ? `<span class="pill green">S3 Only</span>` : (p.stage === "s2_only" ? `<span class="pill">S2 Only</span>` : `<span class="pill cyan">S2 + S3</span>`)}
+    </div>
+    <h3>${esc(p.name)}</h3>
+    <div style="font-size:11.5px;color:#334155;margin-bottom:9px;">${esc(p.desc)}</div>
+
+    <div class="stat-pair"><span>Rows / Avg Tok</span><span>${fmtNum(p.n_rows)} · ${fmtNum(p.avg_tok)} tok</span></div>
+    <div class="stat-pair"><span>Raw Tokens (P8 / Q3.5)</span><span>${fmtB(p.raw_B)}B / ${fmtB(p.raw_q35_B)}B</span></div>
+    <div class="stat-pair"><span>Loss Density / &le;16k</span><span>${p.loss_dens}% · ${p.pct_le_16k}%</span></div>
+    <div class="stat-pair"><span>Stage 2 (250B)</span><span style="color:#1d4ed8">${p.s2 ? `${fmtB(p.s2.eff_B)}B (${p.s2.pct_cat}% cat · ${p.s2.ep}×)` : "Not in S2"}</span></div>
+    <div class="stat-pair"><span>Stage 3 (70B)</span><span style="color:#047857">${p.s3 ? `${fmtB(p.s3.eff_B)}B (${p.s3.pct_cat}% cat · ${p.s3.ep}×)` : "Not in S3"}</span></div>
+
+    <div style="margin-top:10px;font-size:11px;font-weight:700;color:#334155;display:flex;justify-content:space-between;">
+      <span>20-Tranche Ledger</span>
+      <span style="font-weight:600;color:${p.tranche.mode==='strictly_disjoint'?'#047857':'#b45309'}">${p.tranche.mode === "strictly_disjoint" ? "Strictly Disjoint" : "Upsampled Shared"}</span>
+    </div>
+    <div class="tranche-bar">${trCells}</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:4px;">
+      <span class="dot" style="background:#3b82f6;width:7px;height:7px;"></span>S2 Base
+      <span class="dot" style="background:#93c5fd;width:7px;height:7px;margin-left:6px;"></span>+50B Ext
+      <span class="dot" style="background:#059669;width:7px;height:7px;margin-left:6px;"></span>S3 Reserved
+      <span class="dot" style="background:#e2e8f0;width:7px;height:7px;margin-left:6px;"></span>Unseen
+    </div>
+
+    ${p.hygiene ? `<div class="note-box amber"><strong>Hygiene / Audit Note:</strong> ${esc(p.hygiene)}</div>` : ""}
+    ${thumbsHtml}
+    ${jumpBtn}
+  `;
+}
+
+/* ===== SECTION 3: SAMPLE EXPLORER ===== */
+function updateSamplePoolDropdown(){
+  const catF = document.getElementById("s-cat").value;
+  const srcF = document.getElementById("s-src").value;
+  const cur = document.getElementById("s-pool").value;
+  const pools = MIX.pools.filter(p => {
+    if (!p.sample_src) return false;
+    if (catF && p.cat !== catF) return false;
+    if (srcF !== "all" && p.sample_src.kind !== srcF) return false;
+    return true;
+  });
+  const sel = document.getElementById("s-pool");
+  sel.innerHTML = `<option value="">All Cached Subsets (${pools.length})</option>` +
+    pools.map(p => `<option value="${esc(p.id)}">[${p.cat}] ${esc(p.name)} (${p.sample_src.n})</option>`).join("");
+  if (pools.some(p => p.id === cur)) sel.value = cur;
+}
+
+function getAllActiveSamples(){
+  return LEGACY_LOADED ? V4_SAMPLES.concat(LEGACY_SAMPLES) : V4_SAMPLES;
+}
+
+function applySampleFilters(resetPage=true){
+  const catF   = document.getElementById("s-cat").value;
+  const poolF  = document.getElementById("s-pool").value;
+  const srcF   = document.getElementById("s-src").value;
+  const modF   = document.getElementById("s-mod").value;
+  const thkF   = document.getElementById("s-think").value;
+  const q      = document.getElementById("s-q").value.trim().toLowerCase();
+
+  // If user specifically wants legacy and it's not loaded yet, trigger background load
+  if ((srcF === "legacy" || (poolF && POOL_MAP[poolF]?.sample_src?.kind === "legacy")) && !LEGACY_LOADED && !LEGACY_LOADING) {
+    loadLegacySamples();
+  }
+
+  const all = getAllActiveSamples();
+  const out = [];
+  for (let i = 0; i < all.length; i++) {
+    const s = all[i];
+    if (catF && s.cat !== catF) continue;
+    if (poolF && s.pool_id !== poolF) continue;
+    if (srcF !== "all" && s.src !== srcF) continue;
+    if (modF && s.mod !== modF) continue;
+    if (thkF === "yes" && !s.think) continue;
+    if (thkF === "no" && s.think) continue;
+    if (q) {
+      const hay = (s.pool_id + "\n" + s.p + "\n" + s.a + "\n" + s.conv).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    out.push(s);
+  }
+  FILTERED_SAMPLES = out;
+  if (resetPage) S_PAGE = 0;
+
+  const legStatus = LEGACY_LOADED
+    ? `Legacy cache ready (${LEGACY_SAMPLES.length.toLocaleString()} samples)`
+    : (LEGACY_LOADING ? `Loading legacy/Nemotron cache…` : `Legacy cache idle`);
+  document.getElementById("s-stats").innerHTML = `
+    <span>Showing <strong>${out.length.toLocaleString()}</strong> / ${all.length.toLocaleString()} loaded samples</span>
+    <span>New v4 top pools: <strong>${V4_SAMPLES.length}</strong> samples</span>
+    <span>${legStatus}</span>
+  `;
+  renderSamplePage();
+}
+
+function renderSampleCard(s){
+  const c = CAT_MAP[s.cat] || {color:"#2563eb"};
+  const pObj = POOL_MAP[s.pool_id];
+  const label = pObj ? pObj.name : s.pool_id;
+  const thumbHtml = s.thumbUrl
+    ? `<div class="thumb-wrap">
+         <img class="thumb-img" src="${s.thumbUrl}" loading="lazy" alt="sample" onclick="openLightbox('${s.thumbUrl}')" onerror="this.parentElement.style.display='none'">
+         ${s.mod === "video" ? `<div class="thumb-cap">3-frame horizontal video filmstrip (15% · 50% · 85%)${s.dur_s ? ` · ${s.dur_s}s clip` : ""}</div>` : ""}
+       </div>`
+    : "";
+  const ioHtml = (s.conv && s.turns > 1)
+    ? `<div><div class="io-lbl">Multi-Turn Conversation (${s.turns} turns)</div><div class="io-box" style="max-height:280px">${esc(s.conv)}</div></div>`
+    : `<div><div class="io-lbl">Prompt</div><div class="io-box">${esc(s.p)}</div></div>
+       <div><div class="io-lbl">Answer</div><div class="io-box">${esc(s.a)}</div></div>`;
+
+  return `
+    <div class="sample-card mod-${s.mod}">
+      <div class="sample-hdr">
+        <div class="sample-src">
+          <span class="cat-badge" style="background:${c.color};font-size:9.5px;min-width:28px;margin-right:5px;">${s.cat}</span>
+          ${esc(label)}${s.sub ? ` <span style="color:var(--muted);font-weight:500;">/ ${esc(s.sub)}</span>` : ""}
+        </div>
+        <div class="sample-meta">
+          ${s.src === "v4_new" ? `<span class="pill cyan">v4 New</span>` : `<span class="pill slate">Legacy Cache</span>`}
+          <span class="pill ${s.mod==='video'?'pink':s.mod==='text'?'green':'slate'}">${s.mod}</span>
+          ${s.think ? `<span class="pill purple">&lt;think&gt;</span>` : ""}
+          ${s.chars ? `· ${fmtNum(s.chars)} chars` : ""}
+          ${s.turns > 1 ? `· ${s.turns} turns` : ""}
+        </div>
+      </div>
+      ${thumbHtml}
+      ${ioHtml}
+    </div>`;
+}
+
+function renderSamplePage(){
+  const maxPage = Math.max(0, Math.ceil(FILTERED_SAMPLES.length / S_PAGE_SIZE) - 1);
+  if (S_PAGE > maxPage) S_PAGE = maxPage;
+  const slice = FILTERED_SAMPLES.slice(S_PAGE * S_PAGE_SIZE, (S_PAGE + 1) * S_PAGE_SIZE);
+  document.getElementById("sample-grid").innerHTML = slice.length
+    ? slice.map(renderSampleCard).join("")
+    : `<div style="padding:20px;color:var(--muted);">${LEGACY_LOADING ? "Decompressing legacy/Nemotron cache…" : "No cached samples match the current filters."}</div>`;
+  document.getElementById("s-pager").style.display = FILTERED_SAMPLES.length > S_PAGE_SIZE ? "flex" : "none";
+  document.getElementById("s-page-info").textContent = `Page ${S_PAGE + 1} / ${maxPage + 1} (${FILTERED_SAMPLES.length.toLocaleString()} results)`;
+}
+
+function jumpToSamples(pid){
+  const p = POOL_MAP[pid];
+  if (!p) return;
+  document.getElementById("s-cat").value = p.cat;
+  document.getElementById("s-src").value = "all";
+  updateSamplePoolDropdown();
+  document.getElementById("s-pool").value = pid;
+  applySampleFilters(true);
+  document.getElementById("sec-samples").scrollIntoView({behavior:"smooth"});
+}
+
+function jumpToCategorySamples(cat){
+  document.getElementById("s-cat").value = cat;
+  document.getElementById("s-src").value = "all";
+  updateSamplePoolDropdown();
+  document.getElementById("s-pool").value = "";
+  applySampleFilters(true);
+  document.getElementById("sec-samples").scrollIntoView({behavior:"smooth"});
+}
+
+/* ===== SECTION 4: EXCLUDED POOLS ===== */
+function renderExcluded(){
+  const ex = MIX.excluded || [];
+  document.getElementById("excl-total-n").textContent = ex.length;
+  const rc = MIX.meta.excluded_counts || {};
+  const badgeColors = {
+    "Stage 4 Omni (M13 Audio/AV)": "pink",
+    "License / Compliance Hold": "amber",
+    "Dedup / Subsumed Compendium": "purple",
+    "Eval-Leak / Hygiene Exclusion": "red",
+    "Commercial Reserve (Unallocated)": "slate",
+  };
+  document.getElementById("excl-badges").innerHTML = Object.entries(rc)
+    .sort((a,b) => b[1] - a[1])
+    .map(([k,v]) => `<span class="pill ${badgeColors[k]||'slate'}">${esc(k)}: ${v}</span>`).join("");
+
+  const rSel = document.getElementById("ex-reason");
+  if (rSel.options.length <= 1) {
+    Object.keys(rc).sort().forEach(k => {
+      const o = document.createElement("option"); o.value = k; o.textContent = `${k} (${rc[k]})`; rSel.appendChild(o);
+    });
+  }
+  const cSel = document.getElementById("ex-cat");
+  if (cSel.options.length <= 1) {
+    [...new Set(ex.map(x => x.cat))].sort().forEach(k => {
+      const o = document.createElement("option"); o.value = k; o.textContent = k; cSel.appendChild(o);
+    });
+  }
+
+  const rf = rSel.value, cf = cSel.value, q = document.getElementById("ex-q").value.trim().toLowerCase();
+  const filt = ex.filter(x => {
+    if (rf && x.reason_group !== rf) return false;
+    if (cf && x.cat !== cf) return false;
+    if (q && !(x.id + " " + x.reason_group + " " + x.reason_detail + " " + x.compliance).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("excl-table").innerHTML = `
+    <thead>
+      <tr>
+        <th class="left">Cat</th>
+        <th class="left">Dataset</th>
+        <th class="left">Exclusion Reason</th>
+        <th class="left">Compliance</th>
+        <th>Raw (B)</th>
+        <th class="left">Details / Hygiene Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${filt.map(x => `
+        <tr>
+          <td class="left"><span class="pill slate">${esc(x.cat)}</span></td>
+          <td class="left ds-name">${esc(x.name)}</td>
+          <td class="left"><span class="pill ${badgeColors[x.reason_group]||'slate'}">${esc(x.reason_group)}</span></td>
+          <td class="left" style="font-size:11px;color:#475569;">${esc(x.compliance)}</td>
+          <td>${fmtB(x.raw_B)}</td>
+          <td class="left" style="white-space:normal;max-width:460px;font-size:11px;color:#475569;">${esc(x.reason_detail)}</td>
+        </tr>`).join("")}
+    </tbody>`;
+}
+
+async function fetchJsonGz(url){
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${url}`);
+  const ds = new DecompressionStream("gzip");
+  const text = await new Response(resp.body.pipeThrough(ds)).text();
+  return JSON.parse(text);
+}
+
+async function loadLegacySamples(){
+  if (LEGACY_LOADED || LEGACY_LOADING) return;
+  LEGACY_LOADING = true;
+  applySampleFilters(false);
+  try {
+    const sa = await fetchJsonGz("samples_all.json.gz");
+    const d = sa.dict;
+    const rows = sa.rows;
+    const out = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const key = d.groups[r[0]] + "|||" + d.subsets[r[1]];
+      const pObj = LEGACY_TO_POOL[key];
+      if (!pObj) continue;
+      const fl = r[15];
+      out.push({
+        pool_id: pObj.id,
+        cat: pObj.cat,
+        mod: pObj.mod,
+        src: "legacy",
+        turns: r[3],
+        chars: (r[17]?.length || 0) + (r[18]?.length || 0),
+        dur_s: 0,
+        think: (fl & 32) !== 0,
+        thumbUrl: (fl & 64) ? `thumbs/${r[20]}.webp` : "",
+        p: r[17] || "",
+        a: r[18] || "",
+        conv: r[19] || "",
+        sub: "",
+      });
+    }
+    LEGACY_SAMPLES = out;
+    LEGACY_LOADED = true;
+    LEGACY_LOADING = false;
+    document.getElementById("sample-sub").textContent =
+      `${V4_SAMPLES.length.toLocaleString()} new v4 top-pool samples + ${LEGACY_SAMPLES.length.toLocaleString()} legacy/Nemotron cached samples across ${MIX.meta.n_cached_pools} active subsets`;
+    applySampleFilters(false);
+  } catch (err) {
+    LEGACY_LOADING = false;
+    document.getElementById("s-stats").innerHTML += ` <span style="color:var(--warn)">(Legacy cache failed: ${esc(err.message)})</span>`;
+  }
+}
+
+async function init(){
+  try {
+    const resp = await fetch("v4_mixture_data.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching v4_mixture_data.json`);
+    MIX = await resp.json();
+    MIX.categories.forEach(c => { CAT_MAP[c.id] = c; });
+    MIX.pools.forEach(p => {
+      POOL_MAP[p.id] = p;
+      if (p.sample_src && p.sample_src.kind === "legacy") {
+        LEGACY_TO_POOL[p.sample_src.group + "|||" + p.sample_src.subset] = p;
+      }
+    });
+
+    // Populate category dropdowns
+    const catOpts = MIX.categories.map(c => `<option value="${c.id}">${c.id} — ${esc(c.name)} (${c.n_unique})</option>`).join("");
+    document.getElementById("f-cat").innerHTML = `<option value="">All 13 Categories</option>` + catOpts;
+    document.getElementById("s-cat").innerHTML = `<option value="">All Categories (M1–M12)</option>` + catOpts;
+    updateSamplePoolDropdown();
+
+    renderHeaderAndKPIs();
+    renderCategorySection();
+    renderMixTable();
+    renderExcluded();
+
+    // Auto-select top driver in inspector so it's immediately rich
+    if (MIX.pools.length) selectPool(MIX.pools[0].id);
+
+    // Load v4_new_samples.json.gz immediately (tiny ~250KB!)
+    try {
+      const v4s = await fetchJsonGz("v4_new_samples.json.gz");
+      V4_SAMPLES = (v4s.samples || []).map(x => ({
+        pool_id: x.pool_id,
+        cat: POOL_MAP[x.pool_id]?.cat || x.cat,
+        mod: x.mod,
+        src: "v4_new",
+        turns: x.turns || 1,
+        chars: x.chars || 0,
+        dur_s: x.dur_s || 0,
+        think: !!x.think,
+        thumbUrl: x.thumb ? `v4_thumbs/${x.thumb}` : "",
+        p: x.p || "",
+        a: x.a || "",
+        conv: x.conv || "",
+        sub: x.sub || "",
+      }));
+      document.getElementById("sample-sub").textContent =
+        `${V4_SAMPLES.length.toLocaleString()} new v4 top-pool samples loaded · loading existing legacy/Nemotron cache in background…`;
+    } catch (e) {
+      document.getElementById("sample-sub").textContent = `New v4 samples unavailable (${e.message}); loading legacy cache…`;
+    }
+    applySampleFilters(true);
+    // Load legacy samples_all.json.gz cleanly in background right after first paint
+    setTimeout(loadLegacySamples, 250);
+  } catch (err) {
+    document.getElementById("hdr-meta").innerHTML = `<span style="color:#fca5a5;">Error loading dashboard data: ${esc(err.message)}</span>`;
+  }
+}
+
+// Wire controls
+function bindSeg(id, key, cb){
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    ui[key] = b.dataset.val;
+    cb();
+  });
+}
+bindSeg("cat-metric-seg", "catMetric", renderCategorySection);
+bindSeg("cat-stage-seg", "catStage", renderCategorySection);
+bindSeg("sub-stage-seg", "subStage", renderMixTable);
+bindSeg("sub-tok-seg", "subTok", renderMixTable);
+
+["f-cat","f-mod","f-cot","f-tranche","f-cached"].forEach(id => {
+  document.getElementById(id).onchange = () => {
+    if (id === "f-cat") { ui.activeCat = document.getElementById("f-cat").value; renderCategorySection(); }
+    renderMixTable();
+  };
+});
+let subTimer = null;
+document.getElementById("f-search").oninput = () => { clearTimeout(subTimer); subTimer = setTimeout(renderMixTable, 140); };
+document.getElementById("btn-sub-reset").onclick = () => {
+  ui.activeCat = ""; ui.sortKey = "cat_default"; ui.subStage = "all";
+  document.querySelectorAll("#sub-stage-seg button").forEach((b,i) => b.classList.toggle("active", i===0));
+  ["f-cat","f-mod","f-cot","f-tranche","f-cached","f-search"].forEach(id => document.getElementById(id).value = "");
+  renderCategorySection(); renderMixTable();
+};
+
+document.querySelectorAll("#mix-table thead th[data-sort]").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if (ui.sortKey === k) ui.sortDir *= -1;
+    else { ui.sortKey = k; ui.sortDir = (k === "id" || k === "tranche") ? 1 : -1; }
+    renderMixTable();
+  });
+});
+
+// Sample explorer controls
+document.getElementById("s-cat").onchange = () => { updateSamplePoolDropdown(); applySampleFilters(true); };
+document.getElementById("s-src").onchange = () => { updateSamplePoolDropdown(); applySampleFilters(true); };
+["s-pool","s-mod","s-think"].forEach(id => document.getElementById(id).onchange = () => applySampleFilters(true));
+let sTimer = null;
+document.getElementById("s-q").oninput = () => { clearTimeout(sTimer); sTimer = setTimeout(() => applySampleFilters(true), 160); };
+document.getElementById("s-shuffle").onclick = () => {
+  for (let i = FILTERED_SAMPLES.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [FILTERED_SAMPLES[i], FILTERED_SAMPLES[j]] = [FILTERED_SAMPLES[j], FILTERED_SAMPLES[i]];
+  }
+  S_PAGE = 0; renderSamplePage();
+};
+document.getElementById("s-reset").onclick = () => {
+  ["s-cat","s-pool","s-mod","s-think","s-q"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("s-src").value = "all";
+  updateSamplePoolDropdown(); applySampleFilters(true);
+};
+document.getElementById("s-first").onclick = () => { S_PAGE = 0; renderSamplePage(); };
+document.getElementById("s-prev").onclick  = () => { if (S_PAGE > 0) { S_PAGE--; renderSamplePage(); } };
+document.getElementById("s-next").onclick  = () => { S_PAGE++; renderSamplePage(); };
+document.getElementById("s-last").onclick  = () => { S_PAGE = Math.max(0, Math.ceil(FILTERED_SAMPLES.length / S_PAGE_SIZE) - 1); renderSamplePage(); };
+
+// Excluded table controls
+["ex-reason","ex-cat"].forEach(id => document.getElementById(id).onchange = renderExcluded);
+let exTimer = null;
+document.getElementById("ex-q").oninput = () => { clearTimeout(exTimer); exTimer = setTimeout(renderExcluded, 140); };
+
+init();
+</script>
+</body>
+</html>

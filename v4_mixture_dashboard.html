@@ -699,8 +699,8 @@
 <header>
   <div class="hdr-top">
     <div>
-      <h1>ELLIOT v4 Option A — Data Mixture &amp; Sample Explorer</h1>
-      <p>Interactive mixture visualizer across all <strong id="hdr-n-active">241 active Commercial-Clean subsets</strong> (13 categories <code>M1–M12</code>, 100% Energon-staged) spanning <strong>Stage 2 (250B @ 32k, Constant Stable LR)</strong> and <strong>Stage 3 (70B @ 128k, Unified Decay)</strong>, plus 20-tranche disjointness tracking, within-category skew diagnostics, cached sample previews, and a collapsible registry of <span id="hdr-n-excl">82</span> excluded/deferred pools.</p>
+      <h1>ELLIOT v4.2 Clean Provenance — Data Mixture &amp; Sample Explorer</h1>
+      <p>Interactive mixture visualizer across all <strong id="hdr-n-active">249 active Commercial-Clean + ShareAlike subsets</strong> (13 categories <code>M1–M12</code>, 100% Energon-staged) spanning <strong>Stage 2 (250B @ 32k, Constant Stable LR)</strong> and <strong>Stage 3 (70B @ 128k, Unified Decay)</strong>, plus 20-tranche disjointness tracking, within-category skew diagnostics, cached sample previews, and a collapsible registry of <span id="hdr-n-excl">91</span> excluded/deferred pools.</p>
     </div>
     <nav>
       <a href="v4_mixture_dashboard.html" class="active">v4 Data Mixture</a>
@@ -735,7 +735,7 @@
             <button data-val="accepted">Known Caveats &amp; Scaling</button>
           </div>
         </div>
-        <input type="text" id="iss-q" placeholder="Filter issues (e.g. Innovator, IDL, tool, CoT, Gijs, 350B)…" style="min-width:250px;flex:1;" />
+        <input type="text" id="iss-q" placeholder="Filter issues (e.g. FineVision, IDL, tool, CoT, Gijs, 350B)…" style="min-width:250px;flex:1;" />
       </div>
       <div class="issues-grid" id="issues-grid"></div>
     </div>
@@ -1046,14 +1046,14 @@ function renderIssues(){
 function renderHeaderAndKPIs(){
   const m = MIX.meta;
   const s2 = m.s2, s3 = m.s3, tr = m.tranched;
-  document.getElementById("hdr-n-active").textContent = `${m.n_active_pools} active Commercial-Clean subsets`;
+  document.getElementById("hdr-n-active").textContent = `${m.n_active_pools} active Commercial-Clean + ShareAlike subsets`;
   document.getElementById("hdr-n-excl").textContent = m.n_excluded_pools;
   document.getElementById("sec2-n").textContent = m.n_active_pools;
   document.getElementById("btn-all-n").textContent = `All (${m.n_active_pools})`;
   document.getElementById("hdr-meta").innerHTML = `
     <span>Generated: <strong>${esc(m.generated_at)}</strong></span>
     <span>Recipes: <code>${esc(m.recipe_s2)}</code> + <code>${esc(m.recipe_s3)}</code></span>
-    <span>Active: <strong>${m.n_active_pools}</strong> pools (100% Commercial-Clean &amp; Energon-staged)</span>
+    <span>Active: <strong>${m.n_active_pools}</strong> pools (100% License-Vetted &amp; Energon-staged)</span>
     <span>Excluded/Deferred: <strong>${m.n_excluded_pools}</strong> pools</span>
     <span>Cached Samples: <strong>${m.n_cached_pools} / ${m.n_active_pools}</strong> pools (${m.cached_token_coverage_pct}% of effective tokens)</span>
   `;

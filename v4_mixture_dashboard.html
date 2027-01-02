@@ -643,7 +643,7 @@
   <div class="hdr-top">
     <div>
       <h1>ELLIOT v4 Option A — Data Mixture &amp; Sample Explorer</h1>
-      <p>Interactive mixture visualizer across all <strong>243 active Commercial-Clean subsets</strong> (13 categories <code>M1–M12</code>, 100% Energon-staged) spanning <strong>Stage 2 (250B @ 32k, Constant Stable LR)</strong> and <strong>Stage 3 (70B @ 128k, Unified Decay)</strong>, plus 20-tranche disjointness tracking, within-category skew diagnostics, cached sample previews, and a collapsible registry of 80 excluded/deferred pools.</p>
+      <p>Interactive mixture visualizer across all <strong id="hdr-n-active">241 active Commercial-Clean subsets</strong> (13 categories <code>M1–M12</code>, 100% Energon-staged) spanning <strong>Stage 2 (250B @ 32k, Constant Stable LR)</strong> and <strong>Stage 3 (70B @ 128k, Unified Decay)</strong>, plus 20-tranche disjointness tracking, within-category skew diagnostics, cached sample previews, and a collapsible registry of <span id="hdr-n-excl">82</span> excluded/deferred pools.</p>
     </div>
     <nav>
       <a href="v4_mixture_dashboard.html" class="active">v4 Data Mixture</a>
@@ -717,7 +717,7 @@
   <!-- SECTION 2: 243-SUBSET TABLE + RIGHT-SIDE INSPECTOR -->
   <div class="section-hdr" id="sec-subsets">
     <div>
-      <h2>2. All 243 Active Subsets — Interactive Allocation &amp; Tranche Explorer</h2>
+      <h2>2. All <span id="sec2-n">241</span> Active Subsets — Interactive Allocation &amp; Tranche Explorer</h2>
       <div class="sub">Click any row to open full token, epoch, 20-tranche ledger, hygiene notes, and cached sample previews in the Inspector.</div>
     </div>
   </div>
@@ -726,7 +726,7 @@
     <div class="ctrl-group">
       <label>Stage</label>
       <div class="seg" id="sub-stage-seg">
-        <button data-val="all" class="active">All (243)</button>
+        <button data-val="all" class="active" id="btn-all-n">All (241)</button>
         <button data-val="s2">Stage 2</button>
         <button data-val="s3">Stage 3</button>
         <button data-val="s2_only">S2 Only</button>
@@ -910,6 +910,10 @@ const ui = {
 function renderHeaderAndKPIs(){
   const m = MIX.meta;
   const s2 = m.s2, s3 = m.s3, tr = m.tranched;
+  document.getElementById("hdr-n-active").textContent = `${m.n_active_pools} active Commercial-Clean subsets`;
+  document.getElementById("hdr-n-excl").textContent = m.n_excluded_pools;
+  document.getElementById("sec2-n").textContent = m.n_active_pools;
+  document.getElementById("btn-all-n").textContent = `All (${m.n_active_pools})`;
   document.getElementById("hdr-meta").innerHTML = `
     <span>Generated: <strong>${esc(m.generated_at)}</strong></span>
     <span>Recipes: <code>${esc(m.recipe_s2)}</code> + <code>${esc(m.recipe_s3)}</code></span>
